@@ -7,7 +7,7 @@ wallpapers, into a personal theme folder you push like any other theme.
     TV_HOST=<tv ip> tools/theme.sh work/personal-family
 
 On Windows: tools\\venv\\Scripts\\python.exe -I tools\\personal_line.py "Love you always", then
-tools\\theme.ps1 -TvHost <tv ip> personal\\family.
+tools\\theme.ps1 -TvHost <tv ip> work\\personal-family.
 
 The family theme (themes/family) is read and never changed. The output folder (work/personal-family unless --out
 says otherwise) gets the theme's config.json and CREDITS.md and the three wallpapers, morning.jpg,
