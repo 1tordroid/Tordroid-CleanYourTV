@@ -36,14 +36,14 @@ android {
     }
 
     // Tordroid-CleanYourTV: the fork's own release key, only on the machine that builds the ready-made APK.
-    // signing/keystore.properties and the keystore are git-ignored; without them the debug key signs, as upstream.
-    def tordroidSigning = rootProject.file('../signing/keystore.properties')
+    // work/signing/keystore.properties and the keystore are git-ignored (work/); without them the debug key signs, as upstream.
+    def tordroidSigning = rootProject.file('../work/signing/keystore.properties')
     if (tordroidSigning.isFile()) {
         def props = new Properties()
         tordroidSigning.withInputStream { props.load(it) }
         signingConfigs {
             tordroid {
-                storeFile rootProject.file('../signing/' + props.getProperty('storeFile'))
+                storeFile rootProject.file('../work/signing/' + props.getProperty('storeFile'))
                 storePassword props.getProperty('storePassword')
                 keyAlias props.getProperty('keyAlias')
                 keyPassword props.getProperty('keyPassword')

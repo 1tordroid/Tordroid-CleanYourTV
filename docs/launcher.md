@@ -70,6 +70,8 @@ The launcher's own page has these rows, top to bottom:
   Follow theme, or push the theme again.
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
+- **Setup guide** (Tordroid-CleanYourTV): the guided first start again: the Home button helper, Home and the family
+  theme, your own line, then Start. It resumes at the step where it was left.
 - **Edit my line** (Tordroid-CleanYourTV): your own line under the clock, typed with the TV keyboard (up to 40
   characters), an emoji from a short grid or none, a preview, and an on/off switch. Saved on the TV, so a theme push
   keeps it; a theme can set it too (`personal_line`, `personal_line_text`, `personal_line_emoji`).

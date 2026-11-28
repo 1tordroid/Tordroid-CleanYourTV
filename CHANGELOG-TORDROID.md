@@ -6,6 +6,31 @@ Changes in this fork only, newest first. Upstream's own history is in its commit
 2. GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
 3. CleanYourTV by Gathin - github.com/Gathin23/cleanyourtv - MIT licence
 
+## v3.6.0-tordroid.1 (2026-11-28): the app
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.1.apk`, built on upstream launcher 3.6. Download from
+https://tordroid.com/apps/cleanyourtv/ (coming soon).
+
+- **Home button helper** (`com.gathin.tvhome/.HomeRedirectService`): an accessibility service with no key filtering
+  and no window-content access. When Google TV's home appears (`HomeActivity`, or its root `FrameLayout` without a
+  window-state event) it opens this launcher; it leaves Google TV's Settings dashboard and other panels alone; 700 ms
+  between redirects. Off until you switch it on. `InputKeyService` and `HomeKeyService` stay off by default.
+- **Guided first start**: welcome, 1 the Home button helper (opens Settings > Accessibility and checks it on the way
+  back, with Try again and Skip), 2 Home and the family theme, 3 your own line, 4 Start. The step is saved, so leaving
+  resumes there; Launcher settings > Setup guide opens it again. A card with the same disclosure covers a guide that
+  was skipped.
+- **Edit my line** in Launcher settings: up to 40 characters, a heart (drawn pink as a shape right after the last
+  letter) or another emoji or none, a live preview and an on/off switch. Drawn under the clock in Android's
+  "cursive" typeface (the launcher's font where the TV has none), cream with a soft shadow; it moves below a taller
+  header, gets smaller when too wide, and hides when it would touch the app rows. Theme keys `personal_line`,
+  `personal_line_text`, `personal_line_emoji` (off by default).
+- **Family theme bundled**, five apps per row, copied into place on the first start when no theme is on the TV.
+- **Credits** at the bottom of Launcher settings.
+- The app is named **Tordroid CleanYourTV** in every language; the package stays `com.gathin.tvhome`. Version
+  `3.6.0-tordroid.1` (code 16). Release builds are signed with the fork's own key when `work/signing/` holds it.
+- Known limits: the plain build is 607,053 B, over upstream's 589,824 B size gate (the release APK with the bundled
+  theme is 738,189 B); the merged app passed its unit tests and lint but was not yet run on a TV.
+
 ## Guides and scripts (2026-11-28)
 
 Based on upstream `main` at `3de030de` (launcher 3.6).
@@ -29,10 +54,3 @@ Based on upstream `main` at `3de030de` (launcher 3.6).
   `work/personal-family` (git-ignored), ready for `tools/theme.sh`.
 - **Family theme as the default**: `launcher/build-and-install.sh` and `.ps1` push `themes/family` on a first install
   (`THEME=none` or `-Theme none` to skip, `THEME=<folder>` for another). The family theme shows five apps per row.
-
-### Coming in the app (Tordroid CleanYourTV)
-
-- A Home button helper built into the launcher (no key filtering, no screen content).
-- "Edit my line" on the TV, with a pink heart drawn after the text.
-- A guided first start, and the family theme bundled for installs without a computer.
-- Download from https://tordroid.com/apps/cleanyourtv/ (coming soon).
