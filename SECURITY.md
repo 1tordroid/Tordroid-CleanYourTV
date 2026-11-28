@@ -1,5 +1,42 @@
 # Security
 
+## Tordroid-CleanYourTV (this fork)
+
+Problems in what this fork adds (the Home button helper, Edit my line, the default theme, the ready-made APK)
+go to this fork's repository, through its **Security** tab (private vulnerability reporting). Problems in the
+upstream launcher or tools go to upstream, as described further down.
+
+**What the app may do.** Tordroid CleanYourTV has **no `INTERNET` permission** and no network code, no analytics,
+no ads and no tracking. It asks for the same small set of permissions as upstream's launcher. It stores only its
+settings, your line and the theme files on the TV.
+
+**The accessibility service.** The app contains one accessibility service of its own, the **Home button helper**
+(`com.gathin.tvhome/.HomeRedirectService`). It is off until you switch it on in Settings > Accessibility.
+
+- It **does**: receive window events (which screen opened) from Google TV's launcher
+  (`com.google.android.apps.tv.launcherx`) and from this app only, and open this launcher when Google TV's home
+  screen appears.
+- It **does not**: filter or read your remote's keys (`canRequestFilterKeyEvents="false"`), read what is on the
+  screen (`canRetrieveWindowContent="false"`), see other apps, read what you type, store anything, or send
+  anything anywhere.
+
+Upstream's optional key helpers (`InputKeyService`, `HomeKeyService`) are still in the app and stay off unless you
+switch them on; this fork's guides tell you to leave them off on TVs like the MiTV-MZTU0.
+
+**Checking the APK.** The APK is signed with this fork's own key, not upstream's. When it is published, its release
+page will list the APK's SHA-256 checksum and the SHA-256 fingerprint of the signing certificate. To check a
+download:
+
+```sh
+sha256sum Tordroid-CleanYourTV-<version>.apk            # compare with the release page
+apksigner verify --print-certs Tordroid-CleanYourTV-<version>.apk   # compare "Signer #1 certificate SHA-256 digest"
+```
+
+On Windows, `certutil -hashfile Tordroid-CleanYourTV-<version>.apk SHA256` gives the checksum. `apksigner` is in the
+Android SDK build-tools. Or build it yourself from this repository and compare.
+
+## Upstream CleanYourTV
+
 CleanYourTV talks to TVs over ADB and installs a launcher on them, so a security bug here can
 reach people's living rooms. Please report anything you find privately, not in a public issue.
 
