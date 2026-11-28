@@ -41,7 +41,7 @@ This is the Tordroid-CleanYourTV fork. Also follow these, they were tested on a 
 - The family theme (themes/family, five apps per row) is the default. Ask me "Please enter the line you want to
   add (for example a loved one's name)" and "Which emoji do you want to add?". I may skip both. If I answer, either
   set it in the app (Launcher settings > Edit my line), or run
-  tools/venv/bin/python -I tools/personal_line.py "<line>" --emoji "<emoji>" and push personal/family with
+  tools/venv/bin/python -I tools/personal_line.py "<line>" --emoji "<emoji>" and push work/personal-family with
   tools/theme.sh. Not both, or the line shows twice.
 - Before anything changes, save the current state (disabled packages, app-ops, standby bucket, accessibility list,
   Home and assistant roles) to a file, and give me the exact undo commands at the end.

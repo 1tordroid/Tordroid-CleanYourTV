@@ -3,16 +3,16 @@ wallpapers, into a personal theme folder you push like any other theme.
 
     tools/venv/bin/python -I tools/personal_line.py "Love you always"
     tools/venv/bin/python -I tools/personal_line.py "Love you always" --emoji none
-    tools/venv/bin/python -I tools/personal_line.py "Good night" --emoji "\N{SPARKLES}" --out personal/family
-    TV_HOST=<tv ip> tools/theme.sh personal/family
+    tools/venv/bin/python -I tools/personal_line.py "Good night" --emoji "\N{SPARKLES}" --out work/personal-family
+    TV_HOST=<tv ip> tools/theme.sh work/personal-family
 
 On Windows: tools\\venv\\Scripts\\python.exe -I tools\\personal_line.py "Love you always", then
 tools\\theme.ps1 -TvHost <tv ip> personal\\family.
 
-The family theme (themes/family) is read and never changed. The output folder (personal/family unless --out
+The family theme (themes/family) is read and never changed. The output folder (work/personal-family unless --out
 says otherwise) gets the theme's config.json and CREDITS.md and the three wallpapers, morning.jpg,
 evening.jpg and night.jpg, with the line written at the top left, under the clock (x=230, y=236 on the
-1920x1080 pictures). personal/ is listed in .gitignore: what you write there stays on this computer.
+1920x1080 pictures). work/ is listed in .gitignore: what you write there stays on this computer.
 
 The line is set in a flowing script font when one is installed (Segoe Script or Gabriola on Windows,
 Snell Roundhand or Apple Chancery on macOS, whatever fontconfig calls "cursive" on Linux), otherwise in the
@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover - the message is the point
 ROOT = Path(__file__).resolve().parent.parent
 FAMILY = ROOT / "themes" / "family"
 WALLPAPERS = ("morning.jpg", "evening.jpg", "night.jpg")
-DEFAULT_OUT = ROOT / "personal" / "family"
+DEFAULT_OUT = ROOT / "work" / "personal-family"
 OUTFIT = ROOT / "launcher" / "app" / "src" / "main" / "res" / "font" / "outfit.ttf"
 
 X, Y = 230, 236            # top-left of the line on the 1920x1080 wallpapers
@@ -193,7 +193,7 @@ def main(argv=None):
     ap.add_argument("line", help='the line to write, for example "Love you always"')
     ap.add_argument("--emoji", default="heart",
                     help='"heart" (default, a pink heart drawn as a shape), "none", or one emoji')
-    ap.add_argument("--out", default=str(DEFAULT_OUT), help="the personal theme folder to write (personal/family)")
+    ap.add_argument("--out", default=str(DEFAULT_OUT), help="the personal theme folder to write (work/personal-family)")
     ap.add_argument("--font", help="a .ttf/.otf/.ttc to use instead of the script font found on this computer")
     ap.add_argument("--size", type=int, default=72, help="font size in pixels on the 1920x1080 pictures (72)")
     args = ap.parse_args(argv)
@@ -205,7 +205,7 @@ def main(argv=None):
         ap.error("keep the line to 60 characters or fewer: it has to fit beside the drawing")
     out = Path(args.out).resolve()
     if out == FAMILY.resolve() or FAMILY.resolve() in out.parents:
-        ap.error("the output folder cannot be themes/family itself: pick another, such as personal/family")
+        ap.error("the output folder cannot be themes/family itself: pick another, such as work/personal-family")
 
     font_path = args.font or find_script_font()
     if args.font and not os.path.isfile(args.font):

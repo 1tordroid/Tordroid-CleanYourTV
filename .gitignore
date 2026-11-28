@@ -22,11 +22,5 @@ bench-results/
 launcher/hs_err_pid*.log
 launcher/replay_pid*.log
 
-# Tordroid-CleanYourTV: personal themes made by tools/personal_line.py (your own words) stay local
-personal/
-# Tordroid-CleanYourTV: the release signing key and its password, and locally built release files, never leave this machine
-signing/
-release/
 # Tordroid-CleanYourTV: undo lists written by tools/tordroid-setup.* hold the TV address
 tools/tordroid-state-*.txt
-tordroid-state/

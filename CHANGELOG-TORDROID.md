@@ -26,7 +26,7 @@ Based on upstream `main` at `3de030de` (launcher 3.6).
   and every command one by one with its undo), `docs/GUIDE-WITH-AI.md`, `docs/PROBLEMS-AND-FIXES.md`,
   `docs/HISTORY.md`, a fork section in `README.md` and `SECURITY.md`.
 - **`tools/personal_line.py`**: writes a line and a heart or emoji onto the family theme's three wallpapers, into
-  `personal/family` (git-ignored), ready for `tools/theme.sh`.
+  `work/personal-family` (git-ignored), ready for `tools/theme.sh`.
 - **Family theme as the default**: `launcher/build-and-install.sh` and `.ps1` push `themes/family` on a first install
   (`THEME=none` or `-Theme none` to skip, `THEME=<folder>` for another). The family theme shows five apps per row.
 
