@@ -26,6 +26,9 @@ rule sit on its wanted list until a screenshot arrives.
 
 | Key | Screenshot |
 |---|---|
+| `personal_line` | <img src="switches/personal_line.jpg" width="320" alt="personal_line on a TV: a line under the clock with a pink heart"> |
+| `personal_line_text` | <img src="switches/personal_line.jpg" width="320" alt="personal_line_text on a TV: a line under the clock with a pink heart"> |
+| `personal_line_emoji` | <img src="switches/personal_line.jpg" width="320" alt="personal_line_emoji on a TV: a line under the clock with a pink heart"> |
 | `columns` | <img src="../themes/six-columns/screenshot.jpg" width="320" alt="columns on a TV"> |
 | `glass_style` | <img src="switches/glass_style.jpg" width="320" alt="glass_style halo on a TV"> |
 | `sky_intensity` | <img src="sky-sunset.jpg" width="320" alt="sky_intensity on a TV"> |
