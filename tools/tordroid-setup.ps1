@@ -160,7 +160,7 @@ if (-not (Test-Package $Voice)) { Write-Skip "$Voice is not on this TV" } else {
 
 Write-Step '5. Tordroid CleanYourTV as Home'
 if (-not (Test-Package $Launcher)) {
-    Write-Skip 'Tordroid CleanYourTV is not installed yet: download it from https://tordroid.com/apps/cleanyourtv/ (coming soon), then run this again'
+    Write-Skip 'Tordroid CleanYourTV is not installed yet: download it from https://tordroid.com/apps/cleanyourtv/, then run this again'
 } else {
     Save-State 'home_before' ((Invoke-Tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME') -split "`r?`n" | Select-Object -Last 1)
     $out = Set-Tv "cmd package set-home-activity --user 0 $Launcher/.MainActivity"
@@ -177,7 +177,7 @@ if ($others.Count -gt 0) {
     Write-Host "   These other accessibility services stay on: $($others -join ', ')"
     Write-Host '   If one is a button mapper, switch it off yourself: any key filter stops held volume from repeating (#3360).'
 }
-if (-not $hasHelper) { Write-Skip 'this version of the app has no Home button helper; get Tordroid CleanYourTV from https://tordroid.com/apps/cleanyourtv/ (coming soon)' }
+if (-not $hasHelper) { Write-Skip 'this version of the app has no Home button helper; get Tordroid CleanYourTV from https://tordroid.com/apps/cleanyourtv/' }
 $wanted = @($keep); if ($hasHelper) { $wanted += $Helper }
 $list = $wanted -join ':'
 if ($list -ne $before) {

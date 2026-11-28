@@ -265,7 +265,7 @@ not a claim of several-day validation, and no new list is added here.
   filtering and no window-content access opens the CleanYourTV launcher whenever Google TV's home
   (`HomeActivity` or its root `FrameLayout`) appears. It leaves Google TV's Settings dashboard
   (`DashboardActivity` / `DashboardHandler`) alone, so the Settings button keeps working. On 28 November this
-  ran as a separate helper app; the fork's app (Tordroid CleanYourTV, coming soon) carries the same logic
+  ran as a separate helper app; the fork's app (Tordroid CleanYourTV, beta) carries the same logic
   inside the launcher as the "Home button helper" (`com.gathin.tvhome/.HomeRedirectService`). The steps are in [the fork's ADB guide](../GUIDE-ADB-FROM-PHONE.md) and the whole story in
   [PROBLEMS-AND-FIXES](../PROBLEMS-AND-FIXES.md).
 - **Result:** the YouTube button, Home, a held Volume + or - and the Settings button all worked. Google TV's

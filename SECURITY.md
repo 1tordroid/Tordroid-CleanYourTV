@@ -23,9 +23,9 @@ settings, your line and the theme files on the TV.
 Upstream's optional key helpers (`InputKeyService`, `HomeKeyService`) are still in the app and stay off unless you
 switch them on; this fork's guides tell you to leave them off on TVs like the MiTV-MZTU0.
 
-**Checking the APK.** The APK is signed with this fork's own key, not upstream's. When it is published, its release
-page will list the APK's SHA-256 checksum and the SHA-256 fingerprint of the signing certificate. To check a
-download:
+**Checking the APK.** The APK is signed with this fork's own key, not upstream's. Its release page lists the APK's
+SHA-256 checksum, and the signing certificate's SHA-256 fingerprint is
+`a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94` (CN=Tordroid, O=Tordroid). To check a download:
 
 ```sh
 sha256sum Tordroid-CleanYourTV-<version>.apk            # compare with the release page

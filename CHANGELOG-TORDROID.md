@@ -8,8 +8,9 @@ Changes in this fork only, newest first. Upstream's own history is in its commit
 
 ## v3.6.0-tordroid.1 (2026-11-28): the app
 
-Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.1.apk`, built on upstream launcher 3.6. Download from
-https://tordroid.com/apps/cleanyourtv/ (coming soon).
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.1.apk`, built on upstream launcher 3.6. Beta - tested by
+unit tests, first TV tests welcome. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.1).
 
 - **Home button helper** (`com.gathin.tvhome/.HomeRedirectService`): an accessibility service with no key filtering
   and no window-content access. When Google TV's home appears (`HomeActivity`, or its root `FrameLayout` without a
@@ -28,8 +29,9 @@ https://tordroid.com/apps/cleanyourtv/ (coming soon).
 - **Credits** at the bottom of Launcher settings.
 - The app is named **Tordroid CleanYourTV** in every language; the package stays `com.gathin.tvhome`. Version
   `3.6.0-tordroid.1` (code 16). Release builds are signed with the fork's own key when `work/signing/` holds it.
-- Known limits: the plain build is 607,053 B, over upstream's 589,824 B size gate (the release APK with the bundled
-  theme is 738,189 B); the merged app passed its unit tests and lint but was not yet run on a TV.
+- Known limits: the plain build is 607,053 B, over upstream's 589,824 B size gate, so this fork's CI gate is raised to
+  757,760 B (740 KB), which also fits the release APK with the bundled theme (738,189 B); the merged app passed its
+  unit tests and lint but was not yet run on a TV.
 
 ## Guides and scripts (2026-11-28)
 

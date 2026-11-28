@@ -27,7 +27,11 @@ This is a fork of CleanYourTV. It stays MIT-licensed ([LICENSE](LICENSE)); the f
 | 5 | **Simplest but partial: just the app** ([guide](docs/GUIDE-NORMAL-USERS.md#5-simplest-but-partial-just-the-app)) | The TV and its remote | Lowest | New home screen and Home button only; no debloat |
 
 By hand instead: [every command in one numbered list](docs/GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each
-with its undo. The app, Tordroid CleanYourTV: download from https://tordroid.com/apps/cleanyourtv/ (coming soon).
+with its undo.
+
+**Download the app, Tordroid CleanYourTV 3.6.0-tordroid.1 (beta - tested by unit tests, first TV tests welcome):**
+https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.1).
 
 ### What this fork adds
 
@@ -39,9 +43,9 @@ with its undo. The app, Tordroid CleanYourTV: download from https://tordroid.com
 - **The family theme as the default**, five apps per row, and
   [`tools/personal_line.py`](tools/personal_line.py), which writes your own line (for example "Love you always") and
   a heart onto its pictures ([example](docs/tordroid/personal-line-sample.jpg)).
-- **Tordroid CleanYourTV, the app (coming soon):** the CleanYourTV launcher with a Home button helper built in (an
-  accessibility service that filters no keys and reads no screen content), "Edit my line" on the TV, and a guided
-  first start.
+- **Tordroid CleanYourTV, the app (beta - tested by unit tests, first TV tests welcome):** the CleanYourTV launcher
+  with a Home button helper built in (an accessibility service that filters no keys and reads no screen content),
+  "Edit my line" on the TV, and a guided first start.
 
 Every upstream add-on and theme works with this fork: the config keys, the `addons/` format and the theme tools are
 the same.

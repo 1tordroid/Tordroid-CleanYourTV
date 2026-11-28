@@ -12,8 +12,8 @@ step is there: [PROBLEMS-AND-FIXES](PROBLEMS-AND-FIXES.md).
 Nothing is uninstalled. Every package is turned off with `pm disable-user`, which `pm enable` undoes, and every
 path below saves what it changed, so the undo puts back exactly that.
 
-The app: download from https://tordroid.com/apps/cleanyourtv/ (coming soon). Until then the debloat and Google TV
-steps work on their own, and the Home and helper steps are skipped.
+The app: download from https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome).
+Without it the debloat and Google TV steps work on their own, and the Home and helper steps are skipped.
 
 ## Which way?
 
@@ -174,7 +174,7 @@ separated by `:`, for example
 `settings put secure enabled_accessibility_services <the list>:com.gathin.tvhome/com.gathin.tvhome.HomeRedirectService`.
 Leave out CleanYourTV's `InputKeyService` and `HomeKeyService` and any button mapper: a key filter stops a held
 volume key from repeating and breaks the Settings button ([#3360](https://github.com/Gathin23/cleanyourtv/issues/3360)).
-Steps 28, 31 and 32 need the Tordroid CleanYourTV app (coming soon).
+Steps 29, 31 and 32 need the Tordroid CleanYourTV app installed.
 
 ## Check and close
 

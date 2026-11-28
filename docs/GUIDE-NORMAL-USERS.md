@@ -7,7 +7,7 @@ Tested on a Xiaomi MiTV-MZTU0 (Google TV, Android 14) on 28 November 2026. Nothi
 the TV, and every path can be undone.
 
 The app, **Tordroid CleanYourTV** (`Tordroid-CleanYourTV-<version>.apk`): download from
-https://tordroid.com/apps/cleanyourtv/ (coming soon).
+https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome).
 
 ## Which way? Best result for the least effort first
 
@@ -24,7 +24,9 @@ its undo.
 
 "Full setup" means: the bloat turned off (the tested list), Google TV's launcher kept on but quiet so the YouTube
 button works, Xiaomi's quick settings on for the Settings button, Tordroid CleanYourTV as Home and its Home button
-helper on. Paths 1 to 4 do the app install too once the APK is out; install it first (steps 1 to 3 below).
+helper on. Paths 2 to 4 do not install the APK, and the assistant (path 1) installs it only when you give it the
+file: put it on the TV first (path 5, "Get the APK onto the TV" below), then they set it as Home and switch its
+helper on.
 
 ## 5. Simplest but partial: just the app
 
