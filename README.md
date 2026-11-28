@@ -271,6 +271,8 @@ tools/venv/bin/python -I tools/wallpaper_prep.py ~/Pictures/trip mytheme/wallpap
 | [`tools/b64push.py`](tools/b64push.py) | Uploads large files such as APKs in base64 chunks and verifies the checksum. |
 | [`tools/relay.py`](tools/relay.py) | Forwards a local port to the TV's ADB port, for assistants whose sandbox can't reach your network. Listens on this computer only. [Guide](tools/relay.md). |
 | [`tools/disable.sh`](tools/disable.sh), [`restore.sh`](tools/restore.sh) | Apply or undo a debloat list, the undo from the state recorded before the change. |
+| [`tools/tordroid-setup.sh`](tools/tordroid-setup.sh), [`tools/tordroid-undo.sh`](tools/tordroid-undo.sh) (and `.ps1` twins) | Tordroid-CleanYourTV: the tested MiTV-MZTU0 setup in one command (debloat, Google TV's launcher kept but restricted, Home and its helper), with a dry run and a saved undo list. [Guide](docs/GUIDE-ADB-FROM-PHONE.md). |
+| [`tools/personal_line.py`](tools/personal_line.py) | Tordroid-CleanYourTV: writes your own line and a heart onto the family theme's wallpapers, into a theme folder to push. |
 | [`tools/recovery.py`](tools/recovery.py) | Writes the record `disable.sh` needs to undo itself, and prints the restore batch. |
 | [`tools/check.py`](tools/check.py) | Compares the TV with the list that was applied, for what a firmware update undid; `--fix` puts it back. |
 | [`tools/match.py`](tools/match.py) | Reads a saved `pm list packages` and prints, for each package, how many lists in `examples/` disable it, how many keep it commented out, and their most common note; Android's core packages show as `never`. Offline, changes nothing (`tools/venv/bin/python -I tools/match.py packages.txt`). |
