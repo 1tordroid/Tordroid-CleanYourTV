@@ -198,5 +198,6 @@
     <string name="first_run_settings_help" translatable="false">The first-start steps again: the Home button helper, Home and the theme, your own line.</string>
     <string name="credits" translatable="false">Tordroid — https://tordroid.com
 GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
-CleanYourTV by Gathin — github.com/Gathin23/cleanyourtv — MIT licence</string>
+CleanYourTV by Gathin — github.com/Gathin23/cleanyourtv — MIT licence
+Support and releases: Telegram — t.me/TordroidCleanYourTV</string>
 </resources>

@@ -24,7 +24,7 @@ import java.util.List;
  * Settings button keeps working (upstream #3360), and it reads no window content. It hears only window-state,
  * content and focus events from launcherx and from this app (res/xml/home_redirect_service.xml). Other launcherx
  * windows, such as the Settings dashboard (DashboardActivity / DashboardHandler) and the profile chooser, are
- * left alone. Same behaviour as the TV Keys helper tested on a Xiaomi MiTV-MZTU0 (Google TV 14), 28 Nov 2026.
+ * left alone. Same behaviour as the TV Keys helper tested on a Xiaomi TV X Pro 43 (2025) (MiTV-MZTU0, Google TV 14), 28 Nov 2026.
  */
 public final class HomeRedirectService extends AccessibilityService {
     static final String GOOGLE_TV_LAUNCHER = "com.google.android.apps.tv.launcherx";

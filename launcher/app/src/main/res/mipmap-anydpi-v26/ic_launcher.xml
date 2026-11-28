@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tordroid CleanYourTV app icon: the fork's logo as an adaptive icon (minSdk 26: every TV that installs it draws adaptive icons, so no legacy bitmap is needed; aapt2 needs the -v26 folder). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
