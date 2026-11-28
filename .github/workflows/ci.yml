@@ -67,7 +67,10 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
       - name: The launcher stays small
+        # Tordroid-CleanYourTV fork only: upstream's gate is 589,824 B (576 KB). The fork's Home button helper, Edit my
+        # line and first-start guide make the plain build 607,053 B, and the ready-made APK with the bundled family
+        # theme is 738,189 B, so the fork's gate is 757,760 B (740 KB). Do not send this change upstream.
         run: |
           size=$(stat -c %s launcher/app/build/outputs/apk/release/app-release.apk)
           echo "release APK: $((size / 1024)) KB"
-          test "$size" -lt 589824 || { echo "APK is over 576 KB; the launcher targets 1 GB TVs, keep it small"; exit 1; }
+          test "$size" -lt 757760 || { echo "APK is over 740 KB; the launcher targets 1 GB TVs, keep it small"; exit 1; }
