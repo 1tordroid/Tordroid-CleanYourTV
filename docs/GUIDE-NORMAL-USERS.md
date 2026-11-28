@@ -1,0 +1,119 @@
+# Tordroid-CleanYourTV: every way to set up your TV
+
+Tordroid - https://tordroid.com · GitHub: https://github.com/1tordroid · CleanYourTV by Gathin
+(github.com/Gathin23/cleanyourtv), MIT licence.
+
+Tested on a Xiaomi MiTV-MZTU0 (Google TV, Android 14) on 28 November 2026. Nothing here uninstalls anything from
+the TV, and every path can be undone.
+
+The app, **Tordroid CleanYourTV** (`Tordroid-CleanYourTV-<version>.apk`): download from
+https://tordroid.com/apps/cleanyourtv/ (coming soon).
+
+## Which way? Best result for the least effort first
+
+| Rank | Path | What you need | Effort | Result |
+|---|---|---|---|---|
+| 1 | **Recommended: with an AI assistant** ([guide](GUIDE-WITH-AI.md)) | A computer with a coding assistant; the TV on the same network | Low: answer a few questions | Full setup; it runs and checks every step and handles differences between TVs |
+| 2 | **Second best: the one-command PC script** ([guide](GUIDE-ADB-FROM-PHONE.md#2-second-best-the-one-command-pc-script)) | A Windows PC (PowerShell), or a Mac or Linux computer, with adb | Low: one command | Full setup, checked step by step, with a saved undo list |
+| 3 | **Phone only: one line in a phone ADB app** ([guide](GUIDE-ADB-FROM-PHONE.md#3-phone-only-one-line-in-a-phone-adb-app)) | An Android phone on the same Wi-Fi | Medium: connect, paste one line | Full setup, with an undo list saved on the TV |
+| 4 | **TV only: one line in an ADB shell app on the TV** ([guide](GUIDE-ADB-FROM-PHONE.md#4-tv-only-one-line-in-an-adb-shell-app-on-the-tv)) | An ADB shell app on the TV | Medium to high: pairing on the TV itself | Full setup, with an undo list saved on the TV |
+| 5 | **Simplest but partial: just the app** ([below](#5-simplest-but-partial-just-the-app)) | The TV and its remote | Lowest | New home screen and Home button only; no debloat, and Google TV's launcher keeps running in the background |
+
+By hand instead: every command is in [one numbered list](GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each with
+its undo.
+
+"Full setup" means: the bloat turned off (the tested list), Google TV's launcher kept on but quiet so the YouTube
+button works, Xiaomi's quick settings on for the Settings button, Tordroid CleanYourTV as Home and its Home button
+helper on. Paths 1 to 4 do the app install too once the APK is out; install it first (steps 1 to 3 below).
+
+## 5. Simplest but partial: just the app
+
+### Get the APK onto the TV
+
+Pick one way.
+
+**With a USB stick**
+
+1. Download the APK from https://tordroid.com/apps/cleanyourtv/ on a computer.
+2. Copy it onto a USB stick.
+3. Plug the stick into the TV.
+4. Open a file manager app on the TV (the TV's own media or files app, or one from the Play Store).
+5. Open the USB stick and select the APK.
+
+**With a "send files to TV" app**
+
+1. Install a "send files to TV" type app from the Play Store on the TV and on your phone.
+2. Send the APK from the phone to the TV.
+3. On the TV, open the file you received.
+
+**Allow the install**
+
+1. The TV says the app that opened the file may not install apps. Choose **Settings**.
+2. Switch on **Allow from this source** for that app.
+3. Press **Back**. The install screen shows **Tordroid CleanYourTV**.
+4. Choose **Install**. Wait for **App installed**.
+5. Choose **Done**.
+
+If the TV says **App not installed** and you had CleanYourTV before, uninstall the old one first (Settings > Apps).
+It was signed with a different key, so Android will not update it.
+
+### Make it your Home screen
+
+1. Open **Tordroid CleanYourTV** from the TV's list of apps.
+2. If the TV asks which app to use for Home, choose **Tordroid CleanYourTV**, then **Always**.
+3. Google TV often does not ask. That is fine: the next step makes the Home button open it.
+
+### Switch on the Home button helper
+
+On Google TV the Home button opens Google TV's own home. The helper lets Tordroid CleanYourTV open instead. It
+does not read your screen or your keys.
+
+1. The app explains this on its first start. Choose **Open Accessibility settings**.
+2. In the list, choose **Tordroid CleanYourTV Home button**.
+3. Switch it **on**. The TV asks to confirm. Choose **Allow** (or **OK**).
+4. Press **Back** to return to the app.
+5. Press **Home** on the remote. Google TV's home may flash for a moment, then Tordroid CleanYourTV opens.
+
+If you see CleanYourTV's **Input** or **Home key** helpers in Accessibility, leave them **off**. On this TV they
+stop a held volume key from repeating and break the Settings button
+([#3360](https://github.com/Gathin23/cleanyourtv/issues/3360)).
+
+### Add your own line (optional)
+
+1. On the home screen, hold **OK** on the **Settings** button (the gear).
+2. Choose **Launcher settings**, then **Edit my line**.
+3. Select the text box and press **OK**. The TV keyboard opens.
+4. Type your line, for example `Love you always` (up to 40 characters). Close the keyboard.
+5. Pick the heart, another emoji, or **None**.
+6. Check the **Preview**, and that the switch reads **Show on Home: on**.
+7. Choose **Save**. The line shows under the clock.
+
+### The family theme
+
+A fresh install starts with the family theme: line drawings that change with the time of day, five apps per row.
+In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
+
+### Show the Play Store (or another app) as a tile
+
+The launcher shows apps that have a TV entry. Some, such as the Play Store on some TVs, have none, so the stock
+launcher shows them and this one does not. A theme can add them through the App library: in the theme's
+`config.json`, `"app_library": true` adds an App library pill with every installed app, and
+`"library_apps": ["com.android.vending"]` puts the Play Store on Home from the start. Push the theme with
+`tools/theme.sh` or `tools\theme.ps1` from a computer ([themes](../themes/README.md)).
+
+### Check the remote
+
+1. Press **Home**. Tordroid CleanYourTV opens.
+2. Press the **YouTube** button. YouTube opens.
+3. Press **Home**, then the **Settings** button. Google TV's settings panel opens.
+4. Hold **Volume +** for two seconds. The volume keeps rising.
+
+The Settings button needs Xiaomi's quick settings package on some Xiaomi TVs; paths 1 to 4 switch it on.
+
+### Undo
+
+1. Settings > System > Accessibility > **Tordroid CleanYourTV Home button** > switch **off**.
+2. Settings > Apps > **Tordroid CleanYourTV** > **Uninstall**.
+3. Press **Home**. Google TV's own home is back.
+
+The undo for paths 1 to 4 is in [GUIDE-ADB-FROM-PHONE](GUIDE-ADB-FROM-PHONE.md#undo).
