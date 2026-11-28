@@ -1,7 +1,6 @@
-# Set up the TV with an AI assistant
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
 
-Tordroid - https://tordroid.com · GitHub: https://github.com/1tordroid · CleanYourTV by Gathin
-(github.com/Gathin23/cleanyourtv), MIT licence.
+# Set up the TV with an AI assistant
 
 This is the recommended path: a coding assistant on your computer runs every step over ADB, checks the result,
 asks you to press the real remote buttons, and adapts when your TV differs from the tested one. The other paths
@@ -26,8 +25,8 @@ are ranked in [GUIDE-NORMAL-USERS](GUIDE-NORMAL-USERS.md#which-way-best-result-f
 ## Additions for this fork (paste after PROMPT.md)
 
 ```text
-This is the Tordroid-CleanYourTV fork. Also follow these, they were tested on a Xiaomi MiTV-MZTU0 (Google TV 14):
-- For a Xiaomi MiTV-MZTU0, use examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt, not debloat.txt. Disable only
+This is the Tordroid-CleanYourTV fork. Also follow these, they were tested on a Xiaomi TV X Pro 43 (2025), Android model MiTV-MZTU0 (Google TV 14):
+- For a TV whose Android model is MiTV-MZTU0, use examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt, not debloat.txt. Disable only
   packages the TV has. Never uninstall.
 - Keep Google TV's launcher (com.google.android.apps.tv.launcherx) ENABLED: the YouTube button needs it. Restrict it
   instead: cmd appops set ... RUN_ANY_IN_BACKGROUND ignore, RUN_IN_BACKGROUND ignore, cmd appops write-settings,

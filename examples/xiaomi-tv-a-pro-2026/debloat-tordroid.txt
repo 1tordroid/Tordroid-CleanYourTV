@@ -1,4 +1,4 @@
-# Xiaomi MiTV-MZTU0 (river, MediaTek MT5896 merak), Google TV / Android 14, build family UKN1.240806.017 V816.0.26.x,
+# Xiaomi TV X Pro 43 (2025): Android model MiTV-MZTU0 (river, MediaTek MT5896 merak), Google TV / Android 14, build family UKN1.240806.017 V816.0.26.x,
 # 2 GB RAM, 32-bit userspace. The Tordroid-CleanYourTV unit: its final disabled set as read from the TV on
 # 28 Nov 2026, with the YouTube button, Home, held volume and the Settings button all working.
 # Unlike debloat.txt beside it, this list keeps Google TV's launcher (launcherx) and Xiaomi's quick settings

@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV). This translation is upstream CleanYourTV's; the fork's own part is in English in [README.md](README.md).</sub>
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Televizoringiz, reklamasiz. Har qanday Android TV yoki Google TV dagi ortiqcha dasturlarni Wi-Fi orqali tozalang va reklama toʻla bosh ekranni Apple TV ga oʻxshagan toza launcher bilan almashtiring. Root yoʻq, kabel yoʻq, hech narsa oʻchirilmaydi va bir qatorlik tiklash." width="800"></a>
 </p>
@@ -496,6 +498,8 @@ Kodlash agenti orqali hissa qoʻshyapsizmi? [AGENTS.md](AGENTS.md) unga xuddi sh
 | **Ustiga biror narsa qildingizmi?** | Launcher, port, mavzu: [SHOWCASE.md](SHOWCASE.md) ga qoʻshing; u yerda bosh ekranlar, fork lar, qoʻshimchalar, vositalar va boshqa platformalar boʻyicha tartiblangan, TV brendi boʻyicha indekslangan 288 ta loyiha allaqachon yashaydi. |
 
 Ishlari bu omborda joylashgan odamlar:
+
+**Tordroid** ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) - Tordroid CleanYourTV
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="Hissa qoʻshuvchilar"></a>
 

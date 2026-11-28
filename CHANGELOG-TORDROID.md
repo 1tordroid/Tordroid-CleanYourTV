@@ -1,10 +1,25 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
+
 # Tordroid-CleanYourTV changelog
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
-1. Tordroid - https://tordroid.com
-2. GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
-3. CleanYourTV by Gathin - github.com/Gathin23/cleanyourtv - MIT licence
+## v3.6.0-tordroid.2 (2026-11-28): new logo and TV banner
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.2.apk` (751,427 B, SHA-256
+`83f6f65b7838689112cbebd0ec7b2cd81f0138511d8947cb61e0e5aa4442cc83`), signed with the same key as 3.6.0-tordroid.1
+(certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
+Beta - tested by unit tests, first TV tests welcome. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2).
+
+- **New Tordroid CleanYourTV logo and TV banner**: an adaptive app icon (the logo on its dark green background) and a
+  new 320x180 Android TV banner. The logo's source (`mark.svg`) and its main sizes are in `docs/brand/`.
+- **Support and releases on Telegram**: [t.me/TordroidCleanYourTV](https://t.me/TordroidCleanYourTV), also listed
+  under Credits at the bottom of Launcher settings.
+- Version `3.6.0-tordroid.2` (code 17). 351 unit tests and lint pass; not yet run on an emulator or a TV.
+- Docs: the README opens with the logo, "Made by Tordroid" and a Tested TV section (the Xiaomi TV X Pro 43 (2025),
+  Android model `MiTV-MZTU0`), the TVs from upstream's list likely to work the same way (not yet tested), and the
+  screenshots blurred tile by tile.
 
 ## v3.6.0-tordroid.1 (2026-11-28): the app
 
@@ -39,7 +54,7 @@ Based on upstream `main` at `3de030de` (launcher 3.6).
 
 ### Added
 
-- **Tested setup for the Xiaomi MiTV-MZTU0** (Google TV 14): the debloat list
+- **Tested setup for the Xiaomi TV X Pro 43 (2025)** (Android model `MiTV-MZTU0`, Google TV 14): the debloat list
   `examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt` and a report in `docs/devices/xiaomi-tv-a-pro-43.md`.
 - **Setup and undo scripts**: `tools/tordroid-setup.ps1` and `tools/tordroid-undo.ps1` (Windows),
   `tools/tordroid-setup.sh` and `tools/tordroid-undo.sh` (macOS, Linux). They debloat only packages the TV has,

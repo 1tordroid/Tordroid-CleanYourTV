@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV). This translation is upstream CleanYourTV's; the fork's own part is in English in [README.md](README.md).</sub>
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Televizyonunuz, reklamlar hariç. Herhangi bir Android TV veya Google TV'deki gereksiz yazılımları Wi-Fi üzerinden temizleyin ve reklam dolu ana ekranı Apple TV'ye benzeyen temiz bir başlatıcıyla değiştirin. Root yok, kablo yok, hiçbir şey kaldırılmaz ve tek satırla geri yükleme." width="800"></a>
 </p>
@@ -496,6 +498,8 @@ Bir kodlama asistanı aracılığıyla mı katkıda bulunuyorsunuz? [AGENTS.md](
 | **Üzerine bir şey mi yaptınız?** | Bir başlatıcı, bir uyarlama, bir tema: [SHOWCASE.md](SHOWCASE.md) dosyasına ekleyin; orada ana ekranlar, fork'lar, eklentiler, araçlar ve diğer platformlar olarak sınıflandırılmış, TV markasına göre dizinli projeler zaten bulunuyor. |
 
 Çalışmaları bu depoda yer alan kişiler:
+
+**Tordroid** ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) - Tordroid CleanYourTV
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="Katkıda bulunanlar"></a>
 

@@ -1,7 +1,7 @@
 # Tordroid-CleanYourTV: the whole TV setup for Windows, over ADB, with a saved undo.
 # Tordroid - https://tordroid.com | GitHub: https://github.com/1tordroid | CleanYourTV by Gathin, MIT licence.
 #
-# Does what was tested on a Xiaomi MiTV-MZTU0 (Google TV 14) on 28 Nov 2026, one step at a time, and checks each:
+# Does what was tested on a Xiaomi TV X Pro 43 (2025) (MiTV-MZTU0, Google TV 14) on 28 Nov 2026, one step at a time, and checks each:
 #   1. Debloat: disables (pm disable-user, never uninstall) every package of
 #      examples\xiaomi-tv-a-pro-2026\debloat-tordroid.txt that the TV has and that is still enabled. The setup
 #      wizard is skipped when it owns the saved Wi-Fi network (disabling it would take the TV off Wi-Fi).

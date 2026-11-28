@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV). This translation is upstream CleanYourTV's; the fork's own part is in English in [README.md](README.md).</sub>
+
 <div dir="rtl" lang="he" align="right">
 
 <p align="center"><a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV — מסך בית נקי מפרסומות לטלוויזיה" width="800"></a></p>
@@ -386,6 +388,8 @@ ADB ברשת ביציאה 5555 אינו מוצפן. בחלק מהטלוויזי�
 התרומה השימושית ביותר היא רשימת השבתה שנבדקה על דגם הטלוויזיה שלכם. אפשר גם לשפר את מסך הבית או את ההנחיות לעוזר הקוד. אם בניתם מסך בית, ערכת עיצוב, כלי או גרסה לפלטפורמה אחרת על בסיס הפרויקט, אפשר להוסיף אותם ל־[SHOWCASE.md](SHOWCASE.md).
 
 [מדריך תרומה ובדיקות](CONTRIBUTING.md) · [הנחיות לעוזרי קוד](AGENTS.md)
+
+**Tordroid** ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) - Tordroid CleanYourTV
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="התורמים לפרויקט"></a>
 

@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
+
 # Security
 
 ## Tordroid-CleanYourTV (this fork)
@@ -21,7 +23,7 @@ settings, your line and the theme files on the TV.
   anything anywhere.
 
 Upstream's optional key helpers (`InputKeyService`, `HomeKeyService`) are still in the app and stay off unless you
-switch them on; this fork's guides tell you to leave them off on TVs like the MiTV-MZTU0.
+switch them on; this fork's guides tell you to leave them off on TVs like the tested Xiaomi TV X Pro 43 (2025).
 
 **Checking the APK.** The APK is signed with this fork's own key, not upstream's. Its release page lists the APK's
 SHA-256 checksum, and the signing certificate's SHA-256 fingerprint is

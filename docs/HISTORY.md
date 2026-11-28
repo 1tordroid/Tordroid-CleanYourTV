@@ -1,6 +1,9 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
+
 # How this TV got here
 
-The story of making CleanYourTV work fully on one Xiaomi MiTV-MZTU0 (Google TV, Android 14), in date order. The
+The story of making CleanYourTV work fully on one Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV on Android 14),
+in date order. The
 technical detail of each problem is in [PROBLEMS-AND-FIXES](PROBLEMS-AND-FIXES.md).
 
 ## 25 October 2026: the first install

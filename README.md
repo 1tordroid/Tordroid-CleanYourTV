@@ -1,22 +1,63 @@
-# Tordroid-CleanYourTV
+<p align="center"><img src="docs/brand/icon-192.png" width="96" height="96" alt="Tordroid CleanYourTV logo"></p>
 
-**Website and download: https://tordroid.com/apps/cleanyourtv/**
+<h1 align="center">Tordroid CleanYourTV</h1>
 
-1. Tordroid - https://tordroid.com
-2. GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
-3. CleanYourTV by Gathin - [github.com/Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) - MIT licence
+<p align="center"><b>A clean, ad-free home screen for Android TV and Google TV, with the remote's Home, YouTube, Settings and volume buttons still working.</b></p>
 
-This is a fork of CleanYourTV. It stays MIT-licensed ([LICENSE](LICENSE)); the family theme's drawings stay CC0
-([credits](themes/family/CREDITS.md)). Everything below the line is the upstream README, unchanged.
+<p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV Home on the tested Xiaomi TV X Pro 43 (2025): the family theme with the owner's own line under the clock; each app tile is blurred for privacy"></p>
+<p align="center"><sub>Home on the tested Xiaomi TV X Pro 43 (2025): the family theme, five apps per row and your own line under the clock. App tiles blurred for privacy.</sub></p>
+
+<p align="center">
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.2%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.2, beta"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
+  <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
+  <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
+</p>
+
+<p align="center">
+  <b>Made by Tordroid</b> · <a href="https://tordroid.com">tordroid.com</a> · <a href="https://github.com/1tordroid">github.com/1tordroid</a><br>
+  Based on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin (MIT)<br>
+  <b>Support and releases:</b> <a href="https://t.me/TordroidCleanYourTV">Telegram (t.me/TordroidCleanYourTV)</a>
+</p>
+
+## Download
+
+**Tordroid CleanYourTV 3.6.0-tordroid.2** (beta - tested by unit tests, first TV tests welcome):
+https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2).
+New versions are announced on Telegram first: **Support and releases:**
+[Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
 **Guides:** [Every way to set up your TV](docs/GUIDE-NORMAL-USERS.md) ·
 [PC script, phone or TV over ADB](docs/GUIDE-ADB-FROM-PHONE.md) · [With an AI assistant](docs/GUIDE-WITH-AI.md) ·
 [Problems and fixes](docs/PROBLEMS-AND-FIXES.md) · [How this TV got here](docs/HISTORY.md) ·
 [Changes in this fork](CHANGELOG-TORDROID.md) · [Security and privacy](SECURITY.md)
 
-<p align="center"><img src="docs/tordroid/home.webp" width="720" alt="CleanYourTV Home on a Xiaomi TV: the family theme with the owner's own line under the clock; the app rows are blurred"></p>
+## What is different in this fork
 
-### Set up your TV: best result for the least effort first
+- **One app, with the Home button helper built in and no key catching.** Tordroid CleanYourTV is the CleanYourTV
+  launcher with a small accessibility service that brings Home back to it. It filters no keys and reads no screen
+  content, so a held volume button keeps repeating and the Settings button keeps working. Upstream's key helpers
+  stay off.
+- **Edit my line.** Your own line under the clock (for example "Love you always") with a heart, another emoji or
+  none, set on the TV in Launcher settings.
+- **The family theme with five icons per row**, bundled in the app and used on the first start.
+  [`tools/personal_line.py`](tools/personal_line.py) can also write your line onto its pictures
+  ([example](docs/tordroid/personal-line-sample.jpg)).
+- **A guided first start:** the Home button helper, Home and the theme, your own line, then Start.
+- **Tested fixes for the YouTube, volume, Settings and Home problems** on the [tested TV](#tested-tv), each
+  explained in [Problems and fixes](docs/PROBLEMS-AND-FIXES.md).
+- **Setup paths ranked by effort**, from an AI assistant down to just the app
+  ([below](#set-up-your-tv-best-result-for-the-least-effort-first)).
+- **Setup and undo scripts with a saved undo list** for Windows, macOS and Linux (`tools/tordroid-setup.*`,
+  `tools/tordroid-undo.*`), with a dry run, plus one-line versions for a phone or the TV itself. Every change is
+  written to the undo list, and the undo puts back exactly that.
+
+Every upstream add-on and theme works with this fork: the config keys, the `addons/` format and the theme tools are
+the same. The app keeps upstream's package name, `com.gathin.tvhome`, but is signed with this fork's own key. If the
+TV has upstream's build, uninstall it first: Android refuses an update signed with a different key.
+
+## Set up your TV: best result for the least effort first
 
 | Rank | Path | What you need | Effort | Result |
 |---|---|---|---|---|
@@ -29,34 +70,25 @@ This is a fork of CleanYourTV. It stays MIT-licensed ([LICENSE](LICENSE)); the f
 By hand instead: [every command in one numbered list](docs/GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each
 with its undo.
 
-**Download the app, Tordroid CleanYourTV 3.6.0-tordroid.1 (beta - tested by unit tests, first TV tests welcome):**
-https://tordroid.com/apps/cleanyourtv/ or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.1).
+## Tested TV
 
-### What this fork adds
+| | |
+|---|---|
+| **TV** | **Xiaomi TV X Pro 43 (2025)** - Android reports model `MiTV-MZTU0`, codename `river` |
+| **System** | Google TV on Android 14, build family `UKN1.240806.017`, `V816.0.26.x` |
+| **Chip** | MediaTek MT5896 (board platform `merak`) |
+| **Memory** | 2 GB (1.83 GB reported), 32-bit userspace (`armeabi-v7a` only) |
+| **Screen** | 4K panel with a 1080p interface |
+| **Status** | Fully tested on 28 November 2026 with the real remote: every fix below works |
 
-- **A tested setup for the Xiaomi MiTV-MZTU0** (Google TV 14): the debloat list
-  [`debloat-tordroid.txt`](examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt), and the
-  [report](docs/devices/xiaomi-tv-a-pro-43.md#another-unit-every-remote-button-with-no-key-helper-bound-tested-28-nov-2026).
-- **Setup and undo scripts** for Windows, macOS and Linux (`tools/tordroid-setup.*`, `tools/tordroid-undo.*`) with
-  a dry run, plus one-line versions for a phone or the TV itself. Every change is saved to an undo list.
-- **The family theme as the default**, five apps per row, and
-  [`tools/personal_line.py`](tools/personal_line.py), which writes your own line (for example "Love you always") and
-  a heart onto its pictures ([example](docs/tordroid/personal-line-sample.jpg)).
-- **Tordroid CleanYourTV, the app (beta - tested by unit tests, first TV tests welcome):** the CleanYourTV launcher
-  with a Home button helper built in (an accessibility service that filters no keys and reads no screen content),
-  "Edit my line" on the TV, and a guided first start.
+Upstream's list files the same model code (MiTV-MZTU0) under Xiaomi TV A Pro 43; the TV tested here is the Xiaomi
+TV X Pro 43 (2025).
 
-Every upstream add-on and theme works with this fork: the config keys, the `addons/` format and the theme tools are
-the same.
+The debloat list for it is [`debloat-tordroid.txt`](examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt), and the
+full test report is in the
+[device notes](docs/devices/xiaomi-tv-a-pro-43.md#the-xiaomi-tv-x-pro-43-2025-every-remote-button-with-no-key-helper-bound-tested-28-nov-2026).
 
-### Tested hardware
-
-Xiaomi MiTV-MZTU0, Google TV on Android 14 (build family `UKN1.240806.017`, `V816.0.26.x`), MediaTek MT5896
-(`merak`), 2 GB RAM (1.83 GB reported), 32-bit userspace (`armeabi-v7a` only), 4K panel with a 1080p UI.
-Tested on 28 November 2026.
-
-### Problems it fixes on that TV
+**What was fixed on it:**
 
 - **Holding Volume + or - steps once per press, and the Settings button misbehaves**, whenever any accessibility
   service that filters keys is on (CleanYourTV's `InputKeyService` or `HomeKeyService`, or a button mapper).
@@ -64,17 +96,62 @@ Tested on 28 November 2026.
   filter at all.
 - **The YouTube button does nothing** once Google TV's launcher (`com.google.android.apps.tv.launcherx`) is
   disabled, because the system sends that button (`KEYCODE_BUTTON_3`) to it. This setup keeps Google TV's launcher
-  on but stops it running in the background, and a small accessibility service with no key filter brings Home back
-  to CleanYourTV.
+  on but stops it running in the background.
+- **Home goes to Google TV's home** while its launcher is on. The Home button helper, with no key filter, opens
+  Tordroid CleanYourTV whenever Google TV's home appears.
 - **The Settings button** needs `com.xiaomi.tvqs.overseas.y24` enabled on this TV.
 
 Google TV's home can flash for a moment after Home, and shows for a few seconds after a restart. The full story is
-in [PROBLEMS-AND-FIXES](docs/PROBLEMS-AND-FIXES.md).
+in [Problems and fixes](docs/PROBLEMS-AND-FIXES.md).
 
-The app keeps upstream's package name, `com.gathin.tvhome`, but is signed with this fork's own key. If the TV has
-upstream's build, uninstall it first: Android refuses an update signed with a different key.
+### Likely to work the same way (not yet tested)
+
+These come from upstream CleanYourTV's own device list and share the tested TV's platform. This fork's setup has
+**not been tested** on any of them yet.
+
+| TV, as upstream's list names it | Why it is likely | Upstream's notes |
+|---|---|---|
+| Xiaomi TV A Pro 55" and 75" 2026 | The same Android model `MiTV-MZTU0` and codename `river` | [list](examples/xiaomi-tv-a-pro-2026/debloat.txt) |
+| Xiaomi TV A Pro 43" (other `MiTV-MZTU0` units) | The same model code and codename, and the same firmware family `UKN1.240806.017` | [device notes](docs/devices/xiaomi-tv-a-pro-43.md) |
+| Xiaomi TV S Mini LED 75 2025 (`MiTV-MOEU0`, `ladybird`) | Xiaomi's Google TV 14 on MediaTek, the same firmware family (`UKN1.240806.017`, `V816.0.2x`) and the same remote codes (Settings 176, YouTube 190); its notes report a held volume button stepping once per press with key helpers bound, the problem fixed here | [list](examples/xiaomi-mitv-moeu0/debloat.txt) |
+| Xiaomi `MiTV-AXFR2` (`watchmen`), India | Xiaomi's Google TV 14 on MediaTek; its YouTube button (190) also goes to Google TV's launcher | [list](examples/xiaomi-mitv-axfr2/debloat.txt) |
+
+Upstream's other Xiaomi devices on Google TV 14 use Amlogic chips: the Xiaomi TV A Pro 32" (`MiTV-AXFU0`), the
+Xiaomi TV Box S 3rd gen (`MiTV-AFMU0`) and the Xiaomi TV Stick 4K 2nd gen (`MiTV-AFMU1`). Parts of the setup may
+apply there, with less certainty. Other brands' TVs on the same MediaTek MT5896 chip run different firmware, so the
+Xiaomi-specific steps (Xiaomi's quick settings for the Settings button) do not carry over; use their own lists.
+
+### Every other TV
+
+Upstream's full list of 518 TV models from 140 brands is kept unchanged further down, under
+[Upstream CleanYourTV: Supported TVs](#supported-tvs), and can be searched at
+[cleanyour.tv/tvs](https://cleanyour.tv/tvs).
+
+## Support
+
+- **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV). New versions
+  are announced there.
+- **Something not working on your TV?** Start with [Problems and fixes](docs/PROBLEMS-AND-FIXES.md) and the
+  [Check the remote](docs/GUIDE-NORMAL-USERS.md#check-the-remote) steps, then ask on Telegram.
+- **Security problems:** report them privately through this repository's Security tab, see [SECURITY.md](SECURITY.md).
+
+## People
+
+1. **Tordroid** ([tordroid.com](https://tordroid.com), [github.com/1tordroid](https://github.com/1tordroid)) - this
+   fork: the app, the tested setup, the scripts and the guides.
+2. **Gathin** ([github.com/Gathin23](https://github.com/Gathin23)) - author of
+   [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which this fork is built on (MIT).
+3. **CleanYourTV's contributors** - the TV lists, add-ons and themes upstream:
+   [contributors](https://github.com/Gathin23/cleanyourtv/graphs/contributors).
+
+This fork stays MIT-licensed ([LICENSE](LICENSE)); the family theme's drawings stay CC0
+([credits](themes/family/CREDITS.md)).
 
 ---
+
+# Upstream CleanYourTV
+
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT). Everything below is upstream CleanYourTV's README by Gathin, kept as upstream has it; the rows this fork adds are marked "Tordroid-CleanYourTV".</sub>
 
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
@@ -275,7 +352,7 @@ tools/venv/bin/python -I tools/wallpaper_prep.py ~/Pictures/trip mytheme/wallpap
 | [`tools/b64push.py`](tools/b64push.py) | Uploads large files such as APKs in base64 chunks and verifies the checksum. |
 | [`tools/relay.py`](tools/relay.py) | Forwards a local port to the TV's ADB port, for assistants whose sandbox can't reach your network. Listens on this computer only. [Guide](tools/relay.md). |
 | [`tools/disable.sh`](tools/disable.sh), [`restore.sh`](tools/restore.sh) | Apply or undo a debloat list, the undo from the state recorded before the change. |
-| [`tools/tordroid-setup.sh`](tools/tordroid-setup.sh), [`tools/tordroid-undo.sh`](tools/tordroid-undo.sh) (and `.ps1` twins) | Tordroid-CleanYourTV: the tested MiTV-MZTU0 setup in one command (debloat, Google TV's launcher kept but restricted, Home and its helper), with a dry run and a saved undo list. [Guide](docs/GUIDE-ADB-FROM-PHONE.md). |
+| [`tools/tordroid-setup.sh`](tools/tordroid-setup.sh), [`tools/tordroid-undo.sh`](tools/tordroid-undo.sh) (and `.ps1` twins) | Tordroid-CleanYourTV: the setup tested on the Xiaomi TV X Pro 43 (2025) (`MiTV-MZTU0`) in one command (debloat, Google TV's launcher kept but restricted, Home and its helper), with a dry run and a saved undo list. [Guide](docs/GUIDE-ADB-FROM-PHONE.md). |
 | [`tools/personal_line.py`](tools/personal_line.py) | Tordroid-CleanYourTV: writes your own line and a heart onto the family theme's wallpapers, into a theme folder to push. |
 | [`tools/recovery.py`](tools/recovery.py) | Writes the record `disable.sh` needs to undo itself, and prints the restore batch. |
 | [`tools/check.py`](tools/check.py) | Compares the TV with the list that was applied, for what a firmware update undid; `--fix` puts it back. |
@@ -608,6 +685,8 @@ control what goes on your TV. That needs the JDK and Android SDK named there. No
 
 ## The story
 
+*Upstream's story, told by CleanYourTV's author, Gathin.*
+
 On 17 October 2026 I posted [a before and after](https://x.com/gathint/status/2111379569030939102) of my
 parents' TV, cleaned up by Claude Code over Wi-Fi. It reached 8.6M views, people started doing the same to
 their own TVs, and their replies turned into the lists here: 170+ TV models from 200+ contributors in the
@@ -631,6 +710,11 @@ Contributing through a coding agent? [AGENTS.md](AGENTS.md) gives it the same ru
 | **Built something on top?** | A launcher, a port, a theme: add it to [SHOWCASE.md](SHOWCASE.md), where two hundred and eighty-eight projects already live, sorted into home screens, forks, add-ons, tools and other platforms, with an index by TV brand. |
 
 The people whose work is in this repo:
+
+1. **Tordroid** ([tordroid.com](https://tordroid.com), [github.com/1tordroid](https://github.com/1tordroid)) - this
+   fork, Tordroid CleanYourTV.
+2. **Gathin** ([github.com/Gathin23](https://github.com/Gathin23)) - CleanYourTV's author, and upstream's
+   contributors:
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="Contributors"></a>
 

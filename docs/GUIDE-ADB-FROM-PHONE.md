@@ -1,9 +1,9 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
+
 # Set up the TV over ADB: PC script, phone, or the TV itself
 
-Tordroid - https://tordroid.com · GitHub: https://github.com/1tordroid · CleanYourTV by Gathin
-(github.com/Gathin23/cleanyourtv), MIT licence.
-
-This is the full setup tested on a Xiaomi MiTV-MZTU0 (Google TV, Android 14) on 28 November 2026: the debloat in
+This is the full setup tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, codename `river`, Google TV on Android 14)
+on 28 November 2026: the debloat in
 [`examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt`](../examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt),
 Google TV's launcher kept on but quiet (the YouTube button needs it), Xiaomi's quick settings on (the Settings
 button needs it), Google's voice app kept, Tordroid CleanYourTV as Home and its Home button helper on. Why each
@@ -13,6 +13,7 @@ Nothing is uninstalled. Every package is turned off with `pm disable-user`, whic
 path below saves what it changed, so the undo puts back exactly that.
 
 The app: download from https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome).
+**Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 Without it the debloat and Google TV steps work on their own, and the Home and helper steps are skipped.
 
 ## Which way?
@@ -114,7 +115,7 @@ for p in com.google.android.feedback com.miui.tv.analytics com.xiaomi.statistic 
 An "on-device ADB shell" app connects to the TV's own **Wireless debugging** and gives a shell on the same TV, with
 no phone or computer. One example is **LADB** (Local ADB Shell, `com.draco.ladb`). It was made for phones, and
 pairing on a TV can be awkward, because the pairing code has to be typed while the TV shows it. It was not tested
-on the MiTV-MZTU0.
+on the Xiaomi TV X Pro 43 (2025).
 
 1. Install the ADB shell app on the TV.
 2. Switch on **Wireless debugging** in Developer options.
@@ -192,3 +193,7 @@ Steps 29, 31 and 32 need the Tordroid CleanYourTV app installed.
 
 Steps 18 to 20 (two tuners and one TV input) were already off at the factory on the tested TV; the
 restore-everything path turns them on as well, which is harmless.
+
+## Help
+
+**Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).

@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV). This translation is upstream CleanYourTV's; the fork's own part is in English in [README.md](README.md).</sub>
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Η τηλεόρασή σας, χωρίς τις διαφημίσεις. Αφαιρέστε το περιττό λογισμικό από οποιαδήποτε Android TV ή Google TV μέσω Wi-Fi και αντικαταστήστε τη γεμάτη διαφημίσεις αρχική οθόνη με έναν καθαρό launcher που θυμίζει Apple TV. Χωρίς root, χωρίς καλώδιο, χωρίς καμία απεγκατάσταση, και με επαναφορά σε μία γραμμή." width="800"></a>
 </p>
@@ -568,6 +570,8 @@ tv-vibehack μέχρι τις 19 του μήνα· οι παλιοί σύνδε�
 | **Φτιάξατε κάτι πάνω σε αυτό;** | Έναν launcher, μια μεταφορά σε άλλη πλατφόρμα, ένα θέμα: προσθέστε το στο [SHOWCASE.md](SHOWCASE.md), όπου βρίσκονται ήδη 288 έργα, ταξινομημένα σε αρχικές οθόνες, forks, πρόσθετα, εργαλεία και άλλες πλατφόρμες, με ευρετήριο ανά μάρκα τηλεόρασης. |
 
 Οι άνθρωποι των οποίων η δουλειά βρίσκεται σε αυτό το αποθετήριο:
+
+**Tordroid** ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) - Tordroid CleanYourTV
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="Συνεισφέροντες"></a>
 

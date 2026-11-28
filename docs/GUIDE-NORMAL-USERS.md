@@ -1,13 +1,14 @@
-# Tordroid-CleanYourTV: every way to set up your TV
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
 
-Tordroid - https://tordroid.com · GitHub: https://github.com/1tordroid · CleanYourTV by Gathin
-(github.com/Gathin23/cleanyourtv), MIT licence.
+# Tordroid CleanYourTV: every way to set up your TV
 
-Tested on a Xiaomi MiTV-MZTU0 (Google TV, Android 14) on 28 November 2026. Nothing here uninstalls anything from
+Tested on a Xiaomi TV X Pro 43 (2025) - Android reports model `MiTV-MZTU0`, codename `river` - with Google TV on Android 14, on 28
+November 2026. Nothing here uninstalls anything from
 the TV, and every path can be undone.
 
 The app, **Tordroid CleanYourTV** (`Tordroid-CleanYourTV-<version>.apk`): download from
-https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome).
+https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome). New versions are
+announced there and on Telegram: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
 ## Which way? Best result for the least effort first
 
@@ -119,3 +120,7 @@ The Settings button needs Xiaomi's quick settings package on some Xiaomi TVs; pa
 3. Press **Home**. Google TV's own home is back.
 
 The undo for paths 1 to 4 is in [GUIDE-ADB-FROM-PHONE](GUIDE-ADB-FROM-PHONE.md#undo).
+
+## Help
+
+**Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).

@@ -1,3 +1,5 @@
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
+
 # Xiaomi TV A Pro 43-inch (`MiTV-MZTU0` / `river`): original report and independent 2026 audit
 
 Owner-reported 43-inch Xiaomi TV A Pro. Android reports the same `MiTV-MZTU0` model and `river`
@@ -230,12 +232,15 @@ Miracast stayed enabled. Checked across two reboots on the day; this is not a cl
   the same `~/.android/adbkey`. The Play Store offers Nuvio as `com.nuvio.app` (not `com.nuvio.tv`) and Jellyfin
   as `org.jellyfin.androidtv`; it does not offer the Home Assistant app on this set ("not compatible").
 
-## Another unit: every remote button with no key helper bound (tested 28 Nov 2026)
+## The Xiaomi TV X Pro 43 (2025): every remote button with no key helper bound (tested 28 Nov 2026)
 
-Reported for the [Tordroid-CleanYourTV](../../README.md) fork. Same `MiTV-MZTU0` model; screen size not recorded.
+Reported for the [Tordroid CleanYourTV](../../README.md) fork. The TV is a **Xiaomi TV X Pro 43 (2025)** - Android reports model
+`MiTV-MZTU0`, codename `river`. Upstream's list files the same model code (MiTV-MZTU0) under Xiaomi TV A Pro 43;
+the TV tested here is the Xiaomi TV X Pro 43 (2025).
 
 | Field | Observed value |
 |---|---|
+| Retail model | Xiaomi TV X Pro 43 (2025) |
 | Android model / board platform | `MiTV-MZTU0` / `merak` (MediaTek MT5896) |
 | System | Google TV on Android 14 |
 | Firmware | build family `UKN1.240806.017`, `V816.0.26.x` |

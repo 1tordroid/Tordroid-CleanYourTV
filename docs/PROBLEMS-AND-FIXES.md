@@ -1,6 +1,9 @@
-# Problems we hit on the Xiaomi MiTV-MZTU0, and how each was fixed
+<sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT) · Support and releases: [Telegram](https://t.me/TordroidCleanYourTV)</sub>
 
-The TV: Xiaomi MiTV-MZTU0, Google TV on Android 14 (build family `UKN1.240806.017`, `V816.0.26.x`), MediaTek
+# Problems we hit on the Xiaomi TV X Pro 43 (2025), and how each was fixed
+
+The TV: Xiaomi TV X Pro 43 (2025) - Android reports model `MiTV-MZTU0`,
+codename `river`. Google TV on Android 14 (build family `UKN1.240806.017`, `V816.0.26.x`), MediaTek
 MT5896, 2 GB RAM, 32-bit userspace, 4K panel with a 1080p UI. All of this was tested over ADB and with the real
 remote on 28 November 2026. The story in date order is in [HISTORY](HISTORY.md).
 
