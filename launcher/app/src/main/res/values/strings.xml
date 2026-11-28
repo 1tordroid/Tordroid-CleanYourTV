@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Home</string>
+    <string name="app_name">Tordroid CleanYourTV</string>
     <string name="inputs">Inputs</string>
     <string name="wifi">Wi-Fi</string>
     <string name="settings">Settings</string>
@@ -158,4 +158,45 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <!-- Tordroid-CleanYourTV (not translated yet). -->
+    <string name="home_redirect_name" translatable="false">Tordroid CleanYourTV Home button</string>
+    <string name="home_redirect_description" translatable="false">Google TV opens its own home on the Home button. With this on, Tordroid CleanYourTV opens instead. It only notices which Google TV launcher screen is shown. It does not read your screen, your keys or anything you type, and it sends nothing anywhere.</string>
+    <string name="redirect_card_title" translatable="false">Let the Home button open Tordroid CleanYourTV</string>
+    <string name="redirect_card_body" translatable="false">Google TV opens its own home on the Home button; turning this on lets Tordroid CleanYourTV open instead. It does not read your screen or your keys.</string>
+    <string name="redirect_card_disclosure" translatable="false">This uses an Android accessibility service, “Tordroid CleanYourTV Home button”. It is used only to notice when Google TV’s home screen opens, so that this home screen can open in its place. It does not collect, store or share any personal or sensitive data, it does not read what is on the screen or which buttons you press, and it does not help with any disability. You can switch it off at any time in Settings &gt; Accessibility.</string>
+    <string name="redirect_card_open" translatable="false">Open Accessibility settings</string>
+    <string name="redirect_card_later" translatable="false">Not now</string>
+    <string name="home_redirect_settings" translatable="false">Home button helper</string>
+    <string name="home_redirect_settings_help" translatable="false">On Google TV, lets the Home button open this home screen. Opens Settings &gt; Accessibility.</string>
+    <string name="personal_line_settings" translatable="false">Edit my line</string>
+    <string name="personal_line_settings_help" translatable="false">Your own words under the clock, with an emoji.</string>
+    <string name="personal_line_hint" translatable="false">Type your line (up to 40 characters)</string>
+    <string name="personal_line_emoji_label" translatable="false">Emoji</string>
+    <string name="personal_line_none" translatable="false">None</string>
+    <string name="personal_line_on" translatable="false">Show on Home: on</string>
+    <string name="personal_line_off" translatable="false">Show on Home: off</string>
+    <string name="personal_line_save" translatable="false">Save</string>
+    <string name="personal_line_preview" translatable="false">Preview</string>
+    <string name="personal_line_saved" translatable="false">Saved</string>
+    <string name="first_run_welcome_title" translatable="false">Welcome to Tordroid CleanYourTV</string>
+    <string name="first_run_welcome_body" translatable="false">A clean home screen for your TV, without ads. Four short steps set it up. You can skip any of them and do them later in Launcher settings.</string>
+    <string name="first_run_begin" translatable="false">Begin</string>
+    <string name="first_run_skip" translatable="false">Skip</string>
+    <string name="first_run_step" translatable="false">Step %1$d of 4</string>
+    <string name="first_run_home_title" translatable="false">Allow the Home button</string>
+    <string name="first_run_home_still_off" translatable="false">The Home button helper is still off. In the list, choose “Tordroid CleanYourTV Home button” and switch it on, then come back here.</string>
+    <string name="first_run_try_again" translatable="false">Try again</string>
+    <string name="first_run_setup_title" translatable="false">Set up your home screen</string>
+    <string name="first_run_setup_body" translatable="false">Tordroid CleanYourTV asks to be your Home app if the TV offers the choice, and starts with the family theme, five apps per row. You can change both later in Launcher settings.</string>
+    <string name="first_run_continue" translatable="false">Continue</string>
+    <string name="first_run_line_title" translatable="false">Do you want to add your own line?</string>
+    <string name="first_run_line_body" translatable="false">A short line under the clock, for example “Love you always”, with a heart or another emoji. You can change it any time in Launcher settings &gt; Edit my line.</string>
+    <string name="first_run_start_title" translatable="false">All set</string>
+    <string name="first_run_start_body" translatable="false">Press Start to open your new home screen. Launcher settings &gt; Setup guide shows these steps again.</string>
+    <string name="first_run_start" translatable="false">Start</string>
+    <string name="first_run_settings" translatable="false">Setup guide</string>
+    <string name="first_run_settings_help" translatable="false">The first-start steps again: the Home button helper, Home and the theme, your own line.</string>
+    <string name="credits" translatable="false">Tordroid — https://tordroid.com
+GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
+CleanYourTV by Gathin — github.com/Gathin23/cleanyourtv — MIT licence</string>
 </resources>

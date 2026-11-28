@@ -168,6 +168,11 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        // Tordroid-CleanYourTV: the owner's line under the clock, and the Home button helper.
+        findViewById(R.id.personalLineChoice).setOnClickListener(v ->
+                open(new Intent(this, PersonalLineActivity.class)));
+        findViewById(R.id.firstRunChoice).setOnClickListener(v -> open(new Intent(this, FirstRunActivity.class)));
+        findViewById(R.id.homeRedirectChoice).setOnClickListener(v -> MainActivity.openAccessibilitySettings(this));
         findViewById(R.id.defaultHomeChoice).setOnClickListener(v ->
                 open(new Intent(this, HomeSettingsActivity.class)));
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->

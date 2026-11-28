@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 15
-        versionName '3.6'
+        versionCode 16
+        versionName '3.6.0-tordroid.1'
     }
 
     buildTypes {
@@ -26,6 +26,30 @@ android {
             // Sideloaded over ADB, never published: sign with the debug key so it installs over a debug build.
             signingConfig signingConfigs.debug
         }
+    }
+
+    // Tordroid-CleanYourTV: the ready-made APK (-PtordroidRelease=true) carries the family theme in assets, which
+    // DefaultTheme copies into place on the first start; a plain build (CI, build-and-install.sh, which pushes the
+    // theme with tools/theme.sh instead) leaves those 125 KB out.
+    if (providers.gradleProperty('tordroidRelease').getOrElse('false') == 'true') {
+        sourceSets.main.assets.srcDirs += 'src/tordroid/assets'
+    }
+
+    // Tordroid-CleanYourTV: the fork's own release key, only on the machine that builds the ready-made APK.
+    // signing/keystore.properties and the keystore are git-ignored; without them the debug key signs, as upstream.
+    def tordroidSigning = rootProject.file('../signing/keystore.properties')
+    if (tordroidSigning.isFile()) {
+        def props = new Properties()
+        tordroidSigning.withInputStream { props.load(it) }
+        signingConfigs {
+            tordroid {
+                storeFile rootProject.file('../signing/' + props.getProperty('storeFile'))
+                storePassword props.getProperty('storePassword')
+                keyAlias props.getProperty('keyAlias')
+                keyPassword props.getProperty('keyPassword')
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.tordroid
     }
 
     packagingOptions {

@@ -564,4 +564,11 @@
     <!-- Tiles drawn from the app's icon and name instead of its banner (for banners that crop badly). -->
     <string-array name="icon_tiles" translatable="false">
     </string-array>
+    <!-- Tordroid-CleanYourTV: your own line on Home, under the clock ("Love you always" and an emoji), drawn by the
+         launcher over the wallpaper in a script typeface. Off by default. Set on the TV in Launcher settings >
+         Edit my line, which wins over these; a theme can set them as "personal_line" (true/false),
+         "personal_line_text" (up to 40 characters) and "personal_line_emoji" (one emoji, or empty). -->
+    <bool name="personal_line">false</bool>
+    <string name="personal_line_text" translatable="false"></string>
+    <string name="personal_line_emoji" translatable="false"></string>
 </resources>

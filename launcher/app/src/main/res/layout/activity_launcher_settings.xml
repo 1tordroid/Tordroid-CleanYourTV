@@ -150,6 +150,49 @@
             android:textColor="#FFACB8C1"
             android:textSize="14sp" />
 
+        <!-- Tordroid-CleanYourTV -->
+        <TextView
+            android:id="@+id/firstRunChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="28dp"
+            android:text="@string/first_run_settings" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/first_run_settings_help"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/personalLineChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="28dp"
+            android:text="@string/personal_line_settings" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/personal_line_settings_help"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/homeRedirectChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="28dp"
+            android:text="@string/home_redirect_settings" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/home_redirect_settings_help"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
         <TextView
             android:id="@+id/defaultHomeChoice"
             style="@style/SettingsRow"
@@ -169,5 +212,13 @@
             style="@style/SettingsRow"
             android:layout_marginTop="18dp"
             android:text="@string/tv_settings" />
+        <!-- Tordroid-CleanYourTV: credits. -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:text="@string/credits"
+            android:textColor="#FF8A96A0"
+            android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>

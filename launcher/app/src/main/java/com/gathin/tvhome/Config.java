@@ -101,6 +101,10 @@ final class Config {
     final String locale;
     /** Name after the greeting ("Good morning, Mr. Trịnh"); empty for the greeting alone. */
     final String greetingName;
+    /** Tordroid-CleanYourTV: the owner's line under the clock (PersonalLine); off unless set on the TV or in a theme. */
+    boolean personalLineOn;
+    String personalLineText = "";
+    String personalLineEmoji = "";
     final boolean moduleCards;
     /** Calmer motion for weak GPUs (config.xml, reduced_motion): stiff spring, short fades, no replay. */
     final boolean reducedMotion;
@@ -717,7 +721,24 @@ final class Config {
         Festival festival = json == null ? Festival.NONE : Festival.parse(festivalName(json),
                 string(json, "festival_until", ""), string(json, "greeting", ""), string(json, "accent_color", ""));
 
-        return new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
+        // Tordroid-CleanYourTV: config.xml, then the theme, then what was saved on the TV in Edit my line. The TV's
+        // own choice lives in its own preferences file, so a theme push never wipes the owner's words.
+        boolean lineOn = res.getBoolean(R.bool.personal_line);
+        String lineText = res.getString(R.string.personal_line_text);
+        String lineEmoji = res.getString(R.string.personal_line_emoji);
+        if (json != null) {
+            lineOn = bool(json, "personal_line", lineOn);
+            lineText = string(json, "personal_line_text", lineText);
+            lineEmoji = string(json, "personal_line_emoji", lineEmoji);
+        }
+        SharedPreferences mine = ctx.getSharedPreferences(PERSONAL_LINE_PREFS, Context.MODE_PRIVATE);
+        if (mine.getBoolean(PERSONAL_LINE_SET, false)) {
+            lineOn = mine.getBoolean("personal_line", lineOn);
+            lineText = mine.getString("personal_line_text", lineText);
+            lineEmoji = mine.getString("personal_line_emoji", lineEmoji);
+        }
+
+        Config loaded = new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
                 packageMap(appBanners), panelService, panelAction, panelExtra, coocaaSources, inputAction, inputSources, inputUriScheme, Math.max(1, columns),
                 Math.max(0, rowsBelow), animations, advancedEffects, shamsi, greetingName, moduleCards, reducedMotion, bootToLiveTv,
                 openOnStartChoice, dockTitle, dockRow, topMenu, launcherSettingsButton, reorderButton, showNetworkPill, showInputsPill,
@@ -733,7 +754,16 @@ final class Config {
                 dateBelowClock, vpnPill, locale, powerOnHomeAlways, inputsConnectedOnly, inputsCecStateOnly,
                 Math.max(0, Math.min(600, openOnStartNetworkWait)), openOnStartOnWake, iconOnlyVpn, clockFormat, backOpensClock, glowSnap,
                 settingsKeyClearTask);
+        loaded.personalLineOn = lineOn;
+        loaded.personalLineText = PersonalLine.clean(lineText);
+        loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
+        return loaded;
     }
+
+    /** Tordroid-CleanYourTV: where Edit my line saves, apart from the choices a theme push resets. */
+    static final String PERSONAL_LINE_PREFS = "personal_line";
+    /** True once the owner saved in Edit my line; until then config.xml and the theme decide. */
+    static final String PERSONAL_LINE_SET = "set";
 
     /**
      * {@code "race_calendar": [{"round": 18, "name": "United States Grand Prix", "place": "Austin",

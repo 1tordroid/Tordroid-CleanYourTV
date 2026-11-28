@@ -462,6 +462,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         density = getResources().getDisplayMetrics().density;
+        // Tordroid-CleanYourTV: a fresh install starts on the family theme (once; see DefaultTheme).
+        DefaultTheme.seedOnce(this);
+        // Tordroid-CleanYourTV: the guided first run, until it is finished (a few automatic opens at most).
+        if (savedInstanceState == null) FirstRunActivity.openIfNeeded(this);
         // config.xml, overlaid by config.json from a pushed theme (see Config and tools/theme.sh).
         Config cfg = Config.load(this);
         homeAppKeys = RemoteKeys.parseAppKeys(cfg.appKeys);
@@ -797,6 +801,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 }
             });
         }
+
+        setUpPersonalLine(cfg);
 
         // Liquid feel: soft springs on the highlight's position.
         springX = new SpringAnimation(glass, new FloatPropertyCompat<View>("glassContentX") {
@@ -1137,6 +1143,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (openLiveTvAfterBoot()) return;
         updateGreeting();
         updatePanel();
+        handler.postDelayed(this::showRedirectCardIfNeeded, 1500);
         // Back from an app opened from its tile, focus is still on that tile, so the cinematic "Last opened" line kept
         // the time from before this launch ("2 days ago" right after opening it). Refresh it.
         if (cinematic && heroMeta != null && lastFocused >= 0 && lastFocused < adapter.appCount()) updateHeroMeta(lastFocused);
@@ -3956,6 +3963,209 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             showCardPromptNow();
             return null;
         }, null);
+    }
+
+    /**
+     * Tordroid-CleanYourTV: the owner's line under the clock (Launcher settings > Edit my line, or a theme's
+     * personal_line keys). One TextView over the wallpaper, placed in dp so it scales from 720p to 4K. It is moved
+     * below the header when the header is taller, made smaller when it is too wide, and hidden whenever it would
+     * touch the app rows (a scrolled grid included). Nothing here can stop Home from starting.
+     */
+    private void setUpPersonalLine(Config cfg) {
+        if (!PersonalLine.shows(cfg.personalLineOn, cfg.personalLineText, cfg.personalLineEmoji)) return;
+        try {
+            String text = PersonalLine.compose(cfg.personalLineText, cfg.personalLineEmoji);
+            int emojiAt = PersonalLine.emojiStart(cfg.personalLineText, cfg.personalLineEmoji);
+            TextView line = buildPersonalLineView(this, text, emojiAt, density);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.gravity = android.view.Gravity.TOP | android.view.Gravity.LEFT;
+            lp.leftMargin = Math.round(PERSONAL_LINE_LEFT_DP * density);
+            lp.topMargin = Math.round(PERSONAL_LINE_TOP_DP * density);
+            line.setVisibility(View.INVISIBLE);
+            root.addView(line, lp);
+            Runnable place = () -> placePersonalLine(line);
+            root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> root.post(place));
+            grid.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
+                    placePersonalLine(line);
+                }
+            });
+        } catch (RuntimeException e) {
+            android.util.Log.w("TvHome.Line", "personal line not shown", e);
+        }
+    }
+
+    /** Tordroid-CleanYourTV: "Not now" on the Home button card; it is not shown again (Launcher settings has a row). */
+    static final String REDIRECT_CARD_DISMISSED = "redirect_card_dismissed";
+
+    /**
+     * Tordroid-CleanYourTV: once, on a TV with Google TV's launcher installed and the Home button helper off, a card
+     * says why the helper exists, with the disclosure, and opens Settings > Accessibility. Never over another prompt.
+     */
+    private void showRedirectCardIfNeeded() {
+        try {
+            if (!inFront || isFinishing() || cardPrompt != null || openPopup != null || reordering || !hasWindowFocus()) return;
+            SharedPreferences prefs = getSharedPreferences(Config.PERSONAL_LINE_PREFS, MODE_PRIVATE);
+            if (prefs.getBoolean(REDIRECT_CARD_DISMISSED, false)) return;
+            // The guided first run asks the same; the card is only for a guide that was finished or skipped.
+            if (!FirstRunActivity.finished(this)) return;
+            if (HomeRedirectService.enabled(this)) return;
+            try {
+                getPackageManager().getApplicationInfo(HomeRedirectService.GOOGLE_TV_LAUNCHER, PackageManager.MATCH_DISABLED_COMPONENTS);
+            } catch (PackageManager.NameNotFoundException notGoogleTv) {
+                return;
+            }
+            View panel = getLayoutInflater().inflate(R.layout.dialog_card_prompt, root, false);
+            ((TextView) panel.findViewById(R.id.title)).setText(R.string.redirect_card_title);
+            ((TextView) panel.findViewById(R.id.body)).setText(R.string.redirect_card_body);
+            ((TextView) panel.findViewById(R.id.names)).setText(R.string.redirect_card_disclosure);
+            panel.findViewById(R.id.hint).setVisibility(View.GONE);
+            panel.findViewById(R.id.identity).setVisibility(View.GONE);
+            TextView later = panel.findViewById(R.id.btnKeep);
+            TextView open = panel.findViewById(R.id.btnShow);
+            later.setText(R.string.redirect_card_later);
+            open.setText(R.string.redirect_card_open);
+            final Dialog dialog = new Dialog(this);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setContentView(panel);
+            dialog.setCanceledOnTouchOutside(false);
+            Window w = dialog.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                w.setLayout((int) (520 * density), ViewGroup.LayoutParams.WRAP_CONTENT);
+                w.setDimAmount(0.6f);
+            }
+            later.setOnClickListener(v -> {
+                prefs.edit().putBoolean(REDIRECT_CARD_DISMISSED, true).apply();
+                dialog.dismiss();
+            });
+            open.setOnClickListener(v -> {
+                prefs.edit().putBoolean(REDIRECT_CARD_DISMISSED, true).apply();
+                dialog.dismiss();
+                openAccessibilitySettings(this);
+            });
+            // Back closes it for now; it comes back on the next Home until a button is chosen.
+            dialog.setOnDismissListener(d -> {
+                if (cardPrompt == dialog) cardPrompt = null;
+            });
+            cardPrompt = dialog;
+            dialog.show();
+            open.requestFocus();
+        } catch (RuntimeException e) {
+            android.util.Log.w("TvHome.Line", "Home button card not shown", e);
+        }
+    }
+
+    /** Settings > Accessibility, or the TV's settings when the firmware has no such screen. */
+    static void openAccessibilitySettings(Context ctx) {
+        Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            ctx.startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            try {
+                ctx.startActivity(SystemSettings.intent(ctx, Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (ActivityNotFoundException | SecurityException e2) {
+                Toast.makeText(ctx, R.string.not_available, Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    /** Where the line starts on the 1920x1080 family wallpapers (x 230, y 236 px), in dp at 2x. */
+    private static final float PERSONAL_LINE_LEFT_DP = 115f;
+    private static final float PERSONAL_LINE_TOP_DP = 118f;
+    private static final float PERSONAL_LINE_SP = 36f;
+    private static final float PERSONAL_LINE_MIN_SP = 20f;
+
+    /** The line's view, shared with the preview in Edit my line so both look the same. */
+    static TextView buildPersonalLineView(android.content.Context ctx, String text, int emojiAt, float density) {
+        TextView line = new TextView(ctx);
+        line.setSingleLine(true);
+        line.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        line.setIncludeFontPadding(true);
+        line.setFocusable(false);
+        line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        line.setTextDirection(View.TEXT_DIRECTION_LTR);
+        line.setGravity(android.view.Gravity.LEFT | android.view.Gravity.CENTER_VERTICAL);
+        line.setTextColor(PersonalLine.COLOR);
+        line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, PERSONAL_LINE_SP);
+        line.setShadowLayer(6f * density, 0f, 2f * density, 0xB3000000);
+        line.setTypeface(personalLineTypeface(ctx));
+        android.text.SpannableString s = new android.text.SpannableString(text);
+        if (emojiAt >= 0 && emojiAt < text.length()) {
+            // The heart is drawn as a pink shape right after the last letter, so it needs no emoji font; any other
+            // text-style symbol is pink, and a colour emoji keeps its own colours.
+            Object span = PersonalLine.isHeart(text.substring(emojiAt)) ? new HeartSpan(PersonalLine.HEART_COLOR)
+                    : new android.text.style.ForegroundColorSpan(PersonalLine.HEART_COLOR);
+            s.setSpan(span, emojiAt, text.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        line.setText(s);
+        return line;
+    }
+
+    /** Android's own "cursive" family; where the firmware has none it resolves to the default, so use Home's font. */
+    static android.graphics.Typeface personalLineTypeface(android.content.Context ctx) {
+        android.graphics.Typeface cursive = android.graphics.Typeface.create("cursive", android.graphics.Typeface.NORMAL);
+        android.graphics.Typeface plain = android.graphics.Typeface.create((String) null, android.graphics.Typeface.NORMAL);
+        if (cursive != null && !cursive.equals(plain) && !cursive.equals(android.graphics.Typeface.DEFAULT)) return cursive;
+        return android.graphics.Typeface.create(ctx.getString(R.string.font_regular), android.graphics.Typeface.NORMAL);
+    }
+
+    private void placePersonalLine(TextView line) {
+        try {
+            if (isFinishing() || line.getParent() == null) return;
+            int[] at = new int[2];
+            root.getLocationInWindow(at);
+            int rootTop = at[1];
+            int rootWidth = root.getWidth();
+            if (rootWidth <= 0) return;
+            // Under everything in the header: greeting, clock, a date below it, the stats line.
+            int headerBottom = bottomIn(clockBlock, rootTop);
+            if (stats != null && stats.getVisibility() == View.VISIBLE) headerBottom = Math.max(headerBottom, bottomIn(stats, rootTop));
+            if (racePanel != null && racePanel.getVisibility() == View.VISIBLE) headerBottom = Math.max(headerBottom, bottomIn(racePanel, rootTop));
+            int top = Math.max(Math.round(PERSONAL_LINE_TOP_DP * density), headerBottom + Math.round(6 * density));
+            // Above the app rows: the first tile on screen, or the dock title when it shows.
+            int limit = root.getHeight();
+            for (int i = 0; i < grid.getChildCount(); i++) {
+                View child = grid.getChildAt(i);
+                if (child.getVisibility() != View.VISIBLE || child.getHeight() == 0) continue;
+                child.getLocationInWindow(at);
+                limit = Math.min(limit, at[1] - rootTop);
+            }
+            if (hero != null && hero.getVisibility() == View.VISIBLE && hero.getAlpha() > 0.01f && hero.getHeight() > 0) {
+                hero.getLocationInWindow(at);
+                limit = Math.min(limit, at[1] - rootTop);
+            }
+            limit -= Math.round(6 * density);
+            // As wide as the space left of the drawing on the family wallpapers (about half the screen).
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) line.getLayoutParams();
+            int maxWidth = Math.max(1, Math.round(rootWidth * 0.52f) - lp.leftMargin);
+            line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, PERSONAL_LINE_SP);
+            float wide = line.getPaint().measureText(line.getText().toString());
+            line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
+                    PersonalLine.fitSp(PERSONAL_LINE_SP, PERSONAL_LINE_MIN_SP, wide, maxWidth - line.getPaddingLeft() - line.getPaddingRight()));
+            line.setMaxWidth(maxWidth);
+            line.measure(View.MeasureSpec.makeMeasureSpec(maxWidth, View.MeasureSpec.AT_MOST),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int height = line.getMeasuredHeight();
+            boolean fits = PersonalLine.fits(top, height, limit);
+            if (lp.topMargin != top) {
+                lp.topMargin = top;
+                line.setLayoutParams(lp);
+            }
+            int want = fits ? View.VISIBLE : View.INVISIBLE;
+            if (line.getVisibility() != want) line.setVisibility(want);
+        } catch (RuntimeException e) {
+            line.setVisibility(View.INVISIBLE);
+        }
+    }
+
+    private static int bottomIn(View v, int rootTop) {
+        if (v == null || v.getVisibility() == View.GONE) return 0;
+        int[] at = new int[2];
+        v.getLocationInWindow(at);
+        return at[1] - rootTop + v.getHeight();
     }
 
     private void showCardPromptNow() {

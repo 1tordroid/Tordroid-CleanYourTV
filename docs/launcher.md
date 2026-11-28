@@ -70,6 +70,12 @@ The launcher's own page has these rows, top to bottom:
   Follow theme, or push the theme again.
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
+- **Edit my line** (Tordroid-CleanYourTV): your own line under the clock, typed with the TV keyboard (up to 40
+  characters), an emoji from a short grid or none, a preview, and an on/off switch. Saved on the TV, so a theme push
+  keeps it; a theme can set it too (`personal_line`, `personal_line_text`, `personal_line_emoji`).
+- **Home button helper** (Tordroid-CleanYourTV): opens Settings > Accessibility, where the launcher's Home button
+  helper is switched on. On Google TV it opens this launcher whenever Google TV's own home appears; it filters no
+  keys and reads no screen content.
 - **Open on start**, only with `open_on_start_choice`: Off, or an app that opens instead of Home the first
   time Home comes up after the TV starts. Once per boot, so Home and Back still reach the launcher.
 - **Follow theme (reset on-TV choices)**, which clears every choice above. Pushing or resetting a theme

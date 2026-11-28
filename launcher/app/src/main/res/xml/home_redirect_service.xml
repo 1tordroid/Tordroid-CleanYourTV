@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tordroid-CleanYourTV: the Home button helper (HomeRedirectService). Window-state, content and focus changes from
+     Google TV's launcher and this app only. No key filtering, so a held volume key keeps repeating (#3360); no
+     window content. A build under another applicationId adds its own package at run time. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:packageNames="com.google.android.apps.tv.launcherx,com.gathin.tvhome"
+    android:canRequestFilterKeyEvents="false"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/home_redirect_description"
+    android:notificationTimeout="0" />
