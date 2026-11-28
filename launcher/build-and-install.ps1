@@ -13,7 +13,9 @@ param(
     [string]$StockLauncher = '',
     [switch]$InputKeyService,
     [switch]$HomeKeyService,
-    [switch]$RestoreKeyServices
+    [switch]$RestoreKeyServices,
+    # Tordroid-CleanYourTV: a theme folder to push after the install, or 'none'. Unset: themes\family on a first install.
+    [string]$Theme = $env:THEME
 )
 $ErrorActionPreference = 'Stop'
 # Pipe plain UTF-8 to native commands; the default here prepends a BOM that corrupts the first command.
@@ -99,6 +101,8 @@ Write-Host "Stock launcher: $StockLauncher"
 $disableStock = if ($StockLauncher -eq 'none') { 'echo stock launcher left alone' } else { "pm disable-user --user 0 $StockLauncher" }
 
 $apk = 'app\build\outputs\apk\release\app-release.apk'
+# Tordroid-CleanYourTV: a first install gets the family theme (see the -Theme note at the end of this script).
+$freshInstall = -not ("$(& $py -I ..\tools\tv.py 'pm path com.gathin.tvhome' 2>$null)" -match 'package:')
 & $py -I ..\tools\b64push.py $apk /data/local/tmp/tvhome.apk
 if ($LASTEXITCODE -ne 0) { throw 'APK upload failed' }
 $out = & $py -I ..\tools\tv.py 'pm install -r /data/local/tmp/tvhome.apk; rm -f /data/local/tmp/tvhome.apk'
@@ -234,4 +238,14 @@ $out = ($step | & $py -I ..\tools\tv.py --batch) -join "`n"
 Write-Host $out
 # Only a line that is the marker and nothing else counts: tv.py --batch echoes the step, which contains it too.
 if (($out -split '\r?\n') -cnotcontains $mark) { throw "WRITE_SECURE_SETTINGS is not in the state this install asked for ($mark missing): $hint. The launcher is installed and is Home. Check by hand: tools\tv.py 'dumpsys package com.gathin.tvhome'" }
+# Tordroid-CleanYourTV default theme. A first install (the launcher was not on the TV before this run) gets
+# themes\family. -Theme <theme folder> pushes that theme instead, on any run; -Theme none never pushes one, and
+# an update without -Theme leaves the theme already on the TV alone. Home is already the new launcher here, so a
+# theme that fails to push only prints a warning: tools\theme.ps1 can be run again on its own.
+$themeDir = if ($Theme -eq 'none') { '' } elseif ($Theme) { $Theme } elseif ($freshInstall) { '..\themes\family' } else { '' }
+if ($themeDir) {
+    Write-Host "Pushing the theme $themeDir"
+    & powershell -NoProfile -ExecutionPolicy Bypass -File ..\tools\theme.ps1 -TvHost $TvHost $themeDir
+    if ($LASTEXITCODE -ne 0) { Write-Warning 'the theme was not pushed; the launcher is installed. Try: tools\theme.ps1 -TvHost <tv ip> themes\family' }
+}
 Write-Host 'Installed. Press Home on the remote to see it.'

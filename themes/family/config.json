@@ -4,7 +4,7 @@
   "dock_band": false,
   "glass_style": "rim",
   "dock_title": false,
-  "columns": 6,
+  "columns": 5,
   "ambient_glow": false,
   "app_glow": false,
   "icon_only_buttons": true,

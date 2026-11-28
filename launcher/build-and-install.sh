@@ -120,6 +120,12 @@ HOME_QUERY='cmd package resolve-activity --brief -a android.intent.action.MAIN -
 if [ "$STOCK_LAUNCHER" = none ]; then DISABLE_STOCK="echo stock launcher left alone"
 else DISABLE_STOCK="pm disable-user --user 0 $STOCK_LAUNCHER"; fi
 APK=app/build/outputs/apk/release/app-release.apk
+# Tordroid-CleanYourTV: a first install gets the family theme (see the THEME note at the end of this script).
+FRESH_INSTALL=0
+case "$("$PY" -I ../tools/tv.py 'pm path com.gathin.tvhome' 2>/dev/null || true)" in
+  *package:*) ;;
+  *) FRESH_INSTALL=1 ;;
+esac
 "$PY" -I ../tools/b64push.py "$APK" /data/local/tmp/tvhome.apk
 # Install on its own: in the batch below a failed install (e.g. "not enough space" on a full /data)
 # would not stop the stock launcher from being disabled.
@@ -308,5 +314,18 @@ if [ "$ACK_FOUND" != 1 ]; then
   echo "ERROR: WRITE_SECURE_SETTINGS is not in the state this install asked for ($MARK missing): $HINT." >&2
   echo "The launcher is installed and is Home. Check by hand: tools/tv.py 'dumpsys package com.gathin.tvhome' | grep $SECURE" >&2
   exit 1
+fi
+# Tordroid-CleanYourTV default theme. A first install (the launcher was not on the TV before this run) gets
+# themes/family. THEME=<theme folder> pushes that theme instead, on any run; THEME=none never pushes one, and an
+# update with THEME unset leaves the theme already on the TV alone. Home is already the new launcher here, so a
+# theme that fails to push only prints a warning: tools/theme.sh can be run again on its own.
+THEME_DIR=""
+if [ "${THEME:-}" = none ]; then THEME_DIR=""
+elif [ -n "${THEME:-}" ]; then THEME_DIR="$THEME"
+elif [ "$FRESH_INSTALL" = 1 ]; then THEME_DIR=../themes/family; fi
+if [ -n "$THEME_DIR" ]; then
+  echo "Pushing the theme $THEME_DIR"
+  TV_HOST="$TV_HOST" ../tools/theme.sh "$THEME_DIR" \
+    || echo "WARNING: the theme was not pushed; the launcher is installed. Try: TV_HOST=<tv ip> tools/theme.sh themes/family" >&2
 fi
 echo "Installed. Press Home on the remote to see it."
