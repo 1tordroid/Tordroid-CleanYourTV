@@ -5,7 +5,7 @@
 <p align="center"><b>A clean, ad-free home screen for Android TV and Google TV, with the remote's Home, YouTube, Settings and volume buttons still working.</b></p>
 
 <p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV Home on the tested Xiaomi TV X Pro 43 (2025): the family theme with the owner's own line under the clock; each app tile is blurred for privacy"></p>
-<p align="center"><sub>Home on the tested Xiaomi TV X Pro 43 (2025): the family theme, five apps per row and your own line under the clock. App tiles blurred for privacy.</sub></p>
+<p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.2%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.2, beta"></a>
@@ -22,16 +22,40 @@
 
 ## Download
 
-**Tordroid CleanYourTV 3.6.0-tordroid.2** (beta - tested by unit tests, first TV tests welcome):
-https://tordroid.com/apps/cleanyourtv/ or the
+One APK for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New versions are announced on
+Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
+
+**Tordroid CleanYourTV 3.6.0-tordroid.2:** https://tordroid.com/apps/cleanyourtv/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2).
-New versions are announced on Telegram first: **Support and releases:**
-[Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
+
+| | |
+|---|---|
+| **File** | `Tordroid-CleanYourTV-3.6.0-tordroid.2.apk`, 734 KB, Android TV 8.0+ |
+| **SHA-256 of the APK** | `83f6f65b7838689112cbebd0ec7b2cd81f0138511d8947cb61e0e5aa4442cc83` |
+| **Signing certificate SHA-256** | `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94` |
+
+Beta - tested by unit tests, first TV tests welcome. This build passed 351 unit tests and lint; it has not been run on an
+emulator or a TV yet. It is signed with the same key as 3.6.0-tordroid.1, so it installs over it. The setup it supports
+was tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on 28 November 2026 with a
+separate helper app that carries the same logic.
+
+Had CleanYourTV from upstream on the TV? Uninstall it first: this APK is signed with this fork's own key, so Android
+will not update the old one.
 
 **Guides:** [Every way to set up your TV](docs/GUIDE-NORMAL-USERS.md) ·
 [PC script, phone or TV over ADB](docs/GUIDE-ADB-FROM-PHONE.md) · [With an AI assistant](docs/GUIDE-WITH-AI.md) ·
 [Problems and fixes](docs/PROBLEMS-AND-FIXES.md) · [How this TV got here](docs/HISTORY.md) ·
 [Changes in this fork](CHANGELOG-TORDROID.md) · [Security and privacy](SECURITY.md)
+
+## Screenshots
+
+Taken on the tested TV on 28 November 2026. Each app tile, profile and notification is blurred on its own; the rest is
+what the TV shows.
+
+| | | |
+|---|---|---|
+| ![Tordroid CleanYourTV Home on the tested Xiaomi TV X Pro 43 (2025): the family theme with a personal line and a pink heart under the clock; each app tile is blurred](docs/tordroid/home.webp) | ![Google TV's settings panel opened by the remote's Settings button over Tordroid CleanYourTV; the app tiles, the profile picture and the notifications are blurred](docs/tordroid/settings-panel.webp) | ![YouTube opened by the remote's YouTube button; the profile pictures and names are blurred](docs/tordroid/youtube-button.webp) |
+| *Home: the family theme, five apps per row, and your own line under the clock (Edit my line).* | *The Settings button opens Google TV's settings panel, and it stays open.* | *The YouTube button works again, with Google TV's launcher kept on but quiet.* |
 
 ## What is different in this fork
 
@@ -62,10 +86,10 @@ TV has upstream's build, uninstall it first: Android refuses an update signed wi
 | Rank | Path | What you need | Effort | Result |
 |---|---|---|---|---|
 | 1 | **Recommended: with an AI assistant** ([guide](docs/GUIDE-WITH-AI.md)) | A computer with a coding assistant; the TV on the same network | Low: answer a few questions | Full setup; it runs and checks every step and handles differences between TVs |
-| 2 | **Second best: the one-command PC script** ([guide](docs/GUIDE-ADB-FROM-PHONE.md#2-second-best-the-one-command-pc-script)) | Windows: `tools\tordroid-setup.ps1`; Mac or Linux: `tools/tordroid-setup.sh`; adb | Low: one command | Full setup, checked step by step, with a saved undo list |
+| 2 | **Second best: the one-command PC script** ([guide](docs/GUIDE-ADB-FROM-PHONE.md#2-second-best-the-one-command-pc-script)) | A Windows PC (PowerShell), or a Mac or Linux computer, with adb | Low: one command | Full setup, checked step by step, with a saved undo list |
 | 3 | **Phone only: one line in a phone ADB app** ([guide](docs/GUIDE-ADB-FROM-PHONE.md#3-phone-only-one-line-in-a-phone-adb-app)) | An Android phone on the same Wi-Fi | Medium: connect, paste one line | Full setup, with an undo list saved on the TV |
 | 4 | **TV only: one line in an ADB shell app on the TV** ([guide](docs/GUIDE-ADB-FROM-PHONE.md#4-tv-only-one-line-in-an-adb-shell-app-on-the-tv)) | An ADB shell app on the TV | Medium to high: pairing on the TV itself | Full setup, with an undo list saved on the TV |
-| 5 | **Simplest but partial: just the app** ([guide](docs/GUIDE-NORMAL-USERS.md#5-simplest-but-partial-just-the-app)) | The TV and its remote | Lowest | New home screen and Home button only; no debloat |
+| 5 | **Simplest but partial: just the app** ([guide](docs/GUIDE-NORMAL-USERS.md#5-simplest-but-partial-just-the-app)) | The TV and its remote | Lowest | New home screen and Home button only; no debloat, and Google TV's launcher keeps running in the background |
 
 By hand instead: [every command in one numbered list](docs/GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each
 with its undo.
@@ -123,7 +147,7 @@ Xiaomi-specific steps (Xiaomi's quick settings for the Settings button) do not c
 
 ### Every other TV
 
-Upstream's full list of 518 TV models from 140 brands is kept unchanged further down, under
+Upstream's full list of 518 TV models from 140 brands is kept unchanged in the repository's README, under
 [Upstream CleanYourTV: Supported TVs](#supported-tvs), and can be searched at
 [cleanyour.tv/tvs](https://cleanyour.tv/tvs).
 
@@ -133,7 +157,7 @@ Upstream's full list of 518 TV models from 140 brands is kept unchanged further 
   are announced there.
 - **Something not working on your TV?** Start with [Problems and fixes](docs/PROBLEMS-AND-FIXES.md) and the
   [Check the remote](docs/GUIDE-NORMAL-USERS.md#check-the-remote) steps, then ask on Telegram.
-- **Security problems:** report them privately through this repository's Security tab, see [SECURITY.md](SECURITY.md).
+- **Security problems:** report them privately through the GitHub repository's Security tab, see [SECURITY.md](SECURITY.md).
 
 ## People
 
@@ -145,7 +169,7 @@ Upstream's full list of 518 TV models from 140 brands is kept unchanged further 
    [contributors](https://github.com/Gathin23/cleanyourtv/graphs/contributors).
 
 This fork stays MIT-licensed ([LICENSE](LICENSE)); the family theme's drawings stay CC0
-([credits](themes/family/CREDITS.md)).
+([credits](themes/family/CREDITS.md)). Changes in this fork: [changelog](CHANGELOG-TORDROID.md).
 
 ---
 
