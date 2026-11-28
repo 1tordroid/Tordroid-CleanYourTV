@@ -229,3 +229,50 @@ Miracast stayed enabled. Checked across two reboots on the day; this is not a cl
   same network connection, with no new authorisation prompt: with `tools/adbkey/` empty, `tools/tv.py` signs with
   the same `~/.android/adbkey`. The Play Store offers Nuvio as `com.nuvio.app` (not `com.nuvio.tv`) and Jellyfin
   as `org.jellyfin.androidtv`; it does not offer the Home Assistant app on this set ("not compatible").
+
+## Another unit: every remote button with no key helper bound (tested 28 Nov 2026)
+
+Reported for the [Tordroid-CleanYourTV](../../README.md) fork. Same `MiTV-MZTU0` model; screen size not recorded.
+
+| Field | Observed value |
+|---|---|
+| Android model / board platform | `MiTV-MZTU0` / `merak` (MediaTek MT5896) |
+| System | Google TV on Android 14 |
+| Firmware | build family `UKN1.240806.017`, `V816.0.26.x` |
+| Memory | 2 GB board, 1.83 GB reported |
+| ABI | 32-bit userspace, `armeabi-v7a` only |
+| Display | 4K panel, 1080p UI |
+| Resolved Home | `com.gathin.tvhome/.MainActivity`, reached through the redirect below |
+
+The goal was CleanYourTV as Home with the YouTube button, Home, the Settings button and a held volume button
+all working. Everything below was checked with the real remote over one session on 28 November 2026; this is
+not a claim of several-day validation, and no new list is added here.
+
+- **A held volume button stops repeating with any key-filtering helper bound** - the launcher's
+  `InputKeyService`, its `HomeKeyService` or a button mapper - and the Settings button misbehaves with it, as
+  [#3360](https://github.com/Gathin23/cleanyourtv/issues/3360) describes. The system's key repeat stops while an
+  input filter is active, so this unit was set up with no key helper bound at all.
+- **YouTube button with launcherx disabled:** `KEYCODE_BUTTON_3` (190) is routed by the system's global-key map
+  to launcherx's `GlobalKeyListener_Receiver`, so with launcherx disabled and no helper the button does nothing.
+- **Settings button:** `KEYCODE_SETTINGS` goes to `mitv.service`, and needs `com.xiaomi.tvqs.overseas.y24`
+  enabled. The list in [examples/xiaomi-tv-a-pro-2026](../../examples/xiaomi-tv-a-pro-2026/debloat.txt)
+  disables that package, so a unit cleaned with it loses the button until it is enabled again.
+- **The setup that worked:** launcherx enabled again for the YouTube button, with
+  `cmd appops set com.google.android.apps.tv.launcherx RUN_ANY_IN_BACKGROUND ignore`, the same for
+  `RUN_IN_BACKGROUND`, `cmd appops write-settings` and `am set-standby-bucket com.google.android.apps.tv.launcherx restricted`;
+  `com.xiaomi.tvqs.overseas.y24` enabled; no key helper bound. With launcherx enabled, Home resolves to launcherx
+  on this firmware even with CleanYourTV holding the Home role, so a small accessibility service with no key
+  filtering and no window-content access opens the CleanYourTV launcher whenever Google TV's home
+  (`HomeActivity` or its root `FrameLayout`) appears. It leaves Google TV's Settings dashboard
+  (`DashboardActivity` / `DashboardHandler`) alone, so the Settings button keeps working. On 28 November this
+  ran as a separate helper app; the fork's app (Tordroid CleanYourTV, coming soon) carries the same logic
+  inside the launcher as the "Home button helper" (`com.gathin.tvhome/.HomeRedirectService`). The steps are in [the fork's ADB guide](../GUIDE-ADB-FROM-PHONE.md) and the whole story in
+  [PROBLEMS-AND-FIXES](../PROBLEMS-AND-FIXES.md).
+- **Result:** the YouTube button, Home, a held Volume + or - and the Settings button all worked. Google TV's
+  home may flash for a moment after Home before the launcher comes up.
+- **Standby bucket:** read back later, `am get-standby-bucket com.google.android.apps.tv.launcherx` answered `5`
+  (exempt) rather than restricted; the two app-ops held. Whether the bucket command has any effect on this
+  system app is not established.
+- **Undo:** the app-ops back to `default` with `cmd appops write-settings`, `am set-standby-bucket ... active`, and
+  the helper switched off in Settings > Accessibility; the exact commands are in
+  [the fork's ADB guide](../GUIDE-ADB-FROM-PHONE.md#undo).
