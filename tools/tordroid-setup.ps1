@@ -97,7 +97,7 @@ $script:StateFile = ''
 if (-not $DryRun) {
     $safe = ($Serial -replace '[^0-9A-Za-z.\-]', '_')
     $script:StateFile = Join-Path $PSScriptRoot ("tordroid-state-{0}-{1}.txt" -f $safe, (Get-Date -Format 'yyyyMMdd-HHmmss'))
-    Set-Content -Path $script:StateFile -Value "# Tordroid-CleanYourTV state before setup; tools\tordroid-undo.ps1 reads this." -Encoding utf8
+    Set-Content -Path $script:StateFile -Value "# Tordroid-CleanYourTV state before setup, read by the undo script." -Encoding utf8
     Save-State 'serial' $Serial
     Save-State 'time' (Get-Date).ToString('s')
     Write-Ok "undo list: $script:StateFile"
