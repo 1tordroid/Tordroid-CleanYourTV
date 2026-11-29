@@ -68,6 +68,32 @@ final class Config {
     static boolean storageArrived(boolean mountedAtLoad, String state) {
         return !mountedAtLoad && Environment.MEDIA_MOUNTED.equals(state);
     }
+
+    /**
+     * True when a Config loaded no wallpaper although it should have one: the wallpaper is on (not switched off by
+     * the theme or on the TV) and either the theme names one (a rotation, "wallpaper": true or an on-TV pick) or the
+     * theme folder could not be read at all. The storage state alone is not trusted for this.
+     */
+    static boolean wallpaperMissing(boolean on, boolean named, boolean dirReadable, boolean loadedAny) {
+        return on && !loadedAny && (named || !dirReadable);
+    }
+
+    /**
+     * True when a Home whose Config had its wallpaper missing can read one in {@code dir} now, the way load looks
+     * for it: wallpaper.jpg, the wallpapers/ collection when the theme rotates, or the picture picked on the TV.
+     */
+    static boolean wallpaperArrived(boolean missing, File dir, boolean rotation, String choice) {
+        if (!missing || dir == null) return false;
+        File single = new File(dir, WALLPAPER_NAME);
+        if (single.isFile() && single.length() > 0) return true;
+        List<File> collection = WallpaperRotation.images(new File(dir, "wallpapers"));
+        return rotation ? !collection.isEmpty() : choice != null && WallpaperRotation.find(collection, choice) != null;
+    }
+
+    /** wallpaperArrived for this Config and the theme folder {@code dir}. */
+    boolean wallpaperArrived(File dir) {
+        return wallpaperArrived(wallpaperMissing, dir, wallpaperRotationMinutes > 0, wallpaperChoice);
+    }
     private static final String THEME_REVISION_NAME = "theme_revision";
     private static final String THEME_SIGNATURE_KEY = "theme_signature";
 
@@ -119,6 +145,10 @@ final class Config {
     boolean personalLineOn;
     String personalLineText = "";
     String personalLineEmoji = "";
+    /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
+    boolean wallpaperMissing;
+    /** The on-TV wallpaper pick load saw (WALLPAPER_CHOICE_KEY), or null. */
+    String wallpaperChoice;
     final boolean moduleCards;
     /** Calmer motion for weak GPUs (config.xml, reduced_motion): stiff spring, short fades, no replay. */
     final boolean reducedMotion;
@@ -722,6 +752,9 @@ final class Config {
         // An on-TV wallpaper pick overrides the theme: a filename from the wallpapers/
         // collection, or "none". Unset means the theme decides (off by default).
         String wallpaperChoice = choices.getString(WALLPAPER_CHOICE_KEY, null);
+        // Read before the pick below changes it: whether this Home should show a wallpaper it could not read.
+        boolean wallpaperOn = wallpaperEnabled && !WallpaperRotation.CHOICE_NONE.equals(wallpaperChoice);
+        boolean wallpaperNamed = rotationMinutes > 0 || wallpaperChoice != null || (json != null && json.has("wallpaper"));
         List<File> chosen = WallpaperRotation.chosen(dir == null ? Collections.emptyList()
                 : WallpaperRotation.images(new File(dir, "wallpapers")), wallpaper, wallpaperChoice);
         if (chosen != null) {
@@ -771,6 +804,9 @@ final class Config {
         loaded.personalLineOn = lineOn;
         loaded.personalLineText = PersonalLine.clean(lineText);
         loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
+        loaded.wallpaperChoice = wallpaperChoice;
+        loaded.wallpaperMissing = wallpaperMissing(wallpaperOn, wallpaperNamed,
+                mounted && dir != null && dir.canRead(), !wallpapers.isEmpty());
         return loaded;
     }
 

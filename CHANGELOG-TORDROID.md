@@ -4,6 +4,26 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.6.0-tordroid.4 (2026-11-29): the wallpaper check no longer trusts the storage state alone
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.4.apk` (752,087 B, SHA-256
+`413312d95c20dcea865e1ee7c41b08fe0d6e53fbc69d6de9708c772e9d2a0f56`), signed with the same key as 3.6.0-tordroid.1
+(certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
+Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.4).
+
+- **Fix, more robust: no wallpaper after restarting the TV.** 3.6.0-tordroid.3 rebuilt Home only when the TV reported
+  its storage as newly mounted. Home now also remembers when it loaded without the wallpaper its theme asks for (a
+  rotation, `"wallpaper": true` or a picture picked on the TV), or could not read the theme folder at all, and rebuilds
+  once as soon as those pictures can be read: on the mount broadcast, the next return to Home or the next minute.
+- **Tested on a second TV.** On 29 November 2026 a second Xiaomi TV X Pro 43 (2025) with the same firmware was set
+  up with this version and `tools/tordroid-setup.ps1`; the Home, YouTube and Settings buttons worked. The wallpaper
+  fix itself is checked by unit tests.
+- **Why Google TV's home shows for a moment after Home:** on Google TV the Home key passes through Google TV's own
+  home before Tordroid CleanYourTV opens. Switching off Google TV's launcher removes that, but the remote's YouTube
+  button then stops working, so the setup keeps it on.
+- Version `3.6.0-tordroid.4` (code 19). 353 unit tests and lint pass.
+
 ## v3.6.0-tordroid.3 (2026-11-29): the wallpaper comes back after a TV restart
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.3.apk` (751,571 B, SHA-256
