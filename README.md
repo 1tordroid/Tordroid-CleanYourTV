@@ -8,7 +8,7 @@
 <p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.2%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.2, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.3"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.3%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.3, beta"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
   <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
@@ -25,16 +25,16 @@
 One APK for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New versions are announced on
 Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
-**Tordroid CleanYourTV 3.6.0-tordroid.2:** https://tordroid.com/apps/cleanyourtv/ or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2).
+**Tordroid CleanYourTV 3.6.0-tordroid.3:** https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.3).
 
 | | |
 |---|---|
-| **File** | `Tordroid-CleanYourTV-3.6.0-tordroid.2.apk`, 734 KB, Android TV 8.0+ |
-| **SHA-256 of the APK** | `83f6f65b7838689112cbebd0ec7b2cd81f0138511d8947cb61e0e5aa4442cc83` |
+| **File** | `Tordroid-CleanYourTV-3.6.0-tordroid.3.apk`, 734 KB, Android TV 8.0+ |
+| **SHA-256 of the APK** | `c86083452d12efaa5133e6e1ec68de1590c35b9cd8b2b27cf328927e2f348fdc` |
 | **Signing certificate SHA-256** | `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94` |
 
-Beta - tested by unit tests, first TV tests welcome. This build passed 351 unit tests and lint; it has not been run on an
+Beta - tested by unit tests, first TV tests welcome. This build passed 352 unit tests and lint; it has not been run on an
 emulator or a TV yet. It is signed with the same key as 3.6.0-tordroid.1, so it installs over it. The setup it supports
 was tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on 28 November 2026 with a
 separate helper app that carries the same logic.

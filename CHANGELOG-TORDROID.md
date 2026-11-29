@@ -4,6 +4,22 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.6.0-tordroid.3 (2026-11-29): the wallpaper comes back after a TV restart
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.3.apk` (751,571 B, SHA-256
+`c86083452d12efaa5133e6e1ec68de1590c35b9cd8b2b27cf328927e2f348fdc`), signed with the same key as 3.6.0-tordroid.1
+(certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
+Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.3).
+
+- **Fix: no wallpaper after restarting the TV.** Home can start before the TV's storage is mounted. It then kept the
+  theme (from its own copy of config.json) but showed a black background, because the wallpapers live only on that
+  storage, and they stayed away until the launcher was force-stopped. Home now rebuilds once the storage is mounted
+  (on the mount broadcast, on the next return to Home or at the next minute) and the wallpaper appears without a
+  restart of the app.
+- Version `3.6.0-tordroid.3` (code 18). 352 unit tests and lint pass. The fault was seen on the Xiaomi TV X Pro 43
+  (2025) with an older build of the launcher; this build has not been run on a TV yet.
+
 ## v3.6.0-tordroid.2 (2026-11-28): new logo and TV banner
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.2.apk` (751,427 B, SHA-256
