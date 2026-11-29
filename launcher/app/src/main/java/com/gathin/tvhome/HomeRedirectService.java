@@ -96,6 +96,12 @@ public final class HomeRedirectService extends AccessibilityService {
         }
     }
 
+    @Override
+    public boolean onUnbind(Intent intent) {
+        handler.removeCallbacks(redirect);
+        return super.onUnbind(intent);
+    }
+
     static final int IGNORE = 0;
     static final int REDIRECT = 1;
     static final int PANEL_OPENED = 2;
@@ -118,7 +124,7 @@ public final class HomeRedirectService extends AccessibilityService {
 
     @Override
     public void onInterrupt() {
-        // Nothing in progress to interrupt.
+        handler.removeCallbacks(redirect);
     }
 
     /** True when the owner switched this helper on in Settings > Accessibility. */
