@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -66,9 +68,22 @@ public final class HomeRedirectService extends AccessibilityService {
         }
         if (action != REDIRECT) return;
         panelOpen = false;
-        long now = SystemClock.uptimeMillis();
-        if (now - lastRedirectUptime < DEBOUNCE_MS) return;
-        lastRedirectUptime = now;
+        long wait = lastRedirectUptime + DEBOUNCE_MS - SystemClock.uptimeMillis();
+        if (wait > 0) {
+            // Home pressed again within the guard (fast repeats): switch once when it ends, not never.
+            handler.removeCallbacks(redirect);
+            handler.postDelayed(redirect, wait);
+            return;
+        }
+        redirect.run();
+    }
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable redirect = this::redirectNow;
+
+    private void redirectNow() {
+        handler.removeCallbacks(redirect);
+        lastRedirectUptime = SystemClock.uptimeMillis();
         Intent home = new Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_HOME)
                 .setComponent(new ComponentName(this, MainActivity.class))

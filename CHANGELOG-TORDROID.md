@@ -4,6 +4,20 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.6.0-tordroid.5 (2026-11-29): the Home button answers fast repeats
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.5.apk` (752,115 B, SHA-256
+`25d6becb6a2e77d2e649f247ab28924c00df495d2426f3472e2d1234eff30182`), signed with the same key as 3.6.0-tordroid.1
+(certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
+Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.5).
+
+- **Fix: the Home button is more responsive when pressed quickly in a row.** The Home button helper keeps a 700 ms
+  guard between redirects so a single press does not switch twice. A second press inside that guard used to be
+  dropped, so a quick double press could leave Google TV's home on screen until the next press. It is now held and
+  runs once as soon as the guard ends, so a fast repeat still lands on Tordroid CleanYourTV.
+- Version `3.6.0-tordroid.5` (code 20). 353 unit tests and lint pass.
+
 ## v3.6.0-tordroid.4 (2026-11-29): the wallpaper check no longer trusts the storage state alone
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.4.apk` (752,087 B, SHA-256
