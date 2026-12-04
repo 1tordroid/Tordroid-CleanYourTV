@@ -13,7 +13,8 @@ no ads and no tracking. It asks for the same small set of permissions as upstrea
 settings, your line and the theme files on the TV.
 
 **The accessibility service.** The app contains one accessibility service of its own, the **Home button helper**
-(`com.gathin.tvhome/.HomeRedirectService`). It is off until you switch it on in Settings > Accessibility.
+(`com.tordroid.cleanyourtv/com.gathin.tvhome.HomeRedirectService`; `com.gathin.tvhome/.HomeRedirectService` in
+3.6.0-tordroid.5 and before). It is off until you switch it on in Settings > Accessibility.
 
 - It **does**: receive window events (which screen opened) from Google TV's launcher
   (`com.google.android.apps.tv.launcherx`) and from this app only, and open this launcher when Google TV's home

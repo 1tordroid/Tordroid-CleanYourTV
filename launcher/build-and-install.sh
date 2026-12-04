@@ -360,7 +360,7 @@ elif [ -n "${THEME:-}" ]; then THEME_DIR="$THEME"
 elif [ "$FRESH_INSTALL" = 1 ]; then THEME_DIR=../themes/family; fi
 if [ -n "$THEME_DIR" ]; then
   echo "Pushing the theme $THEME_DIR"
-  TV_HOST="$TV_HOST" ../tools/theme.sh "$THEME_DIR" \
+  TV_HOST="$TV_HOST" LAUNCHER_APPLICATION_ID="$APP_ID" ../tools/theme.sh "$THEME_DIR" \
     || echo "WARNING: the theme was not pushed; the launcher is installed. Try: TV_HOST=<tv ip> tools/theme.sh themes/family" >&2
 fi
 echo "Installed. Press Home on the remote to see it."

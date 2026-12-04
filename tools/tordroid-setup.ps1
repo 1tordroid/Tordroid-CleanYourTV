@@ -8,7 +8,7 @@
 #   2. Google TV's launcher (launcherx), if present: enabled (YouTube button) and kept from running in the background.
 #   3. Xiaomi quick settings (com.xiaomi.tvqs.overseas.y24), if present: enabled (Settings button).
 #   4. Google's voice app (com.google.android.katniss), if present: stays enabled, kept from running in the background.
-#   5. Tordroid CleanYourTV (com.gathin.tvhome), if installed: set as Home.
+#   5. Tordroid CleanYourTV (com.tordroid.cleanyourtv; com.gathin.tvhome before 3.6.0-tordroid.6), if installed: set as Home.
 #   6. Its Home button helper, if this version of the app has it: switched on; the launcher's key-filtering helpers
 #      (InputKeyService, HomeKeyService) switched off, because they stop a held volume key from repeating (#3360).
 # Every package it disables and every setting it changes goes, with the value before, into a state file next to this
@@ -27,10 +27,13 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$Launcher = 'com.gathin.tvhome'
-$Helper = 'com.gathin.tvhome/com.gathin.tvhome.HomeRedirectService'
-$KeyHelpers = @('com.gathin.tvhome/com.gathin.tvhome.InputKeyService', 'com.gathin.tvhome/.InputKeyService',
-    'com.gathin.tvhome/com.gathin.tvhome.HomeKeyService', 'com.gathin.tvhome/.HomeKeyService')
+# The ready-made APK is com.tordroid.cleanyourtv from 3.6.0-tordroid.6 on; older ones (and CleanYourTV itself) are
+# com.gathin.tvhome. The one on the TV is picked after connecting. The classes stay in com.gathin.tvhome either way,
+# so components are always spelled in full.
+$Launcher = 'com.tordroid.cleanyourtv'
+$OldLauncher = 'com.gathin.tvhome'
+$Cls = 'com.gathin.tvhome'
+$KeyHelpers = @(foreach ($p in $Launcher, $OldLauncher) { foreach ($s in 'InputKeyService', 'HomeKeyService') { "$p/$Cls.$s"; "$p/.$s" } })
 $GoogleTv = 'com.google.android.apps.tv.launcherx'
 $XiaomiQs = 'com.xiaomi.tvqs.overseas.y24'
 $Voice = 'com.google.android.katniss'
@@ -91,6 +94,8 @@ if ($state -ne 'device') { Stop-Setup "the TV did not accept the connection ($st
 Write-Ok 'connected'
 Write-Host ("   model: {0}, Android {1}, build {2}" -f (Invoke-Tv 'getprop ro.product.model'),
     (Invoke-Tv 'getprop ro.build.version.release'), (Invoke-Tv 'getprop ro.build.display.id'))
+if (-not (Test-Package $Launcher) -and (Test-Package $OldLauncher)) { $Launcher = $OldLauncher }
+$Helper = "$Launcher/$Cls.HomeRedirectService"
 
 $script:Failed = 0
 $script:StateFile = ''
@@ -110,7 +115,7 @@ Write-Step '1. Debloat (disable, never uninstall)'
 $wifiOwner = Invoke-Tv "dumpsys wifi | grep -o 'cname=[^ ]*' | sort -u"
 $packages = Get-Content $List | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ }
 foreach ($p in $packages) {
-    if ($p -in @($GoogleTv, $XiaomiQs, $Voice, $Launcher)) { Write-Skip "$p is kept on purpose"; continue }
+    if ($p -in @($GoogleTv, $XiaomiQs, $Voice, $Launcher, $OldLauncher)) { Write-Skip "$p is kept on purpose"; continue }
     if (-not (Test-Package $p)) { Write-Skip "$p is not on this TV"; continue }
     if (Test-Disabled $p) { Write-Ok "$p was already off"; continue }
     if ($p -eq $Wizard -and $wifiOwner -match 'setupwraith') {
@@ -163,7 +168,7 @@ if (-not (Test-Package $Launcher)) {
     Write-Skip 'Tordroid CleanYourTV is not installed yet: download it from https://tordroid.com/apps/cleanyourtv/, then run this again'
 } else {
     Save-State 'home_before' ((Invoke-Tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME') -split "`r?`n" | Select-Object -Last 1)
-    $out = Set-Tv "cmd package set-home-activity --user 0 $Launcher/.MainActivity"
+    $out = Set-Tv "cmd package set-home-activity --user 0 $Launcher/$Cls.MainActivity"
     if (-not $DryRun) { if ($out -match 'Success') { Write-Ok 'set as Home' } else { Write-Failed "the TV answered: $out" } }
 }
 
@@ -172,7 +177,7 @@ $before = Invoke-Tv 'settings get secure enabled_accessibility_services'
 $hasHelper = (Test-Package $Launcher) -and ((Invoke-Tv "dumpsys package $Launcher | grep -c HomeRedirectService") -match '^[1-9]')
 $keep = @()
 if ($before -and $before -ne 'null') { $keep = @($before -split ':' | Where-Object { $_ -and ($KeyHelpers -notcontains $_) -and ($_ -notmatch 'HomeRedirectService') }) }
-$others = @($keep | Where-Object { $_ -notmatch '^com\.gathin\.tvhome/' })
+$others = @($keep | Where-Object { $_ -notmatch '^(com\.gathin\.tvhome|com\.tordroid\.cleanyourtv)/' })
 if ($others.Count -gt 0) {
     Write-Host "   These other accessibility services stay on: $($others -join ', ')"
     Write-Host '   If one is a button mapper, switch it off yourself: any key filter stops held volume from repeating (#3360).'

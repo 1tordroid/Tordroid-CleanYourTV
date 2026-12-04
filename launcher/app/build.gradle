@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 20
-        versionName '3.6.0-tordroid.5'
+        versionCode 21
+        versionName '3.6.0-tordroid.6'
     }
 
     buildTypes {
@@ -33,6 +33,9 @@ android {
     // theme with tools/theme.sh instead) leaves those 125 KB out.
     if (providers.gradleProperty('tordroidRelease').getOrElse('false') == 'true') {
         sourceSets.main.assets.srcDirs += 'src/tordroid/assets'
+        // Its own identity, so it never clashes with CleanYourTV's com.gathin.tvhome on a TV that has both.
+        // The classes stay in com.gathin.tvhome; -PlauncherApplicationId=<pkg> still wins.
+        defaultConfig.applicationId = providers.gradleProperty('launcherApplicationId').getOrElse('com.tordroid.cleanyourtv')
     }
 
     // Tordroid-CleanYourTV: the fork's own release key, only on the machine that builds the ready-made APK.

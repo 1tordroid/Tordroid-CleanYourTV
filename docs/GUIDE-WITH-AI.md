@@ -36,7 +36,9 @@ This is the Tordroid-CleanYourTV fork. Also follow these, they were tested on a 
 - Do not enable InputKeyService, HomeKeyService or any key-filtering accessibility service: they stop a held volume
   key from repeating and break the Settings button (upstream #3360).
 - Install the Tordroid CleanYourTV APK if I give you one, set it as Home, and switch on its Home button helper:
-  com.gathin.tvhome/com.gathin.tvhome.HomeRedirectService (append it to the accessibility list, keep the others).
+  com.tordroid.cleanyourtv/com.gathin.tvhome.HomeRedirectService (append it to the accessibility list, keep the
+  others). A Tordroid CleanYourTV older than 3.6.0-tordroid.6 is the package com.gathin.tvhome instead: check with
+  `pm path` and use the one installed; the class part after the `/` is the same for both.
 - The family theme (themes/family, five apps per row) is the default. Ask me "Please enter the line you want to
   add (for example a loved one's name)" and "Which emoji do you want to add?". I may skip both. If I answer, either
   set it in the app (Launcher settings > Edit my line), or run

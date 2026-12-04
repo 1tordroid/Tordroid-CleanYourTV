@@ -25,8 +25,12 @@ for arg in "$@"; do
 done
 HERE="$(cd "$(dirname "$0")" && pwd)"
 LIST="${LIST:-$HERE/../examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt}"
-LAUNCHER=com.gathin.tvhome
-HELPER=com.gathin.tvhome/com.gathin.tvhome.HomeRedirectService
+# The ready-made APK is com.tordroid.cleanyourtv from 3.6.0-tordroid.6 on; older ones (and CleanYourTV itself) are
+# com.gathin.tvhome. The one on the TV is picked after connecting. The classes stay in com.gathin.tvhome either way,
+# so components are always spelled in full.
+LAUNCHER=com.tordroid.cleanyourtv
+OLD_LAUNCHER=com.gathin.tvhome
+CLS=com.gathin.tvhome
 GTV=com.google.android.apps.tv.launcherx
 QS=com.xiaomi.tvqs.overseas.y24
 VOICE=com.google.android.katniss
@@ -71,6 +75,8 @@ done
 [ "$S" = device ] || stop "the TV did not accept the connection ($S). Check the address, that debugging is on, and answer the prompt on the TV."
 ok connected
 echo "   model: $(tv 'getprop ro.product.model'), Android $(tv 'getprop ro.build.version.release'), build $(tv 'getprop ro.build.display.id')"
+if ! has "$LAUNCHER" && has "$OLD_LAUNCHER"; then LAUNCHER=$OLD_LAUNCHER; fi
+HELPER=$LAUNCHER/$CLS.HomeRedirectService
 
 if [ "$DRY" = 0 ]; then
   STATE="$HERE/tordroid-state-$(printf '%s' "$SERIAL" | tr -c '0-9A-Za-z.-' '_')-$(date +%Y%m%d-%H%M%S).txt"
@@ -86,7 +92,7 @@ WIFI_OWNER=$(tv "dumpsys wifi | grep -o 'cname=[^ ]*' | sort -u")
 while IFS= read -r raw; do
   p="${raw%%#*}"; p="$(printf '%s' "$p" | tr -d ' \t\r')"
   [ -n "$p" ] || continue
-  case "$p" in "$GTV"|"$QS"|"$VOICE"|"$LAUNCHER") skip "$p is kept on purpose"; continue ;; esac
+  case "$p" in "$GTV"|"$QS"|"$VOICE"|"$LAUNCHER"|"$OLD_LAUNCHER") skip "$p is kept on purpose"; continue ;; esac
   has "$p" || { skip "$p is not on this TV"; continue; }
   off "$p" && { ok "$p was already off"; continue; }
   if [ "$p" = "$WIZARD" ] && printf '%s' "$WIFI_OWNER" | grep -q setupwraith; then
@@ -137,9 +143,9 @@ if ! has "$LAUNCHER"; then
   skip "Tordroid CleanYourTV is not installed yet: download it from https://tordroid.com/apps/cleanyourtv/, then run this again"
 else
   save home_before "$(tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME' | tail -n 1)"
-  if [ "$DRY" = 1 ]; then run "cmd package set-home-activity --user 0 $LAUNCHER/.MainActivity"
+  if [ "$DRY" = 1 ]; then run "cmd package set-home-activity --user 0 $LAUNCHER/$CLS.MainActivity"
   else
-    OUT=$(tv "cmd package set-home-activity --user 0 $LAUNCHER/.MainActivity")
+    OUT=$(tv "cmd package set-home-activity --user 0 $LAUNCHER/$CLS.MainActivity")
     case "$OUT" in *Success*) ok "set as Home" ;; *) failed "the TV answered: $OUT" ;; esac
   fi
 fi
@@ -149,8 +155,8 @@ BEFORE=$(tv 'settings get secure enabled_accessibility_services')
 HAS_HELPER=0
 has "$LAUNCHER" && [ "$(tv "dumpsys package $LAUNCHER | grep -c HomeRedirectService")" != 0 ] && HAS_HELPER=1
 KEEP=$(printf '%s' "$BEFORE" | tr ':' '\n' | grep -v -e '^null$' -e '^$' -e HomeRedirectService \
-  -e '^com\.gathin\.tvhome/\(com\.gathin\.tvhome\)\?\.\(Input\|Home\)KeyService$' | paste -sd: -)
-OTHERS=$(printf '%s' "$KEEP" | tr ':' '\n' | grep -v '^com\.gathin\.tvhome/' | paste -sd, -)
+  -e '^\(com\.gathin\.tvhome\|com\.tordroid\.cleanyourtv\)/\(com\.gathin\.tvhome\)\?\.\(Input\|Home\)KeyService$' | paste -sd: -)
+OTHERS=$(printf '%s' "$KEEP" | tr ':' '\n' | grep -v -e '^com\.gathin\.tvhome/' -e '^com\.tordroid\.cleanyourtv/' | paste -sd, -)
 if [ -n "$OTHERS" ]; then
   echo "   These other accessibility services stay on: $OTHERS"
   echo "   If one is a button mapper, switch it off yourself: any key filter stops held volume from repeating (#3360)."

@@ -270,6 +270,7 @@ if (($out -split '\r?\n') -cnotcontains $mark) { throw "WRITE_SECURE_SETTINGS is
 $themeDir = if ($Theme -eq 'none') { '' } elseif ($Theme) { $Theme } elseif ($freshInstall) { '..\themes\family' } else { '' }
 if ($themeDir) {
     Write-Host "Pushing the theme $themeDir"
+    $env:LAUNCHER_APPLICATION_ID = $appId
     & powershell -NoProfile -ExecutionPolicy Bypass -File ..\tools\theme.ps1 -TvHost $TvHost $themeDir
     if ($LASTEXITCODE -ne 0) { Write-Warning 'the theme was not pushed; the launcher is installed. Try: tools\theme.ps1 -TvHost <tv ip> themes\family' }
 }
