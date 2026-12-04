@@ -157,7 +157,7 @@ else DISABLE_STOCK="pm disable-user --user 0 $STOCK_LAUNCHER"; fi
 APK=app/build/outputs/apk/release/app-release.apk
 # Tordroid-CleanYourTV: a first install gets the family theme (see the THEME note at the end of this script).
 FRESH_INSTALL=0
-case "$("$PY" -I ../tools/tv.py 'pm path com.gathin.tvhome' 2>/dev/null || true)" in
+case "$("$PY" -I ../tools/tv.py "pm path $APP_ID" 2>/dev/null || true)" in
   *package:*) ;;
   *) FRESH_INSTALL=1 ;;
 esac

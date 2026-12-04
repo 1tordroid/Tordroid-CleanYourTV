@@ -127,7 +127,7 @@ $disableStock = if ($StockLauncher -eq 'none') { 'echo stock launcher left alone
 
 $apk = 'app\build\outputs\apk\release\app-release.apk'
 # Tordroid-CleanYourTV: a first install gets the family theme (see the -Theme note at the end of this script).
-$freshInstall = -not ("$(& $py -I ..\tools\tv.py 'pm path com.gathin.tvhome' 2>$null)" -match 'package:')
+$freshInstall = -not ("$(& $py -I ..\tools\tv.py "pm path $appId" 2>$null)" -match 'package:')
 & $py -I ..\tools\b64push.py $apk /data/local/tmp/tvhome.apk
 if ($LASTEXITCODE -ne 0) { throw 'APK upload failed' }
 $out = & $py -I ..\tools\tv.py 'pm install -r /data/local/tmp/tvhome.apk; rm -f /data/local/tmp/tvhome.apk'
