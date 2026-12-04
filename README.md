@@ -12,6 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
   <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://img.shields.io/github/downloads/1tordroid/Tordroid-CleanYourTV/total?label=downloads&color=17b897&labelColor=15181e" alt="Downloads"></a>
 </p>
 
 <p align="center">
@@ -25,7 +26,7 @@
 One APK for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New versions are announced on
 Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
-**Tordroid CleanYourTV 3.6.0-tordroid.6:** https://tordroid.com/apps/cleanyourtv/ or the
+**Tordroid CleanYourTV 3.6.0-tordroid.6:** https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.6).
 
 | | |
