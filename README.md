@@ -8,7 +8,7 @@
 <p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.5"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.5%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.5, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.6"><img src="https://img.shields.io/badge/release-3.6.0--tordroid.6%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.6.0-tordroid.6, beta"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
   <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
@@ -25,23 +25,24 @@
 One APK for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New versions are announced on
 Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
-**Tordroid CleanYourTV 3.6.0-tordroid.5:** https://tordroid.com/apps/cleanyourtv/ or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.5).
+**Tordroid CleanYourTV 3.6.0-tordroid.6:** https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.6).
 
 | | |
 |---|---|
-| **File** | `Tordroid-CleanYourTV-3.6.0-tordroid.5.apk`, 734 KB, Android TV 8.0+ |
-| **SHA-256 of the APK** | `25d6becb6a2e77d2e649f247ab28924c00df495d2426f3472e2d1234eff30182` |
+| **File** | `Tordroid-CleanYourTV-3.6.0-tordroid.6.apk`, 734 KB, Android TV 8.0+ |
+| **Package** | `com.tordroid.cleanyourtv` |
+| **SHA-256 of the APK** | `1b1d82615bf002a20b0f68d3e4837d109a696d6a1c9ec5fe952ea5c9d68afd79` |
 | **Signing certificate SHA-256** | `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94` |
 
-Beta - tested by unit tests, first TV tests welcome. This build passed 353 unit tests and lint. **The Home button is
-more responsive when pressed quickly in a row:** a fast second press inside the 700 ms guard is now held and runs once
-when the guard ends, instead of being dropped. It is signed with the same key as 3.6.0-tordroid.1, so it installs over
-it. The setup it supports was fully tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on
+Beta - tested by unit tests, first TV tests welcome. This build passed 353 unit tests and lint. **It has its own
+package name, `com.tordroid.cleanyourtv`,** so it installs next to CleanYourTV instead of clashing with it. The setup
+it supports was fully tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on
 28 November 2026 with a separate helper app that carries the same logic.
 
-Had CleanYourTV from upstream on the TV? Uninstall it first: this APK is signed with this fork's own key, so Android
-will not update the old one.
+**Updating from 3.6.0-tordroid.5 or older?** Those used `com.gathin.tvhome`, so this one installs as a new app: install
+it, make it Home, switch its Home button helper on again, set your line again, then uninstall the old one
+([details](CHANGELOG-TORDROID.md)).
 
 **Guides:** [Every way to set up your TV](docs/GUIDE-NORMAL-USERS.md) ·
 [PC script, phone or TV over ADB](docs/GUIDE-ADB-FROM-PHONE.md) · [With an AI assistant](docs/GUIDE-WITH-AI.md) ·
@@ -79,8 +80,9 @@ what the TV shows.
   written to the undo list, and the undo puts back exactly that.
 
 Every upstream add-on and theme works with this fork: the config keys, the `addons/` format and the theme tools are
-the same. The app keeps upstream's package name, `com.gathin.tvhome`, but is signed with this fork's own key. If the
-TV has upstream's build, uninstall it first: Android refuses an update signed with a different key.
+the same. From 3.6.0-tordroid.6 the app has its own package name, `com.tordroid.cleanyourtv`, and is signed with this
+fork's own key, so it never replaces or clashes with upstream's `com.gathin.tvhome`; the code inside keeps upstream's
+class names. The theme tools reach it with `LAUNCHER_APPLICATION_ID=com.tordroid.cleanyourtv`.
 
 ## Set up your TV: best result for the least effort first
 

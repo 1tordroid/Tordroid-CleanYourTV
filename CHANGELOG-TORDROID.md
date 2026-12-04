@@ -4,6 +4,26 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.6.0-tordroid.6 (2026-12-04): its own package name, so it installs next to CleanYourTV
+
+Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.6.apk` (752,095 B, SHA-256
+`1b1d82615bf002a20b0f68d3e4837d109a696d6a1c9ec5fe952ea5c9d68afd79`), signed with the same key as 3.6.0-tordroid.1
+(certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`).
+Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.6).
+
+- **New package name: `com.tordroid.cleanyourtv`.** Earlier versions kept CleanYourTV's own `com.gathin.tvhome`, so
+  on a TV with both apps the two clashed. They now install side by side. The code inside keeps upstream's class
+  names, so every add-on and theme works as before.
+- **Updating from 3.6.0-tordroid.5 or older:** this installs as a new app, not over the old one. Install it, make it
+  Home (the first start walks you through it), switch its Home button helper on again in Settings > Accessibility,
+  set your line again with Edit my line, then uninstall the old Tordroid CleanYourTV (`com.gathin.tvhome`).
+  `tools/tordroid-setup.*` and the one-line setup in the ADB guide find whichever version is installed.
+- **Theme tools:** name the app with `LAUNCHER_APPLICATION_ID=com.tordroid.cleanyourtv tools/theme.sh <theme>`
+  (Windows: `$env:LAUNCHER_APPLICATION_ID = 'com.tordroid.cleanyourtv'` before `tools\theme.ps1`).
+- Includes upstream #4610: `build-and-install` spells component names in full under another applicationId.
+- Version `3.6.0-tordroid.6` (code 21). 353 unit tests and lint pass.
+
 ## v3.6.0-tordroid.5 (2026-11-29): the Home button answers fast repeats
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.5.apk` (752,115 B, SHA-256
