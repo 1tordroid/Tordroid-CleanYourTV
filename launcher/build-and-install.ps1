@@ -123,6 +123,15 @@ if (-not $StockLauncher) {
     }
 }
 Write-Host "Stock launcher: $StockLauncher"
+# Skyworth/Coocaa's persistent key service crashes on app buttons with launcherx disabled once a second user
+# exists (see build-and-install.sh, #2973), so stop before anything is pushed.
+if ($StockLauncher -eq 'com.google.android.apps.tv.launcherx') {
+    $keyService = (& $py -I ..\tools\tv.py 'pm path com.smartdevice.global.service') -join "`n"
+    $users = @(& $py -I ..\tools\tv.py 'pm list users' | Where-Object { $_ -match 'UserInfo\{' }).Count
+    if ($keyService -match '(?m)^package:' -and $users -gt 1) {
+        throw "this TV has $users Android users and com.smartdevice.global.service, which crashes on the remote's app buttons once launcherx is disabled, until RescueParty resets settings (#2973). Nothing was pushed or disabled. Keep launcherx and run again with -StockLauncher none (stock_home_redirect), or remove a profile nobody uses with 'pm remove-user <id>' first; docs/TROUBLESHOOTING.md has both."
+    }
+}
 $disableStock = if ($StockLauncher -eq 'none') { 'echo stock launcher left alone' } else { "pm disable-user --user 0 $StockLauncher" }
 
 $apk = 'app\build\outputs\apk\release\app-release.apk'
@@ -262,7 +271,7 @@ if ($RestoreKeyServices) {
 $out = ($step | & $py -I ..\tools\tv.py --batch) -join "`n"
 Write-Host $out
 # Only a line that is the marker and nothing else counts: tv.py --batch echoes the step, which contains it too.
-if (($out -split '\r?\n') -cnotcontains $mark) { throw "WRITE_SECURE_SETTINGS is not in the state this install asked for ($mark missing): $hint. The launcher is installed and is Home. Check by hand: tools\tv.py 'dumpsys package ' + $appId" }
+if (($out -split '\r?\n') -cnotcontains $mark) { throw "WRITE_SECURE_SETTINGS is not in the state this install asked for ($mark missing): $hint. The launcher is installed and is Home. Check by hand: tools\tv.py 'dumpsys package $appId'" }
 # Tordroid-CleanYourTV default theme. A first install (the launcher was not on the TV before this run) gets
 # themes\family. -Theme <theme folder> pushes that theme instead, on any run; -Theme none never pushes one, and
 # an update without -Theme leaves the theme already on the TV alone. Home is already the new launcher here, so a
