@@ -170,6 +170,13 @@ if (-not (Test-Package $Launcher)) {
     Save-State 'home_before' ((Invoke-Tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME') -split "`r?`n" | Select-Object -Last 1)
     $out = Set-Tv "cmd package set-home-activity --user 0 $Launcher/$Cls.MainActivity"
     if (-not $DryRun) { if ($out -match 'Success') { Write-Ok 'set as Home' } else { Write-Failed "the TV answered: $out" } }
+    # Auto edition only (it asks for REQUEST_INSTALL_PACKAGES): let it install its own updates, and make it its own
+    # installer of record, so Android 12+ installs even the first update without a prompt.
+    if ((Invoke-Tv "dumpsys package $Launcher | grep -c 'android.permission.REQUEST_INSTALL_PACKAGES'") -match '^[1-9]') {
+        $null = Set-Tv "appops set $Launcher REQUEST_INSTALL_PACKAGES allow"
+        $null = Set-Tv "pm set-installer $Launcher $Launcher"
+        if (-not $DryRun) { Write-Ok 'Auto edition: installs its own updates' }
+    }
 }
 
 Write-Step '6. The Home button helper on, key filters off'

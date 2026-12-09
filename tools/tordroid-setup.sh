@@ -148,6 +148,13 @@ else
     OUT=$(tv "cmd package set-home-activity --user 0 $LAUNCHER/$CLS.MainActivity")
     case "$OUT" in *Success*) ok "set as Home" ;; *) failed "the TV answered: $OUT" ;; esac
   fi
+  # Auto edition only (it asks for REQUEST_INSTALL_PACKAGES): let it install its own updates, and make it its own
+  # installer of record, so Android 12+ installs even the first update without a prompt.
+  if [ "$(tv "dumpsys package $LAUNCHER | grep -c 'android.permission.REQUEST_INSTALL_PACKAGES'")" != 0 ]; then
+    run "appops set $LAUNCHER REQUEST_INSTALL_PACKAGES allow"
+    run "pm set-installer $LAUNCHER $LAUNCHER"
+    ok "Auto edition: installs its own updates"
+  fi
 fi
 
 step "6. The Home button helper on, key filters off"

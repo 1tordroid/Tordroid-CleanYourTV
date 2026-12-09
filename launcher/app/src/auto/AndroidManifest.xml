@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tordroid-CleanYourTV Auto edition only (-PtordroidAuto=true): merged into the release build. The normal
+     edition never sees this file, so it keeps no INTERNET permission (tests/test_launcher_no_network.py). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Reads the fork's GitHub releases and downloads the Auto APK, once a day at most. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Installs that APK over this app; the one-time "install unknown apps" switch can be set over ADB. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12+: no install prompt once this app is its own installer of record. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+    <application>
+        <!-- Starts with the app process and watches for Home coming to the front; no service, no alarm. -->
+        <provider
+            android:name="com.tordroid.autoupdate.AutoUpdateInit"
+            android:authorities="${applicationId}.autoupdate"
+            android:exported="false" />
+        <receiver
+            android:name="com.tordroid.autoupdate.InstallResult"
+            android:exported="false" />
+    </application>
+</manifest>

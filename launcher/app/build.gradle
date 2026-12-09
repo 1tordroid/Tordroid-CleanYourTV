@@ -38,6 +38,16 @@ android {
         defaultConfig.applicationId = providers.gradleProperty('launcherApplicationId').getOrElse('com.tordroid.cleanyourtv')
     }
 
+    // Tordroid-CleanYourTV Auto edition (-PtordroidAuto=true): the same app and key plus a once-a-day self-update
+    // from the fork's GitHub releases (src/auto). Only the release build gets it, so the normal edition and every
+    // upstream build keep no INTERNET permission. Same versionCode as the normal edition: each installs over the other.
+    if (providers.gradleProperty('tordroidAuto').getOrElse('false') == 'true') {
+        sourceSets.release.java.srcDirs += 'src/auto/java'
+        sourceSets.release.manifest.srcFile 'src/auto/AndroidManifest.xml'
+        sourceSets.testRelease.java.srcDirs += 'src/autoTest/java'
+        defaultConfig.versionNameSuffix '-auto'
+    }
+
     // Tordroid-CleanYourTV: the fork's own release key, only on the machine that builds the ready-made APK.
     // work/signing/keystore.properties and the keystore are git-ignored (work/); without them the debug key signs, as upstream.
     def tordroidSigning = rootProject.file('../work/signing/keystore.properties')
