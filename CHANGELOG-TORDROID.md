@@ -4,6 +4,35 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.7.0-tordroid.7 (2026-12-09): upstream 3.7, and a second edition that updates itself
+
+Two APKs, the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
+`a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (22), so either installs over
+the other and keeps the theme, your line and the settings. Beta. Download from https://tordroid.com/apps/cleanyourtv/
+or the [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.7).
+
+| Edition | File | Size | SHA-256 |
+|---|---|---|---|
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.7.apk` | 787,347 B | `713b444e5e439f7fdd81dd20cc38e1c9fb302cbe96f820198e54521953ccf975` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.7.apk` | 790,263 B | `27da9d64bf7750a941eb337ee9c2411fa2983e87a38724e632f2e75ea4ad0fbc` |
+
+- **New: the Auto edition, for a TV nobody wants to update by hand.** When Home comes up, at most once a day, it
+  reads this fork's newest GitHub release and installs a newer Auto APK over itself. It only takes a file from this
+  fork's own release downloads, checks its SHA-256 first, and Android refuses any APK not signed with this fork's
+  key. On Android 12 and later the update installs without a prompt once the app is its own installer, which
+  `tools/tordroid-setup.*` sets up (and allows it to install apps); a TV set up by hand asks once, on the first update.
+  It is the only edition with the `INTERNET` permission; the Normal edition still has none.
+- **Upstream 3.7 merged in** (46 launcher changes since 28 November), among them: the native screensaver starts again on
+  Google TV 14; the ambient glow behind Netflix and YouTube tiles is their red, not grey; an opt-in `wait_storage`
+  switch rebuilds the tiles once apps on adopted USB storage are mounted; `settings_button_panel` opens the quick
+  settings panel from Home's Settings button; the CPU figure after returning Home no longer reads high; Japanese,
+  Slovak, Greek, Slovenian and Hungarian translations, and fuller Turkish, German and Latin American Spanish.
+- The fork's wallpaper-after-restart fix stays, next to upstream's new `wait_storage` check.
+- **Switching editions:** install the other APK over this one. Android never installs an older version over a newer
+  one, so take both from the same release.
+- Version `3.7.0-tordroid.7` (code 22; the Auto edition reports `3.7.0-tordroid.7-auto`). 372 unit tests (374 in the
+  Auto build) and lint pass.
+
 ## v3.6.0-tordroid.6 (2026-12-04): its own package name, so it installs next to CleanYourTV
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.6.apk` (752,095 B, SHA-256
