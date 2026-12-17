@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Leia em: <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · Português · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
+  Leia em: <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · Português · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.hu.md">Magyar</a> · <a href="README.fa.md" lang="fa" dir="rtl">فارسی</a>
 </p>
 
 <p align="center">
@@ -366,10 +366,10 @@ aplicativo mostra primeiro um plano, apenas desativa aplicativos e permite resta
 
 | Aplicativo | Para | Desenvolvido por |
 |---|---|---|
-| [Clean Your TV app](https://github.com/udhaykumarbala/cleanyourtv-app) | Celular Android | [@udhaykumarbala](https://github.com/udhaykumarbala) |
+| [**CleanMyTV**](https://github.com/wingedpanther/cleanmytv) | Mac, Windows e Linux | [@wingedpanther](https://github.com/wingedpanther) |
 | [Tellyscope](https://github.com/man15h/tellyscope) | Celular Android | [@man15h](https://github.com/man15h) |
+| [Clean Your TV app](https://github.com/udhaykumarbala/cleanyourtv-app) | Celular Android | [@udhaykumarbala](https://github.com/udhaykumarbala) |
 | [TidyTV](https://github.com/jolan94/tidytv) | Celular Android, Google Play | [@jolan94](https://github.com/jolan94) |
-| [CleanMyTV](https://github.com/wingedpanther/cleanmytv) | Mac e Windows | [@wingedpanther](https://github.com/wingedpanther) |
 
 Esses aplicativos são projetos independentes, sem vínculo ou endosso do CleanYourTV ou de seu mantenedor.
 Cada um é fornecido no estado em que se encontra, sob sua própria licença. Relate problemas nos respectivos
@@ -505,7 +505,7 @@ quatro dias. Até o dia 19, o repositório se chamava tv-vibehack; os links anti
 
 Duas semanas depois, o projeto era o repositório em alta nº 1 no GitHub na semana de 19 a 25 de outubro,
 com mais de 46 mil estrelas e 5,7 mil forks, além de 1,4 milhão de visualizações e 260 mil clones em 14 dias.
-Em 20 de novembro, eram 59 mil estrelas e 7,8 mil forks. As listas agora abrangem 542 modelos de TV de 148 marcas. A repercussão: 621 artigos em 59 países e
+Em 20 de novembro, eram 59 mil estrelas e 7,8 mil forks. As listas agora abrangem 552 modelos de TV de 150 marcas. A repercussão: 621 artigos em 59 países e
 944 vídeos no YouTube e no Bilibili, todos relacionados em [docs/PRESS.md](docs/PRESS.md)
 (dados de 6 de dezembro de 2026).
 
@@ -520,7 +520,7 @@ as mesmas regras para ele.
 |---|---|
 | **Lista de remoção da sua TV** | É a contribuição mais útil: a próxima pessoa com esse modelo não precisará fazer a etapa de identificação. |
 | **Launcher e prompt** | Melhorias no launcher e ajustes para deixar o prompt mais claro também são bem-vindos. |
-| **Criou algo com base no projeto?** | Um launcher, port ou tema: adicione-o ao [SHOWCASE.md](SHOWCASE.md), que já reúne trezentos e um projetos organizados em telas iniciais, forks, complementos, ferramentas e outras plataformas, além de um índice por marca de TV. |
+| **Criou algo com base no projeto?** | Um launcher, port ou tema: adicione-o ao [SHOWCASE.md](SHOWCASE.md), que já reúne trezentos e dez projetos organizados em telas iniciais, forks, complementos, ferramentas e outras plataformas, além de um índice por marca de TV. |
 
 As pessoas cujo trabalho faz parte deste repositório:
 

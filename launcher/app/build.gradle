@@ -13,8 +13,17 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 22
-        versionName '3.7.0-tordroid.7'
+        versionCode 23
+        versionName '3.7.0-tordroid.8'
+        // BOOT_LISTING=1 (build-and-install): builds BootListing enabled, for Hisense's Launch Management (#3304).
+        manifestPlaceholders = [
+            bootListing: providers.gradleProperty('bootListing').getOrElse('false'),
+            // On Xiaomi MFTP0 (Android 9) PowerManagerService's STR handler force-stops every
+            // process whose name has no colon. Running the launcher in a private ":home" process
+            // makes canBeKilledBySTR return false, so it survives standby (#1434).
+            // Default: the applicationId (system default, a no-op); override with :home for MFTP0.
+            launcherProcessName: providers.gradleProperty('launcherProcessName').getOrElse(providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')),
+        ]
     }
 
     buildTypes {
@@ -36,6 +45,8 @@ android {
         // Its own identity, so it never clashes with CleanYourTV's com.gathin.tvhome on a TV that has both.
         // The classes stay in com.gathin.tvhome; -PlauncherApplicationId=<pkg> still wins.
         defaultConfig.applicationId = providers.gradleProperty('launcherApplicationId').getOrElse('com.tordroid.cleanyourtv')
+        // Upstream's process-name default follows -PlauncherApplicationId, so name this identity too (#1434's :home still wins).
+        defaultConfig.manifestPlaceholders.launcherProcessName = providers.gradleProperty('launcherProcessName').getOrElse(defaultConfig.applicationId)
     }
 
     // Tordroid-CleanYourTV Auto edition (-PtordroidAuto=true): the same app and key plus a once-a-day self-update
