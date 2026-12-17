@@ -314,7 +314,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private static boolean wallpaperRebuilt;
     /** Registered only when storageMountedAtLoad is false or the wallpaper was missing at load. */
     private BroadcastReceiver wallpaperStorageReceiver;
-    /** wait_storage: true until storage has mounted or the timeout fires, then false for the rest of the process. */
+    /** wait_storage: the wait happens once per process (at boot), not for every recreated activity. */
+    private static boolean storageWaitDone;
+    /** True from onCreate until storage has mounted or the timeout fires. */
     private boolean waitingForStorage;
     private final Runnable storageTimeout = () -> onStorageMounted();
     private final BroadcastReceiver storageReceiver = new BroadcastReceiver() {
@@ -439,10 +441,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // Updates send REMOVED followed by ADDED; keep the tile until the new APK is ready.
             if (Intent.ACTION_PACKAGE_REMOVED.equals(intent.getAction())
                     && intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
+            if (StorageWait.endsWait(intent.getAction(), waitingForStorage)) {
+                onStorageMounted();
+                return;
+            }
             // In the background this only marks the tiles stale; onResume rebuilds them once.
-            if (!tileRefresh.onPackagesChanged()) return;
-            reloadApps(false);
-            if (appLibrary != null) appLibrary.refresh();
+            onPackagesChanged();
         }
     };
     // Home starts a few seconds before user 0 is unlocked; until then the package query returns only
@@ -1008,6 +1012,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             registerReceiver(packageReceiver, packageFilter);
             registerReceiver(unlockReceiver, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
         }
+        // Adopted storage sends no MEDIA_MOUNTED; its apps arrive with a data-less broadcast (wait_storage only).
+        if (StorageWait.appsActions(cfg.waitStorage).length > 0) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(packageReceiver, StorageWait.appsFilter(), Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                registerReceiver(packageReceiver, StorageWait.appsFilter());
+            }
+        }
         if (openOnStartOnWake) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON), Context.RECEIVER_NOT_EXPORTED);
@@ -1034,7 +1046,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 registerReceiver(wallpaperStorageReceiver, mounted);
             }
         }
-        if (cfg.waitStorage) {
+        if (StorageWait.shouldWait(cfg.waitStorage, storageWaitDone)) {
             waitingForStorage = true;
             IntentFilter storageFilter = new IntentFilter();
             storageFilter.addAction(Intent.ACTION_MEDIA_MOUNTED);
@@ -1512,13 +1524,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (!onTile) hideGlass();
     };
 
+    private void onPackagesChanged() {
+        if (!tileRefresh.onPackagesChanged()) return;
+        reloadApps(false);
+        if (appLibrary != null) appLibrary.refresh();
+    }
+
     private void onStorageMounted() {
         if (!waitingForStorage) return;
         waitingForStorage = false;
+        storageWaitDone = true;
         handler.removeCallbacks(storageTimeout);
         unregisterReceiver(storageReceiver);
-        reloadApps(false);
-        if (appLibrary != null) appLibrary.refresh();
+        onPackagesChanged();
     }
 
     @Override
