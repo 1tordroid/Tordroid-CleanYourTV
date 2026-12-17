@@ -4,11 +4,49 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.7.0-tordroid.8 (2026-12-17): upstream up to 17 December, plus six community fixes
+
+Normal and Auto editions again: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
+`a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (23), so either installs over
+the other and over 3.7.0-tordroid.7, keeping the theme, your line and the settings. The Auto edition on a TV picks
+this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.8).
+
+| Edition | File | Size | SHA-256 |
+|---|---|---|---|
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.8.apk` | 789,803 B | `b56da23e090791357031d91ebc569ba064d1a65e53a0da2c75ebaaaee6d6137f` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.8.apk` | 792,551 B | `efdeffe69e2702af12549bffa119734a1e412b273d0fb1ad1f84ab69705a9566` |
+
+**From upstream CleanYourTV (merged up to 17 December):**
+- Home no longer waits on a read-only USB drive at every cold start (#4868).
+- A held Home button that runs its own action no longer opens Home as well, and a second hold is no longer seen when
+  the TV reports the same time for both presses (#4920).
+- The CPU figure stays right when you come back to Home (#4933).
+- The Input button opens the TV's own input switcher when the maker's panel does not start.
+- With Google TV's launcher kept on (`stock_home_redirect`), voice search results stay on screen.
+- The clock screensaver follows `wallpaper_true_color`.
+- New opt-in settings: `power_menu_via_settings` (#4932), the `notifications` action word for `app_keys`, hold-only
+  Home actions with `home_long_press_home`, and start times under each game in `game_day`.
+- Upstream added a Hisense listing switch that needs `RECEIVE_BOOT_COMPLETED`; its receiver is off in these builds.
+
+**Fixes from upstream pull requests not merged there yet** (each small, and each already reviewed by the upstream
+maintainer, who is waiting only for a run on a TV):
+- The full app grid appears right after boot, instead of up to 20 seconds later (#4990, by joelrithick).
+- The Inputs menu is no longer lost when Home is already in front (#4995, by joelrithick).
+- `wait_storage` also sees apps on adopted storage and waits only once per start (#4886, by M-khalifa).
+- `stock_home_redirect`: the second look still works when an app closes a pane on its way out (#4926, by mtzanidakis).
+- PatchWall's "..." tile opens this launcher's app list (#3510, by tripathiakash).
+- A key helper is not switched back on while another app is the TV's Home (#2844, by leisurely-dev).
+
+- The fork's wallpaper-after-restart fix, the Home button helper and Edit my line stay as they were.
+- Version `3.7.0-tordroid.8` (code 23; the Auto edition reports `3.7.0-tordroid.8-auto`). 409 unit tests (411 in the
+  Auto build) and lint pass. Not yet run on a TV.
+
 ## v3.7.0-tordroid.7 (2026-12-09): upstream 3.7, and a second edition that updates itself
 
 Two APKs, the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (22), so either installs over
-the other and keeps the theme, your line and the settings. Beta. Download from https://tordroid.com/apps/cleanyourtv/
+the other and keeps the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/
 or the [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.7).
 
 | Edition | File | Size | SHA-256 |
@@ -38,7 +76,7 @@ or the [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.6.apk` (752,095 B, SHA-256
 `1b1d82615bf002a20b0f68d3e4837d109a696d6a1c9ec5fe952ea5c9d68afd79`), signed with the same key as 3.6.0-tordroid.1
 (certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`).
-Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+Beta. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.6).
 
 - **New package name: `com.tordroid.cleanyourtv`.** Earlier versions kept CleanYourTV's own `com.gathin.tvhome`, so
@@ -58,7 +96,7 @@ Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.5.apk` (752,115 B, SHA-256
 `25d6becb6a2e77d2e649f247ab28924c00df495d2426f3472e2d1234eff30182`), signed with the same key as 3.6.0-tordroid.1
 (certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
-Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+Beta. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.5).
 
 - **Fix: the Home button is more responsive when pressed quickly in a row.** The Home button helper keeps a 700 ms
@@ -72,7 +110,7 @@ Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.4.apk` (752,087 B, SHA-256
 `413312d95c20dcea865e1ee7c41b08fe0d6e53fbc69d6de9708c772e9d2a0f56`), signed with the same key as 3.6.0-tordroid.1
 (certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
-Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+Beta. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.4).
 
 - **Fix, more robust: no wallpaper after restarting the TV.** 3.6.0-tordroid.3 rebuilt Home only when the TV reported
@@ -92,7 +130,7 @@ Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.3.apk` (751,571 B, SHA-256
 `c86083452d12efaa5133e6e1ec68de1590c35b9cd8b2b27cf328927e2f348fdc`), signed with the same key as 3.6.0-tordroid.1
 (certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
-Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
+Beta. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.3).
 
 - **Fix: no wallpaper after restarting the TV.** Home can start before the TV's storage is mounted. It then kept the
@@ -108,7 +146,7 @@ Beta. Download from https://tordroid.com/apps/cleanyourtv/ or the
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.2.apk` (751,427 B, SHA-256
 `83f6f65b7838689112cbebd0ec7b2cd81f0138511d8947cb61e0e5aa4442cc83`), signed with the same key as 3.6.0-tordroid.1
 (certificate SHA-256 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`), so it installs over it.
-Beta - tested by unit tests, first TV tests welcome. Download from https://tordroid.com/apps/cleanyourtv/ or the
+Beta - tested by unit tests, first TV tests welcome. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.2).
 
 - **New Tordroid CleanYourTV logo and TV banner**: an adaptive app icon (the logo on its dark green background) and a
@@ -123,7 +161,7 @@ Beta - tested by unit tests, first TV tests welcome. Download from https://tordr
 ## v3.6.0-tordroid.1 (2026-11-28): the app
 
 Tordroid CleanYourTV, `Tordroid-CleanYourTV-3.6.0-tordroid.1.apk`, built on upstream launcher 3.6. Beta - tested by
-unit tests, first TV tests welcome. Download from https://tordroid.com/apps/cleanyourtv/ or the
+unit tests, first TV tests welcome. Download from https://cleanyourtv.tordroid.com/ or the
 [release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.6.0-tordroid.1).
 
 - **Home button helper** (`com.gathin.tvhome/.HomeRedirectService`): an accessibility service with no key filtering

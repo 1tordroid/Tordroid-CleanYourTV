@@ -140,7 +140,7 @@ fi
 
 step "5. Tordroid CleanYourTV as Home"
 if ! has "$LAUNCHER"; then
-  skip "Tordroid CleanYourTV is not installed yet: download it from https://tordroid.com/apps/cleanyourtv/, then run this again"
+  skip "Tordroid CleanYourTV is not installed yet: download it from https://cleanyourtv.tordroid.com/, then run this again"
 else
   save home_before "$(tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME' | tail -n 1)"
   if [ "$DRY" = 1 ]; then run "cmd package set-home-activity --user 0 $LAUNCHER/$CLS.MainActivity"
@@ -168,7 +168,7 @@ if [ -n "$OTHERS" ]; then
   echo "   These other accessibility services stay on: $OTHERS"
   echo "   If one is a button mapper, switch it off yourself: any key filter stops held volume from repeating (#3360)."
 fi
-[ "$HAS_HELPER" = 1 ] || skip "this version of the app has no Home button helper; get Tordroid CleanYourTV from https://tordroid.com/apps/cleanyourtv/"
+[ "$HAS_HELPER" = 1 ] || skip "this version of the app has no Home button helper; get Tordroid CleanYourTV from https://cleanyourtv.tordroid.com/"
 WANT="$KEEP"
 if [ "$HAS_HELPER" = 1 ]; then WANT="${KEEP:+$KEEP:}$HELPER"; fi
 if [ "$WANT" != "$BEFORE" ]; then

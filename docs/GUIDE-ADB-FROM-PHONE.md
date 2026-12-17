@@ -12,7 +12,7 @@ step is there: [PROBLEMS-AND-FIXES](PROBLEMS-AND-FIXES.md).
 Nothing is uninstalled. Every package is turned off with `pm disable-user`, which `pm enable` undoes, and every
 path below saves what it changed, so the undo puts back exactly that.
 
-The app: download from https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome).
+The app: download from https://cleanyourtv.tordroid.com/ (beta - tested by unit tests, first TV tests welcome).
 **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 Without it the debloat and Google TV steps work on their own, and the Home and helper steps are skipped.
 

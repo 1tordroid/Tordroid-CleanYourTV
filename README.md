@@ -8,7 +8,7 @@
 <p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.7"><img src="https://img.shields.io/badge/release-3.7.0--tordroid.7%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.7.0-tordroid.7, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.8"><img src="https://img.shields.io/badge/release-3.7.0--tordroid.8%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.7.0-tordroid.8, beta"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
   <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
@@ -26,13 +26,13 @@
 Two editions of the same app for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New
 versions are announced on Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
-**Tordroid CleanYourTV 3.7.0-tordroid.7:** https://cleanyourtv.tordroid.com/ or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.7).
+**Tordroid CleanYourTV 3.7.0-tordroid.8:** https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.8).
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.7.0-tordroid.7.apk`, 769 KB | `713b444e5e439f7fdd81dd20cc38e1c9fb302cbe96f820198e54521953ccf975` |
-| **Auto** | A TV nobody wants to update by hand: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.7.apk`, 772 KB | `27da9d64bf7750a941eb337ee9c2411fa2983e87a38724e632f2e75ea4ad0fbc` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.7.0-tordroid.8.apk`, 771 KB | `b56da23e090791357031d91ebc569ba064d1a65e53a0da2c75ebaaaee6d6137f` |
+| **Auto** | A TV nobody wants to update by hand: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.8.apk`, 774 KB | `efdeffe69e2702af12549bffa119734a1e412b273d0fb1ad1f84ab69705a9566` |
 
 Both are package `com.tordroid.cleanyourtv`, Android TV 8.0+, signing certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`, and either installs over the other with your
@@ -41,7 +41,8 @@ takes only this fork's own APK, checks its SHA-256, and Android accepts only an 
 only edition with the `INTERNET` permission. On Android 12+ it updates without a prompt after `tools/tordroid-setup.*`
 (otherwise it asks once, on the first update).
 
-This build passed 372 unit tests and lint and carries upstream 3.7 (the Google TV 14 screensaver fix among others). The
+This build passed 409 unit tests and lint. It carries upstream CleanYourTV up to 17 December 2026 and six fixes from
+upstream pull requests that are not merged there yet ([changelog](CHANGELOG-TORDROID.md)). The
 setup it supports was fully tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on
 28 November 2026 with a separate helper app that carries the same logic.
 

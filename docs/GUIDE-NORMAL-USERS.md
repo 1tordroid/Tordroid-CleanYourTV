@@ -7,7 +7,7 @@ November 2026. Nothing here uninstalls anything from
 the TV, and every path can be undone.
 
 The app, **Tordroid CleanYourTV** (`Tordroid-CleanYourTV-<version>.apk`): download from
-https://tordroid.com/apps/cleanyourtv/ (beta - tested by unit tests, first TV tests welcome). New versions are
+https://cleanyourtv.tordroid.com/ (beta - tested by unit tests, first TV tests welcome). New versions are
 announced there and on Telegram: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
 ## Which way? Best result for the least effort first
@@ -37,7 +37,7 @@ Pick one way.
 
 **With a USB stick**
 
-1. Download the APK from https://tordroid.com/apps/cleanyourtv/ on a computer.
+1. Download the APK from https://cleanyourtv.tordroid.com/ on a computer.
 2. Copy it onto a USB stick.
 3. Plug the stick into the TV.
 4. Open a file manager app on the TV (the TV's own media or files app, or one from the Play Store).
