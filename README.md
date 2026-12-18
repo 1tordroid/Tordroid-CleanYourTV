@@ -53,7 +53,7 @@ it, make it Home, switch its Home button helper on again, set your line again, t
 **Guides:** [Every way to set up your TV](docs/GUIDE-NORMAL-USERS.md) ·
 [PC script, phone or TV over ADB](docs/GUIDE-ADB-FROM-PHONE.md) · [With an AI assistant](docs/GUIDE-WITH-AI.md) ·
 [Problems and fixes](docs/PROBLEMS-AND-FIXES.md) · [How this TV got here](docs/HISTORY.md) ·
-[Changes in this fork](CHANGELOG-TORDROID.md) · [Security and privacy](SECURITY.md)
+[Changes in this fork](CHANGELOG-TORDROID.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Security](SECURITY.md)
 
 ## Screenshots
 

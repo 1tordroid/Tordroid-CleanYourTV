@@ -10,14 +10,16 @@ upstream launcher or tools go to upstream, as described further down.
 
 **What the app may do.** The Normal edition of Tordroid CleanYourTV has **no `INTERNET` permission** and no network
 code, no analytics, no ads and no tracking. It asks for the same small set of permissions as upstream's launcher. It
-stores only its settings, your line and the theme files on the TV.
+stores only its settings, your line and the theme files on the TV. The full list of permissions, what each one is for, and what
+the app keeps is in the [privacy policy](PRIVACY.md).
 
 **The Auto edition** adds three permissions for one job, updating itself: `INTERNET`, `REQUEST_INSTALL_PACKAGES` and
 `UPDATE_PACKAGES_WITHOUT_USER_ACTION`. At most once a day, when Home comes up, it reads this repository's release list
 from `api.github.com`, then downloads `update.json` and the Auto APK it names, only from
 `github.com/1tordroid/Tordroid-CleanYourTV/releases/download/`. It installs the APK only when its version code is
 higher and its SHA-256 matches; Android itself refuses an APK signed with any other key. It sends nothing about you or
-the TV, only an ordinary web request with the user agent `Tordroid-CleanYourTV-updater`. The code is
+the TV, only an ordinary web request with the user agent `Tordroid-CleanYourTV-updater`; like any website, GitHub
+sees the TV's IP address, and the downloads come from GitHub's own download servers. The code is
 `launcher/app/src/auto/`.
 
 **The accessibility service.** The app contains one accessibility service of its own, the **Home button helper**
