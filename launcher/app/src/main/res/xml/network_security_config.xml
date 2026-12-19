@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tordroid-CleanYourTV Auto edition: the one edition with INTERNET. Its update check and download go only to
+     GitHub over HTTPS, so forbid cleartext and trust only the system CAs: a user-added CA on a tampered TV then
+     cannot sit in the middle of the update traffic. The normal edition never references this and has no INTERNET
+     permission. Referenced from src/auto/AndroidManifest.xml. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

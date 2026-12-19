@@ -10,7 +10,9 @@
     <!-- Android 12+: no install prompt once this app is its own installer of record. -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
-    <application>
+    <!-- networkSecurityConfig: this edition's only traffic is the GitHub update check/download; forbid cleartext
+         and trust only system CAs (res/xml/network_security_config.xml, in src/main so it always resolves). -->
+    <application android:networkSecurityConfig="@xml/network_security_config">
         <!-- Starts with the app process and watches for Home coming to the front; no service, no alarm. -->
         <provider
             android:name="com.tordroid.autoupdate.AutoUpdateInit"

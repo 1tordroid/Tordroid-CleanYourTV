@@ -15,6 +15,9 @@ android {
         targetSdk 34
         versionCode 23
         versionName '3.7.0-tordroid.8'
+        // Tamper check: empty by default, so debug / CI / plain upstream builds never run the signer check.
+        // The release build signed with the fork key fills this in below with that key's certificate SHA-256.
+        buildConfigField 'String', 'RELEASE_CERT_SHA256', '""'
         // BOOT_LISTING=1 (build-and-install): builds BootListing enabled, for Hisense's Launch Management (#3304).
         manifestPlaceholders = [
             bootListing: providers.gradleProperty('bootListing').getOrElse('false'),
@@ -24,6 +27,10 @@ android {
             // Default: the applicationId (system default, a no-op); override with :home for MFTP0.
             launcherProcessName: providers.gradleProperty('launcherProcessName').getOrElse(providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')),
         ]
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
@@ -74,6 +81,29 @@ android {
             }
         }
         buildTypes.release.signingConfig signingConfigs.tordroid
+        // Tamper check: bake this key's certificate SHA-256 into BuildConfig so the app can tell our signed build
+        // from a repackaged / re-signed copy. The fingerprint is not a secret (readable from any released APK);
+        // the keystore password stays in the git-ignored keystore.properties. Optional certSha256= in that file
+        // overrides; otherwise it is read straight from the keystore (PKCS12 or JKS). Empty => check stays off.
+        def tordroidCertSha256 = { java.io.File store, String pass, String alias ->
+            for (String type : ['PKCS12', 'JKS']) {
+                try {
+                    def ks = java.security.KeyStore.getInstance(type)
+                    store.withInputStream { ks.load(it, pass.toCharArray()) }
+                    def cert = ks.getCertificate(alias)
+                    if (cert == null) continue
+                    def digest = java.security.MessageDigest.getInstance('SHA-256').digest(cert.encoded)
+                    return digest.collect { String.format('%02x', (it & 0xff)) }.join('')
+                } catch (Exception ignored) { }
+            }
+            return ''
+        }
+        def certSha = props.getProperty('certSha256')
+        if (certSha == null || certSha.trim().isEmpty()) {
+            certSha = tordroidCertSha256(rootProject.file('../work/signing/' + props.getProperty('storeFile')),
+                    props.getProperty('storePassword'), props.getProperty('keyAlias'))
+        }
+        buildTypes.release.buildConfigField 'String', 'RELEASE_CERT_SHA256', "\"${certSha}\""
     }
 
     packagingOptions {

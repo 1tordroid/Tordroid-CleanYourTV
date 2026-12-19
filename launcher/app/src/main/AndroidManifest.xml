@@ -259,6 +259,20 @@
             android:exported="true"
             android:permission="android.permission.WRITE_SECURE_SETTINGS" />
 
+        <!-- Tordroid-CleanYourTV: runs with the app process, before any activity, in both editions. A repackaged
+             or re-signed copy has a different signing certificate; it does not run, and every screen it opens
+             shows TamperBlockActivity instead. See TamperGuard. -->
+        <provider
+            android:name="com.tordroid.security.TamperGuard"
+            android:authorities="${applicationId}.tampercheck"
+            android:exported="false" />
+        <!-- Shown instead of every screen of a modified copy; offers removal or another Home. See TamperGuard. -->
+        <activity
+            android:name="com.tordroid.security.TamperBlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
         <!-- The remote's Input button (KEYCODE_TV or KEYCODE_TV_INPUT) opens the input switcher, and input_key_keycodes and
          app_keys (config.xml or a theme) bring back other remote buttons; see InputKeyService. -->
         <!-- Bound again by the system after a force stop, which restarts Home on firmware that kills
