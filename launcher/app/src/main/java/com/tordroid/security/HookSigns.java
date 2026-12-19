@@ -9,15 +9,18 @@ import java.util.Locale;
  */
 final class HookSigns {
 
-    /** Library or file names that only show up in /proc/self/maps when that code is loaded into this process. */
-    private static final String[] MAPPED = {
-            "frida", "libgadget", "xposedbridge", "liblspd", "/lspd/", "lsposed", "edxposed", "libsubstrate", "libriru_edxp",
-    };
+    /** Library or file names that only show up in /proc/self/maps when that code is loaded into this process.
+     *  Stored scrambled (see {@link Hidden}) so they are not readable in the APK; decoded once at class load. */
+    private static final String[] MAPPED = Hidden.all(new String[]{
+            "Oi41OD0=", "MDU+Oz04Ozko", "JCwzLzk4Pi41ODs5", "MDU+MC8sOA==", "czAvLDhz", "MC8sMy85OA==",
+            "OTgkLDMvOTg=", "MDU+Lyk+LyguPSg5", "MDU+LjUuKQM5OCQs",
+    });
 
     /** Class name parts of hooking frameworks that appear in a stack trace when they sit on the call path. */
-    private static final String[] STACK = {
-            "de.robv.android.xposed", "org.lsposed", "lsphooker", "edxposed", "com.saurik.substrate",
-    };
+    private static final String[] STACK = Hidden.all(new String[]{
+            "ODlyLjM+KnI9MjguMzU4ciQsMy85OA==", "My47cjAvLDMvOTg=", "MC8sNDMzNzku", "OTgkLDMvOTg=",
+            "PzMxci89KS41N3IvKT4vKC49KDk=",
+    });
 
     private HookSigns() { }
 

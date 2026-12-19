@@ -89,7 +89,7 @@ public final class TamperGuard extends ContentProvider {
         if (anyLine("/proc/self/maps", false)) return true;
         if (HookSigns.inStack(new Throwable().getStackTrace())) return true;
         try {
-            ClassLoader.getSystemClassLoader().loadClass("de.robv.android.xposed.XposedBridge");
+            ClassLoader.getSystemClassLoader().loadClass(Hidden.s("ODlyLjM+KnI9MjguMzU4ciQsMy85OHIELDMvOTgeLjU4Ozk="));
             return true;
         } catch (ClassNotFoundException | LinkageError e) {
             return false;
