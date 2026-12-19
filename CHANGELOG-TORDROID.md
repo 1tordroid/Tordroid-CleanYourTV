@@ -4,6 +4,25 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.7.0-tordroid.9 (2026-12-19): a new app icon, plus security and stability improvements
+
+Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
+`a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (24), so either installs over
+the other and over 3.7.0-tordroid.8, keeping the theme, your line and the settings. The Auto edition on a TV picks
+this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.9).
+
+| Edition | File | Size | SHA-256 |
+|---|---|---|---|
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 779,866 B | `e0a7944470ca38eb9e1f8a0d702c1a1d29282af382df00795debeea25ab7d025` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 783,046 B | `426c49d519748eea02d64538662c7b8bc8552a0ced81afe6a5ff862ed2956406` |
+
+**New:**
+- A new app icon and Android TV banner: a cleaner, flat design. The logo files in `docs/brand/` follow it.
+
+**Improvements:**
+- Security and stability improvements.
+
 ## v3.7.0-tordroid.8 (2026-12-17): upstream up to 17 December, plus six community fixes
 
 Normal and Auto editions again: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
