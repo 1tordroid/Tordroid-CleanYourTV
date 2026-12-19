@@ -14,8 +14,8 @@ this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/
 
 | Edition | File | Size | SHA-256 |
 |---|---|---|---|
-| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 806,166 B | `005d3cf71079b445e3672d56fb7dae9390cd1d4972b1b9bc56c90c0042af6ee0` |
-| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 809,690 B | `4f91c2351d1181f7899f9b6d25ff828635cd0f2ee15bc89e122cc85e597401e1` |
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 836,357 B | `afb8fb45a8e6b770170419f94fa8231cc117a866eff415ccda190e04ee917e59` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 840,509 B | `2d013ab7d1baf950b264c04ad6fe0898b33c90db8c7f99ab0c90498966d1b85b` |
 
 **New:**
 - A new app icon and Android TV banner: a cleaner, flat design. The logo files in `docs/brand/` follow it.
