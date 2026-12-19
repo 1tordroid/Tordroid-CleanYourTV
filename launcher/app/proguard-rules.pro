@@ -1,4 +1,9 @@
-# Shrink and optimise, but keep class and method names: the size win comes from dropping unused
-# AndroidX code, not from renaming, and readable stack traces matter more in a sideloaded app
-# where crash reports arrive as screenshots.
--dontobfuscate
+# Shrink and optimise. Upstream's classes keep their names: the size win comes from dropping unused AndroidX code,
+# and readable stack traces matter in a sideloaded app where crash reports arrive as screenshots.
+-keepnames class com.gathin.** { *; }
+-keepattributes SourceFile,LineNumberTable
+
+# Tordroid-CleanYourTV: everything else (the fork's own com.tordroid code and the libraries) is renamed and flattened
+# into one package, so the fork's checks are harder to find and patch out. Manifest components keep their names.
+-repackageclasses 'a'
+-allowaccessmodification

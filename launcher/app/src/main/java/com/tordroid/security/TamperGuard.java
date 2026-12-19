@@ -14,31 +14,32 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Debug;
 
 import com.gathin.tvhome.BuildConfig;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.security.MessageDigest;
 
 /**
- * Tordroid-CleanYourTV, both editions. Checks that the running app is our signed build.
+ * Tordroid-CleanYourTV, both editions. The app runs only as our own, untouched build.
  *
- * <p>A repackaged or re-signed copy carries a different signing certificate, so its SHA-256 will not match the one
- * baked into the release build. Such a copy does not run: every activity it starts is replaced by
- * {@link TamperBlockActivity}, every time. That screen lets the user remove the app or pick another Home, so a TV
- * with a fake copy as Home is never left without a way out.
+ * <p>It is blocked when its signing certificate is not ours (a repackaged or re-signed copy), or when foreign code
+ * runs inside its process: a hooking framework (LSPosed, Xposed, Frida and the like) or an attached debugger. Then
+ * every activity it starts is replaced by {@link TamperBlockActivity}, every time, which points to the official
+ * download and closes the app. A rooted device, Magisk, Zygisk or an installed LSPosed that does not touch this app
+ * is not blocked.
  *
- * <p>When no release certificate is baked in ({@link BuildConfig#RELEASE_CERT_SHA256} empty: debug, CI, a plain
- * upstream build) the check does nothing. A device that will not report the app's own signer is treated as genuine:
- * "unknown" is not "tampered".
- *
- * <p>A {@link ContentProvider} is created with the app process, before any activity, in both editions, so the check
- * needs no line in the launcher's own code.
+ * <p>The checks run at start and again whenever an activity is created, so something attached later is caught too.
+ * They run only in a build that carries our release certificate ({@link BuildConfig#RELEASE_CERT_SHA256}); debug, CI
+ * and plain upstream builds skip them. A signer that cannot be read is not taken as proof of tampering.
  */
 public final class TamperGuard extends ContentProvider {
 
     private static volatile boolean genuine = true;
 
-    /** False when the running build's signer did not match our release certificate. */
+    /** False once this copy has been found modified or hooked. */
     public static boolean isGenuine() {
         return genuine;
     }
@@ -48,21 +49,25 @@ public final class TamperGuard extends ContentProvider {
         Context ctx = getContext();
         if (ctx == null) return true;
         String expected = BuildConfig.RELEASE_CERT_SHA256;
-        if (expected == null || expected.isEmpty()) return true;   // no release cert baked in: nothing to check
+        if (expected == null || expected.isEmpty()) return true;   // not our release build: nothing to check
+        boolean ours;
         try {
-            genuine = signerMatches(ctx, expected);
+            ours = signerMatches(ctx, expected);
         } catch (Exception e) {
-            genuine = true;   // the signer could not be read: not proof of tampering
+            ours = true;   // the signer could not be read: not proof of tampering
         }
-        if (!genuine) blockEveryScreen((Application) ctx.getApplicationContext());
+        genuine = ours && !foreignCode();
+        watch((Application) ctx.getApplicationContext());
         return true;
     }
 
-    private static void blockEveryScreen(Application app) {
+    private static void watch(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle saved) {
                 if (activity instanceof TamperBlockActivity) return;
+                if (genuine && foreignCode()) genuine = false;   // attached after start
+                if (genuine) return;
                 activity.startActivity(new Intent(activity, TamperBlockActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                 activity.finish();
@@ -75,6 +80,31 @@ public final class TamperGuard extends ContentProvider {
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
             @Override public void onActivityDestroyed(Activity a) { }
         });
+    }
+
+    /** A debugger, a tracer, or hooking code loaded into this process. */
+    private static boolean foreignCode() {
+        if (Debug.isDebuggerConnected()) return true;
+        if (anyLine("/proc/self/status", true)) return true;
+        if (anyLine("/proc/self/maps", false)) return true;
+        if (HookSigns.inStack(new Throwable().getStackTrace())) return true;
+        try {
+            ClassLoader.getSystemClassLoader().loadClass("de.robv.android.xposed.XposedBridge");
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
+        }
+    }
+
+    private static boolean anyLine(String path, boolean tracer) {
+        try (BufferedReader r = new BufferedReader(new FileReader(path))) {
+            for (String line; (line = r.readLine()) != null; ) {
+                if (tracer ? HookSigns.tracerPid(line) > 0 : HookSigns.mappedLine(line)) return true;
+            }
+        } catch (Exception e) {
+            // unreadable on this firmware: no verdict from this file
+        }
+        return false;
     }
 
     private static boolean signerMatches(Context ctx, String expected) throws Exception {
