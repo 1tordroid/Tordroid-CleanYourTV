@@ -148,6 +148,8 @@ final class Config {
     String personalLineEmoji = "";
     /** Theme "live_art" as JSON text: motion over a line-art wallpaper, per picture (LiveArt); empty is none. */
     String liveArt = "";
+    /** Theme "app_redirects" as JSON text: an app that, coming to the front, opens another app instead (AppRedirect). */
+    String appRedirects = "";
     /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
     boolean wallpaperMissing;
     /** The on-TV wallpaper pick load saw (WALLPAPER_CHOICE_KEY), or null. */
@@ -799,6 +801,7 @@ final class Config {
         // Tordroid-CleanYourTV: config.xml, then the theme, then what was saved on the TV in Edit my line. The TV's
         // own choice lives in its own preferences file, so a theme push never wipes the owner's words.
         String liveArtJson = "";
+        String redirectsJson = "";
         boolean lineOn = res.getBoolean(R.bool.personal_line);
         String lineText = res.getString(R.string.personal_line_text);
         String lineEmoji = res.getString(R.string.personal_line_emoji);
@@ -808,6 +811,8 @@ final class Config {
             lineEmoji = string(json, "personal_line_emoji", lineEmoji);
             JSONObject art = json.optJSONObject("live_art");
             if (art != null) liveArtJson = art.toString();
+            JSONObject redirects = json.optJSONObject("app_redirects");
+            if (redirects != null) redirectsJson = redirects.toString();
         }
         SharedPreferences mine = ctx.getSharedPreferences(PERSONAL_LINE_PREFS, Context.MODE_PRIVATE);
         if (mine.getBoolean(PERSONAL_LINE_SET, false)) {
@@ -834,6 +839,7 @@ final class Config {
                 settingsKeyClearTask, powerMenuViaSettings, settingsButtonPanel);
         loaded.personalLineOn = lineOn;
         loaded.liveArt = liveArtJson;
+        loaded.appRedirects = redirectsJson;
         loaded.personalLineText = PersonalLine.clean(lineText);
         loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
         loaded.wallpaperChoice = wallpaperChoice;
