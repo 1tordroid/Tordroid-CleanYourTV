@@ -1197,6 +1197,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onResume();
         resumed = true;
         inFront = true;
+        HomeCover.front(this);
+        HomeRedirectService.homeIsBack();
         // A festival that started or ended while Home was in the background: rebuild with or without it.
         if (festive != festival.active(LocalDate.now())) {
             recreate();
@@ -1430,6 +1432,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     @Override
     protected void onPause() {
+        // First, while the window still holds the frame that was on screen (HomeCover).
+        if (HomeRedirectService.enabled(this)) HomeCover.capture(this, null);
         super.onPause();
         resumed = false;
         inFront = false;

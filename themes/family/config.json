@@ -21,5 +21,10 @@
   },
   "wallpaper_dim": 0,
   "wallpaper_order": "sequential",
-  "sky_intensity": 0
+  "sky_intensity": 0,
+  "live_art": {
+    "morning.jpg": {"pulse": [102, 296, 535, 567], "hearts": [[124, 437, 25], [878, 452, 25]], "sun": [822, 467, 26, 50], "birds": "high"},
+    "evening.jpg": {"pulse": [102, 296, 535, 567], "hearts": [[124, 437, 25], [878, 452, 25]], "sun": [390, 456, 16, 33], "birds": "low"},
+    "night.jpg": {"pulse": [102, 296, 535, 567], "hearts": [[124, 437, 25], [878, 452, 25]], "moon": [796, 219, 31], "stars": true}
+  }
 }

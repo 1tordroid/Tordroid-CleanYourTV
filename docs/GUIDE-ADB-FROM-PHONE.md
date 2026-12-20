@@ -183,7 +183,7 @@ Steps 29, 31 and 32 need the Tordroid CleanYourTV app installed.
 
 ## Check and close
 
-1. **Home** opens Tordroid CleanYourTV (Google TV's home may flash first).
+1. **Home** opens Tordroid CleanYourTV, without Google TV's home showing first.
 2. The **YouTube** button opens YouTube.
 3. The **Settings** button opens Google TV's settings panel, and it stays open.
 4. Holding **Volume +** keeps raising the volume.

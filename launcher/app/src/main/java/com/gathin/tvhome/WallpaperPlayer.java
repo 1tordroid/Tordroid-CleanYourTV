@@ -52,6 +52,9 @@ final class WallpaperPlayer {
     private boolean closed;
     private boolean loading;
     private String displayed = "";
+    /** Theme "live_art": the motion over the picture (LiveArt); null when the theme has none. */
+    private final LiveArt live;
+    private final String liveArt;
     /** wallpaper_captions: the shown picture's name from wallpapers/captions.txt; null when off or there are none. */
     private final TextView caption;
     private final Map<String, String> names;
@@ -93,8 +96,13 @@ final class WallpaperPlayer {
         names = config.wallpaperCaptions && config.wallpaperEnabled && !files.isEmpty()
                 ? WallpaperCaptions.read(files.get(0).getParentFile()) : Collections.emptyMap();
         caption = names.isEmpty() ? null : makeCaption(context, root);
+        liveArt = config.liveArt;
+        // A dimmed picture is left still: the layer is cut from the undimmed file and would not match it.
+        live = liveArt.isEmpty() || dimColor != 0 || !config.wallpaperEnabled || files.isEmpty() ? null : new LiveArt(context);
         if (config.wallpaperEnabled && !files.isEmpty()) {
             root.addView(image, 0, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            if (live != null) root.addView(live, 1, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             showFirst();
         }
@@ -117,6 +125,7 @@ final class WallpaperPlayer {
                 // The picture covers the whole screen: the root's plain colour under it is overdraw.
                 root.setBackground(null);
                 displayed = first.getName();
+                enliven(first);
                 showCaption(false);
                 if (!displayed.equals(previous)) {
                     preferences.edit().putString("image", displayed)
@@ -132,11 +141,13 @@ final class WallpaperPlayer {
 
     void start() {
         active = true;
+        if (live != null) live.setRunning(true);
         update();
     }
 
     void stop() {
         active = false;
+        if (live != null) live.setRunning(false);
     }
 
     /** Drops the wallpaper texture when Home is hidden and Android asks the process to free memory. */
@@ -147,6 +158,7 @@ final class WallpaperPlayer {
         // let Android reclaim its native buffer after rendering releases it instead of recycling it mid-frame.
         current = null;
         displayed = "";
+        if (live != null) live.show(null);
         root.setBackgroundColor(backgroundColor);
     }
 
@@ -159,6 +171,18 @@ final class WallpaperPlayer {
             sun = WallpaperMood.sun(sunDay, latitude, longitude, ZoneId.systemDefault());
         }
         return WallpaperMood.select(files, moods, WallpaperMood.timeOfDay(now.getHour() * 60 + now.getMinute(), sun[0], sun[1]));
+    }
+
+    /** Prepares the shown picture's motion in the background and starts it if that picture is still the one on screen. */
+    private void enliven(File file) {
+        if (live == null || closed) return;
+        live.show(null);
+        decoder.execute(() -> {
+            LiveArt.Scene scene = LiveArt.prepare(file, liveArt, width, height);
+            root.post(() -> {
+                if (!closed && file.getName().equals(displayed)) live.show(scene);
+            });
+        });
     }
 
     void close() {
@@ -196,6 +220,7 @@ final class WallpaperPlayer {
                 }
                 show(bitmap);
                 displayed = next.getName();
+                enliven(next);
                 showCaption(true);
                 if (!displayed.equals(previous) || changed == 0) {
                     preferences.edit().putString("image", displayed)

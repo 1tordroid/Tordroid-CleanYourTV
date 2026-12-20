@@ -79,9 +79,13 @@ the CleanYourTV launcher or Google TV's real home comes to the front again.
 for a few seconds before CleanYourTV appears.
 
 **Why.** The helper can only act once Android has started it, and Android starts accessibility services a little
-after the first home screen. Google TV's home may also flash briefly after each Home press.
+after the first home screen.
 
-**Status.** Not fixed; it is the cost of this setup. It goes away once the helper is running.
+**Status.** It can still happen while the TV starts, and goes away once the helper is running. With
+3.7.0-tordroid.9 a restart of our Xiaomi Google TV opened straight into CleanYourTV.
+
+**The flash after each Home press** is fixed in 3.7.0-tordroid.9: while Home opens, a still picture of your own
+Home covers the screen. It needs the **Tordroid CleanYourTV Home button** helper switched on in Accessibility.
 
 ## The final working setup
 

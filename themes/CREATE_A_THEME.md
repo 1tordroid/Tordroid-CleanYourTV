@@ -86,6 +86,28 @@ Static example:
 `wallpaper_moods` needs `wallpaper_rotation_minutes` greater than 0 to load the collection; for a
 single picture, set it to 0 and use `wallpaper.jpg`.
 
+### Motion over a line drawing (`live_art`, Tordroid-CleanYourTV)
+
+A wallpaper made of bright lines on a dark background can move a little. Add `live_art` with one entry per
+picture; a picture without an entry stays still. `x` and radii are thousandths of the picture's width, `y` of its
+height, and the picture has to have the screen's shape (16:9).
+
+```json
+"live_art": {
+  "evening.jpg": {"pulse": [102, 296, 535, 567], "hearts": [[124, 437, 25]], "sun": [390, 456, 16, 33], "birds": "low"},
+  "night.jpg": {"pulse": [102, 296, 535, 567], "moon": [796, 219, 31], "stars": true}
+}
+```
+
+- `pulse` `[x0, y0, x1, y1]`: a light runs left to right along the lines inside this box.
+- `hearts` `[[x, y, r], ...]`: the lines in each circle beat (up to six).
+- `sun` `[x, y, rIn, rOut]`: the short strokes between the two radii, above the centre, sway. Lines that only
+  pass through are left alone.
+- `moon` `[x, y, r]`: the lines in the circle glow slowly. `stars: true` adds twinkling stars and a shooting star.
+- `birds`: `"high"` or `"low"`, two birds crossing the top right.
+
+It needs `wallpaper_dim` 0. `themes/family` is the worked example. Check each picture on the real TV.
+
 ## 4. Push and check on the real TV
 
 ```bash

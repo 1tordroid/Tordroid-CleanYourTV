@@ -4,7 +4,7 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
-## v3.7.0-tordroid.9 (2026-12-19): a new app icon, plus security and stability improvements
+## v3.7.0-tordroid.9 (2026-12-20): no more Google TV flash on Home, a living family theme, a new app icon
 
 Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (24), so either installs over
@@ -14,14 +14,29 @@ this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/
 
 | Edition | File | Size | SHA-256 |
 |---|---|---|---|
-| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 836,357 B | `afb8fb45a8e6b770170419f94fa8231cc117a866eff415ccda190e04ee917e59` |
-| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 840,509 B | `2d013ab7d1baf950b264c04ad6fe0898b33c90db8c7f99ab0c90498966d1b85b` |
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 848,645 B | `14f79dd69ca3105b2445f5ebef768758d4250ecc8ebb4df477a0a2114af03f66` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 848,701 B | `0e9121aa1db52a0dd4f170c6804a04d1eb1c142820bdded9b9fc4d32bfcda203` |
 
 **New:**
+- Google TV's home no longer shows when you press Home. With the Home button helper on, a still picture of your
+  own Home covers the screen until Home is back, also when Home is pressed many times in a row. Measured on a
+  Xiaomi Google TV (Android 14): Google TV's home was on screen for about 0.6 s per press before, and in none of
+  the recorded frames now. Every remote button keeps working. From inside another app, Home still takes about
+  half a second to open: Android reports the press late.
+- The family theme moves. A light runs along the heartbeat line and the small hearts beat; the sun's rays sway
+  and two birds fly past in the morning and evening; at night the moon glows and the stars twinkle. The pictures
+  and your own line stay as they are. A new install has it on. It rests while Home is not on screen, and stays
+  still when animations are off in the TV's settings.
+- Themes can add the same motion to their own line drawings with `live_art` (see `themes/CREATE_A_THEME.md`).
 - A new app icon and Android TV banner: a cleaner, flat design. The logo files in `docs/brand/` follow it.
 
 **Improvements:**
+- The Auto edition is now the one we recommend: it installs new releases by itself.
 - Security and stability improvements.
+
+**Already on an earlier version?** The update keeps your theme as it is, so the motion is not switched on for
+you. To get it, add the `live_art` block from `themes/family/config.json` to your theme, or push the family
+theme again.
 
 ## v3.7.0-tordroid.8 (2026-12-17): upstream up to 17 December, plus six community fixes
 

@@ -75,7 +75,11 @@ does not read your screen or your keys.
 2. In the list, choose **Tordroid CleanYourTV Home button**.
 3. Switch it **on**. The TV asks to confirm. Choose **Allow** (or **OK**).
 4. Press **Back** to return to the app.
-5. Press **Home** on the remote. Google TV's home may flash for a moment, then Tordroid CleanYourTV opens.
+5. Press **Home** on the remote. Tordroid CleanYourTV opens, and Google TV's home is not shown on the way.
+
+The helper has to stay **on**. With it off, the Home button opens Google TV's home again. After an app update or
+a TV restart it stays on by itself; if the Home button ever opens Google TV, come back to this list and check
+the switch.
 
 If you see CleanYourTV's **Input** or **Home key** helpers in Accessibility, leave them **off**. On this TV they
 stop a held volume key from repeating and break the Settings button
@@ -94,6 +98,11 @@ stop a held volume key from repeating and break the Settings button
 ### The family theme
 
 A fresh install starts with the family theme: line drawings that change with the time of day, five apps per row.
+
+The drawing moves a little. A light runs along the heartbeat line and the small hearts beat. In the morning and
+evening the sun's rays sway and two birds fly past; at night the moon glows and the stars twinkle. Your own line
+under the clock stays still. To stop the motion, turn animations off in the TV's settings (Accessibility or
+Developer options, depending on the TV).
 In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
 
 ### Show the Play Store (or another app) as a tile

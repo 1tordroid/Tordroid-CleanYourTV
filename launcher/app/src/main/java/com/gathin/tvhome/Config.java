@@ -146,6 +146,8 @@ final class Config {
     boolean personalLineOn;
     String personalLineText = "";
     String personalLineEmoji = "";
+    /** Theme "live_art" as JSON text: motion over a line-art wallpaper, per picture (LiveArt); empty is none. */
+    String liveArt = "";
     /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
     boolean wallpaperMissing;
     /** The on-TV wallpaper pick load saw (WALLPAPER_CHOICE_KEY), or null. */
@@ -796,6 +798,7 @@ final class Config {
 
         // Tordroid-CleanYourTV: config.xml, then the theme, then what was saved on the TV in Edit my line. The TV's
         // own choice lives in its own preferences file, so a theme push never wipes the owner's words.
+        String liveArtJson = "";
         boolean lineOn = res.getBoolean(R.bool.personal_line);
         String lineText = res.getString(R.string.personal_line_text);
         String lineEmoji = res.getString(R.string.personal_line_emoji);
@@ -803,6 +806,8 @@ final class Config {
             lineOn = bool(json, "personal_line", lineOn);
             lineText = string(json, "personal_line_text", lineText);
             lineEmoji = string(json, "personal_line_emoji", lineEmoji);
+            JSONObject art = json.optJSONObject("live_art");
+            if (art != null) liveArtJson = art.toString();
         }
         SharedPreferences mine = ctx.getSharedPreferences(PERSONAL_LINE_PREFS, Context.MODE_PRIVATE);
         if (mine.getBoolean(PERSONAL_LINE_SET, false)) {
@@ -828,6 +833,7 @@ final class Config {
                 Math.max(0, Math.min(600, openOnStartNetworkWait)), openOnStartOnWake, iconOnlyVpn, clockFormat, backOpensClock, glowSnap,
                 settingsKeyClearTask, powerMenuViaSettings, settingsButtonPanel);
         loaded.personalLineOn = lineOn;
+        loaded.liveArt = liveArtJson;
         loaded.personalLineText = PersonalLine.clean(lineText);
         loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
         loaded.wallpaperChoice = wallpaperChoice;
