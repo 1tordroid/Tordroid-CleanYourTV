@@ -26,7 +26,6 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Tordroid-CleanYourTV: the Home button helper. On Google TV the Home button opens Google TV's own home
@@ -78,9 +77,6 @@ public final class HomeRedirectService extends AccessibilityService {
     private boolean awaitGoogleHome;
     private long googleHomeUptime = -HOME_KEY_WINDOW_MS;
     private static volatile long homeFrontUptime;
-    /** Theme app_redirects (AppRedirect): watched app to action. */
-    private Map<String, String> redirects = java.util.Collections.emptyMap();
-    private long redirectUptime = -10_000;
 
     /** Main thread, like the accessibility events. */
     private final BroadcastReceiver homeKeyReceiver = new BroadcastReceiver() {
@@ -124,27 +120,13 @@ public final class HomeRedirectService extends AccessibilityService {
             }
             receiverRegistered = true;
         }
-        // The XML names com.gathin.tvhome; a build under another applicationId adds its own package here, and the
-        // apps a theme's app_redirects names are watched too.
+        // The XML names com.gathin.tvhome; a build under another applicationId adds its own package here.
         AccessibilityServiceInfo info = getServiceInfo();
         if (info == null) return;
-        try {
-            redirects = AppRedirect.parse(Config.load(this).appRedirects);
-        } catch (RuntimeException e) {
-            redirects = java.util.Collections.emptyMap();
-        }
         List<String> names = new ArrayList<>();
         if (info.packageNames != null) names.addAll(Arrays.asList(info.packageNames));
-        boolean grew = false;
-        List<String> wanted = new ArrayList<>(redirects.keySet());
-        wanted.add(getPackageName());
-        for (String pkg : wanted) {
-            if (!names.contains(pkg)) {
-                names.add(pkg);
-                grew = true;
-            }
-        }
-        if (grew) {
+        if (!names.contains(getPackageName())) {
+            names.add(getPackageName());
             info.packageNames = names.toArray(new String[0]);
             setServiceInfo(info);
         }
@@ -156,10 +138,6 @@ public final class HomeRedirectService extends AccessibilityService {
         String pkg = event.getPackageName().toString();
         CharSequence cls = event.getClassName();
         int type = event.getEventType();
-        if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && redirects.containsKey(pkg)) {
-            openInstead(redirects.get(pkg));
-            return;
-        }
         int action = decide(pkg, cls == null ? "" : cls.toString(), type, getPackageName(), panelOpen);
         if (action == KEEP_PANEL_CLOSED) {
             panelOpen = false;
@@ -329,25 +307,6 @@ public final class HomeRedirectService extends AccessibilityService {
     static final int KEEP_PANEL_CLOSED = 3;
 
     /** What an event means, kept apart from Android so the JVM tests can read it. */
-    /** Opens the app that answers the theme's action, once per second at most; nothing when none is installed. */
-    private void openInstead(String action) {
-        long now = SystemClock.uptimeMillis();
-        if (now - redirectUptime < 1000) return;
-        redirectUptime = now;
-        try {
-            Intent ask = new Intent(action).addCategory(Intent.CATEGORY_DEFAULT);
-            List<String> packages = new ArrayList<>();
-            for (android.content.pm.ResolveInfo r : getPackageManager().queryIntentActivities(ask, 0)) {
-                packages.add(r.activityInfo.packageName);
-            }
-            String target = AppRedirect.pick(packages);
-            if (target == null) return;
-            startActivity(ask.setPackage(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (RuntimeException e) {
-            Log.w(TAG, "app redirect failed", e);
-        }
-    }
-
     static int decide(String pkg, String className, int type, String ownPackage, boolean panelOpen) {
         if (pkg.equals(ownPackage)) {
             return type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ? KEEP_PANEL_CLOSED : IGNORE;

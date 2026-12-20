@@ -30,10 +30,6 @@
         <!-- Fire TV: the Appstore advertises only a LAUNCHER activity, so it is added to the grid separately. -->
         <package android:name="com.amazon.venezia" />
         <!-- The standard settings handlers, so package visibility doesn't hide them and send the pills to a vendor fallback by mistake. -->
-        <!-- Tordroid-CleanYourTV: the Live TV entry a theme's app_redirects can name (AppRedirect). -->
-        <intent>
-            <action android:name="com.tordroid.droidstream.tv.OPEN_LIVE_TV" />
-        </intent>
         <intent>
             <action android:name="android.settings.SETTINGS" />
         </intent>
