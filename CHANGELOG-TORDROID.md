@@ -4,7 +4,7 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
-## v3.7.0-tordroid.9 (2026-12-20): no more Google TV flash on Home, a living family theme, a new app icon
+## v3.7.0-tordroid.9 (2026-12-20): no more Google TV flash on Home, a family theme that moves, a new app icon
 
 Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (24), so either installs over
@@ -14,8 +14,8 @@ this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/
 
 | Edition | File | Size | SHA-256 |
 |---|---|---|---|
-| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 848,645 B | `14f79dd69ca3105b2445f5ebef768758d4250ecc8ebb4df477a0a2114af03f66` |
-| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 848,701 B | `0e9121aa1db52a0dd4f170c6804a04d1eb1c142820bdded9b9fc4d32bfcda203` |
+| **Normal** - no internet, update by hand | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk` | 848,645 B | `6f65e8ea1ccf73572a4693dbd669643846c5bf1be7575dda5531be332a01c75b` |
+| **Auto** - updates itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk` | 848,701 B | `93f19b12dfb78e122af9d08e642a1b1355e6f005ea2d6ce299cfe34449fbe99c` |
 
 **New:**
 - Google TV's home no longer shows when you press Home. With the Home button helper on, a still picture of your
@@ -27,6 +27,7 @@ this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/
   and two birds fly past in the morning and evening; at night the moon glows and the stars twinkle. The pictures
   and your own line stay as they are. A new install has it on. It rests while Home is not on screen, and stays
   still when animations are off in the TV's settings.
+- On the family theme the selected tile has a glass shine and glows in the app's colour.
 - Themes can add the same motion to their own line drawings with `live_art` (see `themes/CREATE_A_THEME.md`).
 - A new app icon and Android TV banner: a cleaner, flat design. The logo files in `docs/brand/` follow it.
 
@@ -34,9 +35,12 @@ this version up by itself. Beta. Download from https://cleanyourtv.tordroid.com/
 - The Auto edition is now the one we recommend: it installs new releases by itself.
 - Security and stability improvements.
 
+**Fixes:**
+- On the family theme, a line you type under the clock no longer touches the heartbeat line below it.
+
 **Already on an earlier version?** The update keeps your theme as it is, so the motion is not switched on for
-you. To get it, add the `live_art` block from `themes/family/config.json` to your theme, or push the family
-theme again.
+you, and neither is the glass shine. To get both, push the family theme again, or copy `live_art`,
+`glass_style` and `app_glow` from `themes/family/config.json` into your theme.
 
 ## v3.7.0-tordroid.8 (2026-12-17): upstream up to 17 December, plus six community fixes
 

@@ -101,7 +101,7 @@ A fresh install starts with the family theme: line drawings that change with the
 
 The drawing moves a little. A light runs along the heartbeat line and the small hearts beat. In the morning and
 evening the sun's rays sway and two birds fly past; at night the moon glows and the stars twinkle. Your own line
-under the clock stays still. To stop the motion, turn animations off in the TV's settings (Accessibility or
+under the clock stays still. The selected tile has a glass shine and glows in the app's colour. To stop the motion, turn animations off in the TV's settings (Accessibility or
 Developer options, depending on the TV).
 In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
 

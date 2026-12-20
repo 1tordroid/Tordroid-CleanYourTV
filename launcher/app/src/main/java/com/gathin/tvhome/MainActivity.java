@@ -4245,9 +4245,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
     }
 
-    /** Where the line starts on the 1920x1080 family wallpapers (x 230, y 236 px), in dp at 2x. */
+    /**
+     * Where the line starts on the 1920x1080 family wallpapers (x 230, y 220 px), in dp at 2x: the height of the line
+     * drawn into those pictures, so a typed line's descenders clear the tallest heartbeat spike below it.
+     */
     private static final float PERSONAL_LINE_LEFT_DP = 115f;
-    private static final float PERSONAL_LINE_TOP_DP = 118f;
+    private static final float PERSONAL_LINE_TOP_DP = 110f;
     private static final float PERSONAL_LINE_SP = 36f;
     private static final float PERSONAL_LINE_MIN_SP = 20f;
 
