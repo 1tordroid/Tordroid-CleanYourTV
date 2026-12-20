@@ -2,7 +2,7 @@
 
 # Privacy policy
 
-Last updated: 18 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
+Last updated: 20 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
 Auto editions, version 3.7.0-tordroid.8 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
@@ -21,7 +21,9 @@ Auto editions, version 3.7.0-tordroid.8 and later. Terms of use: [TERMS.md](TERM
 - The theme files (pictures and colours), in the app's folder `Android/data/com.tordroid.cleanyourtv/files`.
 
 To read the list of apps it shows as tiles, the app asks Android which apps are installed. That list is used on
-screen only and is never stored or sent. Uninstalling the app, or clearing its data in Settings > Apps, deletes
+screen only and is never stored or sent. With the Home button helper on, the app keeps a still picture of its own Home in memory,
+to cover the screen while Home opens. The picture shows only this app's Home; it is never saved to storage and
+never sent anywhere. Uninstalling the app, or clearing its data in Settings > Apps, deletes
 everything it kept.
 
 ## Permissions, and what each one is for

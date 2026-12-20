@@ -4,7 +4,7 @@
 
 <p align="center"><b>A clean, ad-free home screen for Android TV and Google TV, with the remote's Home, YouTube, Settings and volume buttons still working.</b></p>
 
-<p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV Home on the tested Xiaomi TV X Pro 43 (2025): the family theme with the owner's own line under the clock; each app tile is blurred for privacy"></p>
+<p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV 3.7.0-tordroid.9 Home on a Xiaomi Google TV: the family theme with the owner's own line under the clock and the selected Droid Stream TV tile with its glass shine; the other app tiles are blurred"></p>
 <p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
@@ -62,7 +62,7 @@ what the TV shows.
 
 | | | |
 |---|---|---|
-| ![Tordroid CleanYourTV Home on the tested Xiaomi TV X Pro 43 (2025): the family theme with a personal line and a pink heart under the clock; each app tile is blurred](docs/tordroid/home.webp) | ![Google TV's settings panel opened by the remote's Settings button over Tordroid CleanYourTV; the app tiles, the profile picture and the notifications are blurred](docs/tordroid/settings-panel.webp) | ![YouTube opened by the remote's YouTube button; the profile pictures and names are blurred](docs/tordroid/youtube-button.webp) |
+| ![Tordroid CleanYourTV 3.7.0-tordroid.9 Home on a Xiaomi Google TV: the family theme with a personal line and a pink heart under the clock; Droid Stream TV is selected, the other app tiles are blurred](docs/tordroid/home.webp) | ![Google TV's settings panel opened by the remote's Settings button over Tordroid CleanYourTV; the app tiles, the profile picture and the notifications are blurred](docs/tordroid/settings-panel.webp) | ![YouTube opened by the remote's YouTube button; the profile pictures and names are blurred](docs/tordroid/youtube-button.webp) |
 | *Home: the family theme, five apps per row, and your own line under the clock (Edit my line).* | *The Settings button opens Google TV's settings panel, and it stays open.* | *The YouTube button works again, with Google TV's launcher kept on but quiet.* |
 
 ## What is different in this fork
