@@ -49,6 +49,8 @@ your Live TV app. It works beside CleanYourTV, is empty by default, and uses no 
 [releases here](https://github.com/1tordroid/Tordroid-CleanYourTV/releases); the source is public (source-available) at
 [github.com/1tordroid/Tordroid-Remote-Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper).
 
+Also from Tordroid: **[Droid Stream](https://github.com/1tordroid/Droid-Stream-Releases)** (Live TV and streaming), and more at **[tordroid.com](https://tordroid.com)**.
+
 This build passed 409 unit tests and lint. It carries upstream CleanYourTV up to 17 December 2026 and six fixes from
 upstream pull requests that are not merged there yet ([changelog](CHANGELOG-TORDROID.md)). The
 setup it supports was fully tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on
