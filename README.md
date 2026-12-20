@@ -41,6 +41,14 @@ takes only this fork's own APK, checks its SHA-256, and Android accepts only an 
 only edition with the `INTERNET` permission. On Android 12+ it updates without a prompt after `tools/tordroid-setup.*`
 (otherwise it asks once, on the first update).
 
+## Companion app: Remote Mapper
+
+**[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** is a tiny companion app by Tordroid
+that opens the app you choose when a remote button opens a different one — for example, make the Xiaomi TV+ button open
+your Live TV app. It works beside CleanYourTV, is empty by default, and uses no key filter. Download it from the
+[releases here](https://github.com/1tordroid/Tordroid-CleanYourTV/releases); the source is public (source-available) at
+[github.com/1tordroid/Tordroid-Remote-Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper).
+
 This build passed 409 unit tests and lint. It carries upstream CleanYourTV up to 17 December 2026 and six fixes from
 upstream pull requests that are not merged there yet ([changelog](CHANGELOG-TORDROID.md)). The
 setup it supports was fully tested on a Xiaomi TV X Pro 43 (2025) (Android model `MiTV-MZTU0`, Google TV 14) on
