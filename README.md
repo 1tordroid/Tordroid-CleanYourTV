@@ -44,7 +44,7 @@ only edition with the `INTERNET` permission. On Android 12+ it updates without a
 ## Companion app: Remote Mapper
 
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** is a tiny companion app by Tordroid
-that opens the app you choose when a remote button opens a different one — for example, make the Xiaomi TV+ button open
+that opens the app you choose when a remote button opens a different one. For example, make the Xiaomi TV+ button open
 your Live TV app. It works beside CleanYourTV, is empty by default, and uses no key filter. Download it from the
 [releases here](https://github.com/1tordroid/Tordroid-CleanYourTV/releases); the source is public (source-available) at
 [github.com/1tordroid/Tordroid-Remote-Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper).
