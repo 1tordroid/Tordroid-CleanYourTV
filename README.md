@@ -17,7 +17,8 @@
 
 <p align="center">
   <b>Made by Tordroid</b> · <a href="https://tordroid.com">tordroid.com</a> · <a href="https://github.com/1tordroid">github.com/1tordroid</a><br>
-  Based on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin (MIT)<br>
+  Based on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin (MIT), the open-source Google TV clean-up project with 65k+ stars on GitHub<br>
+  Listed in CleanYourTV's <a href="https://github.com/Gathin23/cleanyourtv/blob/main/SHOWCASE.md#made-for-one-tv-or-brand">Made with cleanyourtv</a> showcase · an independent fork, not endorsed by CleanYourTV or Gathin<br>
   <b>Support and releases:</b> <a href="https://t.me/TordroidCleanYourTV">Telegram (t.me/TordroidCleanYourTV)</a>
 </p>
 
