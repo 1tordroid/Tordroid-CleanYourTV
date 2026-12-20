@@ -58,10 +58,6 @@
     <string name="wallpaper_none">None</string>
     <string name="wallpaper_applied">Wallpaper changed</string>
     <string name="wallpaper_theme_default">Theme default</string>
-    <string name="adb_wifi_state" translatable="false">Wireless debugging after restart: %1$s</string>
-    <string name="adb_wifi_help" translatable="false">For your own TV. After a restart, wireless debugging comes back on, only on the Wi-Fi network you switch this on from.</string>
-    <string name="adb_wifi_warning" translatable="false">While wireless debugging is on, a phone or computer on this Wi-Fi network can control the TV once it is paired with a code shown on the TV. Switch this on only on your own TV and home network.</string>
-    <string name="adb_wifi_no_wifi" translatable="false">Connect the TV to your home Wi-Fi first.</string>
     <string name="animations_state">Animations: %1$s</string>
     <string name="advanced_effects">Advanced effects</string>
     <string name="advanced_effects_state">Advanced effects: %1$s</string>

@@ -36,8 +36,6 @@ public final class LauncherSettingsActivity extends Activity {
     private final TextView[] clockChoices = new TextView[CLOCK_FORMATS.length];
     private TextView wallpaperChoice;
     private TextView animationsChoice;
-    /** Tordroid-CleanYourTV: wireless debugging after restart (AdbWifiKeeper); only shown once the permission was granted. */
-    private TextView adbWifiChoice;
     private TextView advancedChoice;
     private TextView followThemeChoice;
     private TextView openOnStartChoice;
@@ -175,29 +173,6 @@ public final class LauncherSettingsActivity extends Activity {
                 open(new Intent(this, PersonalLineActivity.class)));
         findViewById(R.id.firstRunChoice).setOnClickListener(v -> open(new Intent(this, FirstRunActivity.class)));
         findViewById(R.id.homeRedirectChoice).setOnClickListener(v -> MainActivity.openAccessibilitySettings(this));
-        adbWifiChoice = findViewById(R.id.adbWifiChoice);
-        if (AdbWifiKeeper.granted(this)) {
-            adbWifiChoice.setVisibility(View.VISIBLE);
-            findViewById(R.id.adbWifiHelp).setVisibility(View.VISIBLE);
-            adbWifiChoice.setOnClickListener(v -> {
-                if (AdbWifiKeeper.isOn(this)) {
-                    AdbWifiKeeper.disable(this);
-                    refresh();
-                    return;
-                }
-                new AlertDialog.Builder(this)
-                        .setTitle(getString(R.string.adb_wifi_state, getString(R.string.on)))
-                        .setMessage(R.string.adb_wifi_warning)
-                        .setPositiveButton(R.string.enable, (dialog, which) -> {
-                            if (!AdbWifiKeeper.enable(this)) {
-                                android.widget.Toast.makeText(this, R.string.adb_wifi_no_wifi, android.widget.Toast.LENGTH_LONG).show();
-                            }
-                            refresh();
-                        })
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show();
-            });
-        }
         findViewById(R.id.defaultHomeChoice).setOnClickListener(v ->
                 open(new Intent(this, HomeSettingsActivity.class)));
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->
@@ -335,8 +310,6 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < clockChoices.length; i++) {
             clockChoices[i].setSelected(CLOCK_FORMATS[i].equals(clockFormat));
         }
-        if (adbWifiChoice != null) adbWifiChoice.setText(getString(R.string.adb_wifi_state,
-                getString(AdbWifiKeeper.isOn(this) ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,
