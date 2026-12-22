@@ -32,6 +32,7 @@ public final class Updater {
     static final String RELEASES = "https://api.github.com/repos/1tordroid/Tordroid-CleanYourTV/releases?per_page=5";
     /** The only place an update may come from. */
     static final String DOWNLOADS = "https://github.com/1tordroid/Tordroid-CleanYourTV/releases/download/";
+    static final long RETRY_MS = 30L * 60 * 1000;
     static final long DAY_MS = 20L * 60 * 60 * 1000;   // a little under a day, so a daily habit still checks daily
     static final int MAX_APK = 8 * 1024 * 1024;
     static final int MAX_JSON = 512 * 1024;
@@ -52,6 +53,8 @@ public final class Updater {
                 check(context);
             } catch (Exception e) {
                 Log.w(TAG, "update check failed: " + e);
+                // Often just the network not up yet after a restart: try again soon, not tomorrow.
+                prefs.edit().putLong("last_check", now - DAY_MS + RETRY_MS).apply();
             } finally {
                 running = false;
             }

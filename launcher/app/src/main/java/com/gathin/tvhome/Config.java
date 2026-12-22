@@ -928,6 +928,10 @@ final class Config {
         if (!mounted) return read(copy);
         JSONObject json = read(file);
         if (json == null) {
+            // Android 14 says "mounted" while it restarts the storage at boot and nothing can be read: only a folder
+            // that lists proves the theme is gone.
+            File dir = file == null ? null : file.getParentFile();
+            if (dir == null || dir.list() == null) return read(copy);
             copy.delete();
         } else {
             try (FileOutputStream out = new FileOutputStream(copy)) {
