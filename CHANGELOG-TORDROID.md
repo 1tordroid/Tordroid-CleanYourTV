@@ -4,6 +4,42 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.10 (2026-12-22): the holiday looks of CleanYourTV 3.8, and fixes for what happens after a restart
+
+Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256
+`a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`) and version code (26), so either installs over
+the other and over 3.7.0-tordroid.9, keeping the theme, your line and the settings. Beta. Download from
+https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.10).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk` | 856,837 | `cc6b05b58cecbb38900f9c8e462cd773965bfe44c1b149306b3d4230d0fdcdab` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk` | 860,989 | `e33499cff6534a77aa098c5291ad75f5a550286eb0f5483354ec2e3a9249423a` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.4.apk` | 24,036 | `97a7329b231c6bd2b143ca9b5434867fb3941d4957b8af9423c69eba048f1c5f` |
+
+**New:**
+- Two holiday themes from CleanYourTV 3.8, Christmas and New Year: fairy lights on the network button, a tree or a star on Settings, a bell on Inputs, and snow or confetti the first time Home opens each day. They switch themselves off on 7 January and 3 January. Your own theme does not change unless you apply one.
+- Everything else in CleanYourTV 3.8.
+
+**Improvements:**
+- Very large app banners use less memory. (upstream PR 5158, LanceOsom)
+- The Auto edition tries again after half an hour when an update check fails, for example because the Wi-Fi was not up yet. Before, it waited until the next day.
+
+**Fixes:**
+- For setups that use the `stock_home_redirect` option: Google TV's home no longer stays on screen when the TV wakes up. (PR 5129, LanceOsom)
+- After a restart, an app is selected on Home straight away. (PR 5116, Seigiard)
+- After a restart, the wallpaper no longer changes twice while the TV gets its time. (PR 5067, AryanTiwari0808)
+- Photos taken on a phone are no longer shown sideways. (PR 5066, AryanTiwari0808)
+- Your theme is kept when the TV's storage is slow to start.
+- The app's name is right in Greek, Hungarian, Japanese, Slovak and Slovenian.
+
+**Remote Mapper 1.0.0-beta.4:**
+- Fix: wireless debugging now comes back after the TV restarts, when you switched that on.
+- Fix: updates are found on a TV that only sleeps, and a check that fails is tried again after half an hour.
+- Fix: the settings show the mapper as on when it was switched on over ADB.
+- Fix: Export and Import no longer crash on Android TV 7.
+
 ## v3.7.0-tordroid.9 (2026-12-20): no more Google TV flash on Home, a family theme that moves, a new app icon
 
 Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256

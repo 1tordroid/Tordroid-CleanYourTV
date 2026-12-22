@@ -4,11 +4,11 @@
 
 <p align="center"><b>A clean, ad-free home screen for Android TV and Google TV, with the remote's Home, YouTube, Settings and volume buttons still working.</b></p>
 
-<p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV 3.7.0-tordroid.9 Home on a Xiaomi Google TV: the family theme with the owner's own line under the clock and the selected Droid Stream TV tile with its glass shine; the other app tiles are blurred"></p>
+<p align="center"><img src="docs/tordroid/home.webp" width="800" alt="Tordroid CleanYourTV 3.8.0-tordroid.10 Home on a Xiaomi Google TV: the family theme with the owner's own line under the clock and the selected Droid Stream TV tile with its glass shine; the other app tiles are blurred"></p>
 <p align="center"><sub>Home: the family theme, five apps per row, and your own line under the clock (Edit my line).</sub></p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.9"><img src="https://img.shields.io/badge/release-3.7.0--tordroid.9%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.7.0-tordroid.9, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.10"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.10%20beta-e8b84a?style=flat&labelColor=15181e" alt="Release: 3.8.0-tordroid.10, beta"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-cfffcf?style=flat&labelColor=15181e" alt="Licence: MIT"></a>
   <a href="#tested-tv"><img src="https://img.shields.io/badge/tested%20TV-Xiaomi%20TV%20X%20Pro%2043%20%282025%29-5fd38d?style=flat&labelColor=15181e" alt="Tested TV: Xiaomi TV X Pro 43 (2025)"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/support%20and%20releases-Telegram-29a9eb?style=flat&labelColor=15181e" alt="Support and releases: Telegram"></a>
@@ -27,13 +27,13 @@
 Two editions of the same app for Android TV and Google TV. Beta - tested by unit tests, first TV tests welcome. New
 versions are announced on Telegram first: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
-**Tordroid CleanYourTV 3.7.0-tordroid.9:** https://cleanyourtv.tordroid.com/ or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.7.0-tordroid.9).
+**Tordroid CleanYourTV 3.8.0-tordroid.10:** https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.10).
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.7.0-tordroid.9.apk`, 829 KB | `6f65e8ea1ccf73572a4693dbd669643846c5bf1be7575dda5531be332a01c75b` |
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.7.0-tordroid.9.apk`, 829 KB | `93f19b12dfb78e122af9d08e642a1b1355e6f005ea2d6ce299cfe34449fbe99c` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `cc6b05b58cecbb38900f9c8e462cd773965bfe44c1b149306b3d4230d0fdcdab` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `e33499cff6534a77aa098c5291ad75f5a550286eb0f5483354ec2e3a9249423a` |
 
 Both are package `com.tordroid.cleanyourtv`, Android TV 8.0+, signing certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`, and either installs over the other with your
@@ -73,7 +73,7 @@ what the TV shows.
 
 | | | |
 |---|---|---|
-| ![Tordroid CleanYourTV 3.7.0-tordroid.9 Home on a Xiaomi Google TV: the family theme with a personal line and a pink heart under the clock; Droid Stream TV is selected, the other app tiles are blurred](docs/tordroid/home.webp) | ![Google TV's settings panel opened by the remote's Settings button over Tordroid CleanYourTV; the app tiles, the profile picture and the notifications are blurred](docs/tordroid/settings-panel.webp) | ![YouTube opened by the remote's YouTube button; the profile pictures and names are blurred](docs/tordroid/youtube-button.webp) |
+| ![Tordroid CleanYourTV 3.8.0-tordroid.10 Home on a Xiaomi Google TV: the family theme with a personal line and a pink heart under the clock; Droid Stream TV is selected, the other app tiles are blurred](docs/tordroid/home.webp) | ![Google TV's settings panel opened by the remote's Settings button over Tordroid CleanYourTV; the app tiles, the profile picture and the notifications are blurred](docs/tordroid/settings-panel.webp) | ![YouTube opened by the remote's YouTube button; the profile pictures and names are blurred](docs/tordroid/youtube-button.webp) |
 | *Home: the family theme, five apps per row, and your own line under the clock (Edit my line).* | *The Settings button opens Google TV's settings panel, and it stays open.* | *The YouTube button works again, with Google TV's launcher kept on but quiet.* |
 
 ## What is different in this fork
