@@ -14,9 +14,9 @@ https://cleanyourtv.tordroid.com/ or the
 
 | Edition | File | Bytes | SHA-256 |
 |---|---|---|---|
-| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk` | 856,837 | `cc6b05b58cecbb38900f9c8e462cd773965bfe44c1b149306b3d4230d0fdcdab` |
-| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk` | 860,989 | `e33499cff6534a77aa098c5291ad75f5a550286eb0f5483354ec2e3a9249423a` |
-| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.4.apk` | 24,036 | `97a7329b231c6bd2b143ca9b5434867fb3941d4957b8af9423c69eba048f1c5f` |
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk` | 856,837 | `9757e586bf391bf7b854d4809a9cab5b2b3ee3fac6ff561bc23cbdce11cfdd97` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk` | 860,989 | `09c8e1f9f4ad43d7994a00fb93e641123f0bbfd626fa67326af6697528df6313` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.4.apk` | 24,076 | `4e76c668543542f33c948499b777c0d0f91c89c8cfe6fe267f288f79b5f43fad` |
 
 **New:**
 - Two holiday themes from CleanYourTV 3.8, Christmas and New Year: fairy lights on the network button, a tree or a star on Settings, a bell on Inputs, and snow or confetti the first time Home opens each day. They switch themselves off on 7 January and 3 January. Your own theme does not change unless you apply one.
@@ -28,6 +28,7 @@ https://cleanyourtv.tordroid.com/ or the
 
 **Fixes:**
 - For setups that use the `stock_home_redirect` option: Google TV's home no longer stays on screen when the TV wakes up. (PR 5129, LanceOsom)
+- After a restart, Home has its wallpaper and your line at once. On our Xiaomi Google TV they were missing for about 10 seconds.
 - After a restart, an app is selected on Home straight away. (PR 5116, Seigiard)
 - After a restart, the wallpaper no longer changes twice while the TV gets its time. (PR 5067, AryanTiwari0808)
 - Photos taken on a phone are no longer shown sideways. (PR 5066, AryanTiwari0808)
@@ -35,7 +36,7 @@ https://cleanyourtv.tordroid.com/ or the
 - The app's name is right in Greek, Hungarian, Japanese, Slovak and Slovenian.
 
 **Remote Mapper 1.0.0-beta.4:**
-- Fix: wireless debugging now comes back after the TV restarts, when you switched that on.
+- Fix: wireless debugging now comes back after the TV restarts, when you switched that on. The first time, tick "Always allow on this network" when the TV asks.
 - Fix: updates are found on a TV that only sleeps, and a check that fails is tried again after half an hour.
 - Fix: the settings show the mapper as on when it was switched on over ADB.
 - Fix: Export and Import no longer crash on Android TV 7.

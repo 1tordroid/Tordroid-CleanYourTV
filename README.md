@@ -32,8 +32,8 @@ versions are announced on Telegram first: **Support and releases:** [Telegram (t
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `cc6b05b58cecbb38900f9c8e462cd773965bfe44c1b149306b3d4230d0fdcdab` |
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `e33499cff6534a77aa098c5291ad75f5a550286eb0f5483354ec2e3a9249423a` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `9757e586bf391bf7b854d4809a9cab5b2b3ee3fac6ff561bc23cbdce11cfdd97` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `09c8e1f9f4ad43d7994a00fb93e641123f0bbfd626fa67326af6697528df6313` |
 
 Both are package `com.tordroid.cleanyourtv`, Android TV 8.0+, signing certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`, and either installs over the other with your
