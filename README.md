@@ -32,8 +32,8 @@ versions are announced on Telegram first: **Support and releases:** [Telegram (t
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `9757e586bf391bf7b854d4809a9cab5b2b3ee3fac6ff561bc23cbdce11cfdd97` |
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `09c8e1f9f4ad43d7994a00fb93e641123f0bbfd626fa67326af6697528df6313` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `5ba4f468a5ebb8816c69efcaacc98e182ee5fab3e00636ed07fff9937ea9d047` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `54a6a474faca7cee7e9402a22f92bcfbecdee6eee38a4674718c030c36519375` |
 
 Both are package `com.tordroid.cleanyourtv`, Android TV 8.0+, signing certificate SHA-256
 `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`, and either installs over the other with your
@@ -146,8 +146,8 @@ full test report is in the
   Tordroid CleanYourTV whenever Google TV's home appears.
 - **The Settings button** needs `com.xiaomi.tvqs.overseas.y24` enabled on this TV.
 - **No wallpaper after restarting the TV.** Home can start before the TV's storage is ready, and the theme's pictures
-  live there. Since 3.6.0-tordroid.4 Home notices when it started without the wallpaper its theme asks for and loads
-  it again as soon as the pictures can be read ([changelog](CHANGELOG-TORDROID.md)).
+  are kept there. The launcher now keeps its own copy of them, so Home has its wallpaper at once, and it does not wait
+  for the storage.
 
 **Why does Google TV's home show for a moment after Home?** On Google TV the Home key passes through Google TV's own
 home for a moment before Tordroid CleanYourTV opens. Switching off Google TV's launcher removes that step, but the

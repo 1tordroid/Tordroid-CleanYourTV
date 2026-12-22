@@ -14,9 +14,9 @@ https://cleanyourtv.tordroid.com/ or the
 
 | Edition | File | Bytes | SHA-256 |
 |---|---|---|---|
-| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk` | 856,837 | `9757e586bf391bf7b854d4809a9cab5b2b3ee3fac6ff561bc23cbdce11cfdd97` |
-| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk` | 860,989 | `09c8e1f9f4ad43d7994a00fb93e641123f0bbfd626fa67326af6697528df6313` |
-| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.4.apk` | 24,076 | `4e76c668543542f33c948499b777c0d0f91c89c8cfe6fe267f288f79b5f43fad` |
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk` | 856,837 | `5ba4f468a5ebb8816c69efcaacc98e182ee5fab3e00636ed07fff9937ea9d047` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk` | 860,989 | `54a6a474faca7cee7e9402a22f92bcfbecdee6eee38a4674718c030c36519375` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.4.apk` | 24,076 | `d8998577bf0242ed89514de3e8b07df2ce08e6f455a6db97932d42fdc2ccaa5d` |
 
 **New:**
 - Two holiday themes from CleanYourTV 3.8, Christmas and New Year: fairy lights on the network button, a tree or a star on Settings, a bell on Inputs, and snow or confetti the first time Home opens each day. They switch themselves off on 7 January and 3 January. Your own theme does not change unless you apply one.
@@ -28,7 +28,7 @@ https://cleanyourtv.tordroid.com/ or the
 
 **Fixes:**
 - For setups that use the `stock_home_redirect` option: Google TV's home no longer stays on screen when the TV wakes up. (PR 5129, LanceOsom)
-- After a restart, Home has its wallpaper and your line at once. On our Xiaomi Google TV they were missing for about 10 seconds.
+- After a restart, Home has its wallpaper at once. On our Xiaomi Google TV it was missing for about 10 seconds. The first restart right after this update can still show it late.
 - After a restart, an app is selected on Home straight away. (PR 5116, Seigiard)
 - After a restart, the wallpaper no longer changes twice while the TV gets its time. (PR 5067, AryanTiwari0808)
 - Photos taken on a phone are no longer shown sideways. (PR 5066, AryanTiwari0808)
