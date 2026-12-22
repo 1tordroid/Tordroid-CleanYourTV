@@ -1031,7 +1031,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // the copy in getFilesDir(), but its wallpapers are only on the storage. Rebuild once it is mounted; onResume
         // and the minute tick check too, in case the broadcast never comes. The storage state is not the only sign:
         // a Config that should have a wallpaper and could not read one rebuilds once the pictures can be read.
-        if (!storageMountedAtLoad || homeConfig.wallpaperMissing) {
+        if (!cfg.fromCopies) {
+            Context app = getApplicationContext();
+            new Thread(() -> ThemeCopy.refresh(Config.dir(app), ThemeCopy.dir(app)), "ThemeCopy").start();
+        }
+        if (!storageMountedAtLoad || cfg.fromCopies || homeConfig.wallpaperMissing) {
             wallpaperStorageReceiver = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context context, Intent intent) {
@@ -1267,7 +1271,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      */
     private boolean reloadIfStorageArrived() {
         if (isFinishing()) return false;
-        boolean storage = Config.storageArrived(storageMountedAtLoad, Environment.getExternalStorageState());
+        boolean storage;
+        if (homeConfig != null && homeConfig.fromCopies) {
+            if (!ThemeCopy.readable(Config.storageMounted(), Config.dir(this))) return false;
+            homeConfig.fromCopies = false;
+            storageMountedAtLoad = true;
+            // Built from the app's own copies: Home stays as it is unless the theme changed meanwhile.
+            storage = !Config.copiesCurrent(this);
+        } else {
+            storage = Config.storageArrived(storageMountedAtLoad, Environment.getExternalStorageState());
+        }
         boolean wallpaper = !storage && !wallpaperRebuilt && homeConfig != null && homeConfig.wallpaperMissing
                 && homeConfig.wallpaperArrived(Config.dir(this));
         if (!storage && !wallpaper) return false;
@@ -4300,6 +4313,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private static final float PERSONAL_LINE_TOP_DP = 110f;
     private static final float PERSONAL_LINE_SP = 36f;
     private static final float PERSONAL_LINE_MIN_SP = 20f;
+    /** How often the line was hidden and looked at again (placePersonalLine). */
+    private int personalLineLooks;
 
     /** The line's view, shared with the preview in Edit my line so both look the same. */
     static TextView buildPersonalLineView(android.content.Context ctx, String text, int emojiAt, float density) {
@@ -4378,6 +4393,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 line.setLayoutParams(lp);
             }
             int want = fits ? View.VISIBLE : View.INVISIBLE;
+            // While a TV starts, the tiles settle after the last layout pass: look again, or the line stays hidden.
+            if (!fits && personalLineLooks < 20 && !grid.canScrollVertically(-1)) {
+                personalLineLooks++;
+                line.postDelayed(() -> placePersonalLine(line), 500);
+            }
             if (line.getVisibility() != want) line.setVisibility(want);
         } catch (RuntimeException e) {
             line.setVisibility(View.INVISIBLE);

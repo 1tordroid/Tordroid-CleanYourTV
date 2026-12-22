@@ -1,0 +1,71 @@
+package com.gathin.tvhome;
+
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+
+import java.io.File;
+import java.nio.file.Files;
+
+import static org.junit.Assert.*;
+
+/** ThemeCopy: the pictures Home shows while the TV's storage cannot be read yet. */
+public class ThemeCopyTest {
+    @Rule public TemporaryFolder tmp = new TemporaryFolder();
+    private File theme, copy;
+
+    @Before public void folders() throws Exception {
+        theme = tmp.newFolder("theme");
+        copy = new File(tmp.getRoot(), "copy");
+        assertTrue(new File(theme, "wallpapers").mkdir());
+        write("wallpapers/morning.jpg", "sun");
+        write("wallpapers/night.jpg", "moon");
+    }
+
+    private void write(String name, String text) throws Exception {
+        Files.write(new File(theme, name).toPath(), text.getBytes("UTF-8"));
+    }
+
+    private String copied(String name) throws Exception {
+        return new String(Files.readAllBytes(new File(copy, name).toPath()), "UTF-8");
+    }
+
+    @Test public void refreshCopiesThePicturesAndIsThenCurrent() throws Exception {
+        assertFalse(ThemeCopy.current(theme, copy));
+        ThemeCopy.refresh(theme, copy);
+        assertEquals("sun", copied("wallpapers/morning.jpg"));
+        assertEquals("moon", copied("wallpapers/night.jpg"));
+        assertTrue(ThemeCopy.current(theme, copy));
+    }
+
+    @Test public void aChangedAddedOrRemovedPictureIsNoticedAndFollowed() throws Exception {
+        ThemeCopy.refresh(theme, copy);
+        write("wallpapers/night.jpg", "new moon");
+        write("wallpaper.jpg", "single");
+        assertTrue(new File(theme, "wallpapers/morning.jpg").delete());
+        assertFalse(ThemeCopy.current(theme, copy));
+        ThemeCopy.refresh(theme, copy);
+        assertEquals("new moon", copied("wallpapers/night.jpg"));
+        assertEquals("single", copied("wallpaper.jpg"));
+        assertFalse(new File(copy, "wallpapers/morning.jpg").exists());
+        assertTrue(ThemeCopy.current(theme, copy));
+    }
+
+    @Test public void storageThatCannotBeReadLeavesTheCopyAlone() throws Exception {
+        ThemeCopy.refresh(theme, copy);
+        ThemeCopy.refresh(new File(tmp.getRoot(), "gone"), copy);
+        assertEquals("sun", copied("wallpapers/morning.jpg"));
+    }
+
+    @Test public void onlyAFolderThatListsCountsAsReadable() {
+        assertTrue(ThemeCopy.readable(true, theme));
+        assertFalse(ThemeCopy.readable(false, theme));
+        assertFalse(ThemeCopy.readable(true, new File(tmp.getRoot(), "gone")));
+        assertFalse(ThemeCopy.readable(true, null));
+    }
+
+    @Test public void aThemeWithNoPicturesHasNothingToWaitFor() throws Exception {
+        assertTrue(ThemeCopy.current(tmp.newFolder("plain"), copy));
+    }
+}

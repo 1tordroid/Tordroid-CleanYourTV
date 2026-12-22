@@ -150,6 +150,8 @@ final class Config {
     String liveArt = "";
     /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
     boolean wallpaperMissing;
+    /** Set by load: the theme folder could not be read, so this came from the app's own copies (ThemeCopy). */
+    boolean fromCopies;
     /** The on-TV wallpaper pick load saw (WALLPAPER_CHOICE_KEY), or null. */
     String wallpaperChoice;
     final boolean moduleCards;
@@ -627,7 +629,8 @@ final class Config {
 
         File dir = dir(ctx);
         File file = dir != null ? new File(dir, FILE_NAME) : null;
-        boolean mounted = storageMounted();
+        boolean mounted = ThemeCopy.readable(storageMounted(), dir);
+        File pictures = mounted ? dir : ThemeCopy.dir(ctx);
         JSONObject json = readOverlay(ctx, file, mounted);
         if (json != null) {
             applied = true;
@@ -758,8 +761,8 @@ final class Config {
         if (chosenRows >= 0 && chosenRows <= 3) rowsBelow = chosenRows;
         animations = choices.getBoolean("animations", animations);
         advancedEffects = choices.getBoolean("advanced_effects", advancedEffects);
-        File wallpaper = dir != null ? new File(dir, WALLPAPER_NAME) : null;
-        if (wallpaper != null && !(wallpaper.isFile() && wallpaper.length() > 0)) wallpaper = null;
+        File wallpaper = new File(pictures, WALLPAPER_NAME);
+        if (!(wallpaper.isFile() && wallpaper.length() > 0)) wallpaper = null;
         // A theme can also switch the wallpaper off while the file is still there.
         boolean wallpaperEnabled = json == null || bool(json, "wallpaper", true);
         if (!wallpaperEnabled) wallpaper = null;
@@ -773,8 +776,8 @@ final class Config {
         // An unknown order must not silently change how an existing collection rotates.
         if (!WallpaperRotation.validOrder(wallpaperOrder)) wallpaperOrder = WallpaperRotation.ORDER_SHUFFLE;
         List<File> wallpapers = new ArrayList<>();
-        if (rotationMinutes > 0 && dir != null && wallpaperEnabled) {
-            wallpapers.addAll(WallpaperRotation.images(new File(dir, "wallpapers")));
+        if (rotationMinutes > 0 && wallpaperEnabled) {
+            wallpapers.addAll(WallpaperRotation.images(new File(pictures, "wallpapers")));
         }
         if (wallpapers.isEmpty() && wallpaper != null) wallpapers.add(wallpaper);
         // An on-TV wallpaper pick overrides the theme: a filename from the wallpapers/
@@ -783,8 +786,8 @@ final class Config {
         // Read before the pick below changes it: whether this Home should show a wallpaper it could not read.
         boolean wallpaperOn = wallpaperEnabled && !WallpaperRotation.CHOICE_NONE.equals(wallpaperChoice);
         boolean wallpaperNamed = rotationMinutes > 0 || wallpaperChoice != null || (json != null && json.has("wallpaper"));
-        List<File> chosen = WallpaperRotation.chosen(dir == null ? Collections.emptyList()
-                : WallpaperRotation.images(new File(dir, "wallpapers")), wallpaper, wallpaperChoice);
+        List<File> chosen = WallpaperRotation.chosen(WallpaperRotation.images(new File(pictures, "wallpapers")),
+                wallpaper, wallpaperChoice);
         if (chosen != null) {
             wallpapers.clear();
             wallpapers.addAll(chosen);
@@ -837,9 +840,17 @@ final class Config {
         loaded.personalLineText = PersonalLine.clean(lineText);
         loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
         loaded.wallpaperChoice = wallpaperChoice;
+        loaded.fromCopies = !mounted;
         loaded.wallpaperMissing = wallpaperMissing(wallpaperOn, wallpaperNamed,
-                mounted && dir != null && dir.canRead(), !wallpapers.isEmpty());
+                mounted, !wallpapers.isEmpty());
         return loaded;
+    }
+
+    /** Whether the theme folder, readable again, holds what the copies this Home was built from hold. */
+    static boolean copiesCurrent(Context ctx) {
+        File dir = dir(ctx);
+        return String.valueOf(read(new File(dir, FILE_NAME))).equals(String.valueOf(read(new File(ctx.getFilesDir(), FILE_NAME))))
+                && ThemeCopy.current(dir, ThemeCopy.dir(ctx));
     }
 
     /** Tordroid-CleanYourTV: where Edit my line saves, apart from the choices a theme push resets. */
@@ -928,10 +939,8 @@ final class Config {
         if (!mounted) return read(copy);
         JSONObject json = read(file);
         if (json == null) {
-            // Android 14 says "mounted" while it restarts the storage at boot and nothing can be read: only a folder
-            // that lists proves the theme is gone.
-            File dir = file == null ? null : file.getParentFile();
-            if (dir == null || dir.list() == null) return read(copy);
+            // The storage can go away between the check in load and the read.
+            if (!ThemeCopy.readable(true, file.getParentFile())) return read(copy);
             copy.delete();
         } else {
             try (FileOutputStream out = new FileOutputStream(copy)) {
