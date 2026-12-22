@@ -1273,7 +1273,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (isFinishing()) return false;
         boolean storage;
         if (homeConfig != null && homeConfig.fromCopies) {
-            if (!ThemeCopy.readable(Config.storageMounted(), Config.dir(this))) return false;
+            if (!ThemeCopy.ready(this)) return false;
             homeConfig.fromCopies = false;
             storageMountedAtLoad = true;
             // Built from the app's own copies: Home stays as it is unless the theme changed meanwhile.

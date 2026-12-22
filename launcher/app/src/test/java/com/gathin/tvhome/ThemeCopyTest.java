@@ -65,6 +65,21 @@ public class ThemeCopyTest {
         assertFalse(ThemeCopy.readable(true, null));
     }
 
+    @Test public void aStorageThatDoesNotAnswerIsNotWaitedForTwice() throws Exception {
+        java.util.concurrent.CountDownLatch mounted = new java.util.concurrent.CountDownLatch(1);
+        assertFalse(ThemeCopy.ask(() -> {
+            mounted.await();
+            return true;
+        }, 50));
+        long start = System.nanoTime();
+        assertFalse(ThemeCopy.ask(() -> true, 60_000));   // the first question is still open
+        assertTrue(System.nanoTime() - start < 5_000_000_000L);
+        mounted.countDown();
+        for (int i = 0; i < 200 && !ThemeCopy.ask(() -> true, 5_000); i++) Thread.sleep(10);
+        assertTrue(ThemeCopy.ask(() -> true, 5_000));
+        assertFalse(ThemeCopy.ask(() -> false, 5_000));
+    }
+
     @Test public void aThemeWithNoPicturesHasNothingToWaitFor() throws Exception {
         assertTrue(ThemeCopy.current(tmp.newFolder("plain"), copy));
     }

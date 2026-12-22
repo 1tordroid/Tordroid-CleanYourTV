@@ -10,6 +10,11 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Tordroid-CleanYourTV: a copy of the theme's pictures in the app's own storage. A TV starts Home before its shared
@@ -30,6 +35,39 @@ final class ThemeCopy {
     /** Whether a file missing from {@code theme} is really missing: "mounted" alone is not enough while a TV starts. */
     static boolean readable(boolean mounted, File theme) {
         return mounted && theme != null && theme.list() != null;
+    }
+
+    /** How long Home may wait for an answer from the storage; a ready one takes a few milliseconds. */
+    private static final long WAIT_MS = 300;
+    private static FutureTask<Boolean> look;
+
+    /**
+     * {@link #readable} for the theme folder, asked off the calling thread: a storage that is just being mounted keeps
+     * the caller waiting, and Home stood still for 6 s after a restart. No answer in time counts as not readable; the
+     * question stays open and later callers do not wait for it again.
+     */
+    static boolean ready(Context ctx) {
+        Context app = ctx.getApplicationContext() == null ? ctx : ctx.getApplicationContext();
+        return ask(() -> readable(Config.storageMounted(), Config.dir(app)), WAIT_MS);
+    }
+
+    static synchronized boolean ask(Callable<Boolean> question, long waitMs) {
+        if (look != null) {   // an earlier question that got no answer in time
+            if (!look.isDone()) return false;
+            look = null;
+        }
+        FutureTask<Boolean> task = new FutureTask<>(question);
+        Thread thread = new Thread(task, "ThemeLook");
+        thread.setDaemon(true);
+        thread.start();
+        try {
+            return task.get(waitMs, TimeUnit.MILLISECONDS);
+        } catch (TimeoutException slow) {
+            look = task;
+            return false;
+        } catch (ExecutionException | InterruptedException e) {
+            return false;
+        }
     }
 
     /** The copied files of a theme folder by relative name, up to {@link #MAX_BYTES} in all. */

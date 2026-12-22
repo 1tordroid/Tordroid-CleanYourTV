@@ -627,9 +627,9 @@ final class Config {
         boolean dockBandAll = res.getBoolean(R.bool.dock_band_all);
         boolean applied = false;
 
-        File dir = dir(ctx);
+        boolean mounted = ThemeCopy.ready(ctx);
+        File dir = mounted ? dir(ctx) : null;
         File file = dir != null ? new File(dir, FILE_NAME) : null;
-        boolean mounted = ThemeCopy.readable(storageMounted(), dir);
         File pictures = mounted ? dir : ThemeCopy.dir(ctx);
         JSONObject json = readOverlay(ctx, file, mounted);
         if (json != null) {
