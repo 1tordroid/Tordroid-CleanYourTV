@@ -2,12 +2,23 @@
 
 # Tordroid CleanYourTV: every way to set up your TV
 
-Tested on a Xiaomi TV X Pro 43 (2025) - Android reports model `MiTV-MZTU0`, codename `river` - with Google TV on Android 14, on 28
-November 2026. Nothing here uninstalls anything from
-the TV, and every path can be undone.
+For any TV with Android TV or Google TV 8.0 or later. Nothing here uninstalls anything from the TV, and every path
+can be undone.
+
+We tested the whole setup on a Xiaomi TV X Pro 43 (2025), which reports the model `MiTV-MZTU0`. On another TV the app
+is the same, but the list of apps to turn off is different for each model, so start here:
+
+| Your TV | Best way |
+|---|---|
+| Model `MiTV-MZTU0` | Any path below |
+| Another model, and you have a computer | Path 1, or path 2: the script names the lists that mention your model |
+| Another model, no computer | Path 5, just the app |
+
+The model is in the TV's Settings, under About. Tell us on Telegram how it went on yours, also when something did not
+work.
 
 The app, **Tordroid CleanYourTV** (`Tordroid-CleanYourTV-<version>.apk`): download from
-https://cleanyourtv.tordroid.com/ (beta - tested by unit tests, first TV tests welcome). New versions are
+https://cleanyourtv.tordroid.com/ (beta; tests on other TVs are welcome). New versions are
 announced there and on Telegram: **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 
 ## Which way? Best result for the least effort first
@@ -23,7 +34,7 @@ announced there and on Telegram: **Support and releases:** [Telegram (t.me/Tordr
 By hand instead: every command is in [one numbered list](GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each with
 its undo.
 
-"Full setup" means: the bloat turned off (the tested list), Google TV's launcher kept on but quiet so the YouTube
+"Full setup" means: the bloat turned off (the list tested on `MiTV-MZTU0`; on other models see the table above), Google TV's launcher kept on but quiet so the YouTube
 button works, Xiaomi's quick settings on for the Settings button, Tordroid CleanYourTV as Home and its Home button
 helper on. Paths 2 to 4 do not install the APK, and the assistant (path 1) installs it only when you give it the
 file: put it on the TV first (path 5, "Get the APK onto the TV" below), then they set it as Home and switch its

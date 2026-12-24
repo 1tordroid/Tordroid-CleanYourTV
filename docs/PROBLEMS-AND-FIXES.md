@@ -19,8 +19,6 @@ launcherx's `GlobalKeyListener_Receiver`, not to the app on screen. With launche
 (`RUN_ANY_IN_BACKGROUND` and `RUN_IN_BACKGROUND` set to `ignore`) and the restricted standby bucket. The YouTube
 button then works the way the TV maker intended.
 
-<img src="tordroid/youtube-button.webp" width="480" alt="YouTube opened by the remote's YouTube button; the profile list is blurred">
-
 ## b. A key helper made held volume step once, and broke the Settings button
 
 **What happened.** CleanYourTV's answer to (a) was its key helper (`InputKeyService` with an `app_keys` entry for

@@ -2,9 +2,11 @@
 # Tordroid - https://tordroid.com | GitHub: https://github.com/1tordroid | CleanYourTV by Gathin, MIT licence.
 #
 # Does what was tested on a Xiaomi TV X Pro 43 (2025) (MiTV-MZTU0, Google TV 14) on 28 Nov 2026, one step at a time, and checks each:
-#   1. Debloat: disables (pm disable-user, never uninstall) every package of
+#   1. Debloat, on a MiTV-MZTU0 or with -List: disables (pm disable-user, never uninstall) every package of
 #      examples\xiaomi-tv-a-pro-2026\debloat-tordroid.txt that the TV has and that is still enabled. The setup
 #      wizard is skipped when it owns the saved Wi-Fi network (disabling it would take the TV off Wi-Fi).
+#      On any other model that list is not used: the script names the lists in examples\ that mention the model, and
+#      tools\disable.ps1 applies one with its own checks.
 #   2. Google TV's launcher (launcherx), if present: enabled (YouTube button) and kept from running in the background.
 #   3. Xiaomi quick settings (com.xiaomi.tvqs.overseas.y24), if present: enabled (Settings button).
 #   4. Google's voice app (com.google.android.katniss), if present: stays enabled, kept from running in the background.
@@ -38,7 +40,9 @@ $GoogleTv = 'com.google.android.apps.tv.launcherx'
 $XiaomiQs = 'com.xiaomi.tvqs.overseas.y24'
 $Voice = 'com.google.android.katniss'
 $Wizard = 'com.google.android.tungsten.setupwraith'
-if (-not $List) { $List = Join-Path (Split-Path -Parent $PSScriptRoot) 'examples\xiaomi-tv-a-pro-2026\debloat-tordroid.txt' }
+$Examples = Join-Path (Split-Path -Parent $PSScriptRoot) 'examples'
+$TestedModel = 'MiTV-MZTU0'
+$TestedList = Join-Path $Examples 'xiaomi-tv-a-pro-2026\debloat-tordroid.txt'
 
 function Stop-Setup([string]$Message) {
     Write-Host ''
@@ -58,7 +62,8 @@ function Write-Skip([string]$Text) { Write-Host "   SKIPPED $Text" -ForegroundCo
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {
     Stop-Setup 'adb was not found. Install Google''s SDK Platform-Tools and add its folder to PATH, then run this again.'
 }
-if (-not (Test-Path $List)) { Stop-Setup "the debloat list $List is missing." }
+$needed = if ($List) { $List } else { $TestedList }
+if (-not (Test-Path $needed)) { Stop-Setup "the debloat list $needed is missing." }
 if (-not $TvIp) { $TvIp = (Read-Host 'The TV''s IP address (Settings > Network & Internet, for example 192.168.1.50)').Trim() }
 if ($TvIp -notmatch '^[0-9A-Za-z.\-:\[\]]+$') { Stop-Setup "'$TvIp' does not look like an IP address." }
 $Serial = if ($TvIp -match ':\d+$') { $TvIp } else { "${TvIp}:$Port" }
@@ -92,7 +97,8 @@ for ($i = 0; $i -lt 30; $i++) {
 }
 if ($state -ne 'device') { Stop-Setup "the TV did not accept the connection ($state). Check the address, that debugging is on, and answer the prompt on the TV." }
 Write-Ok 'connected'
-Write-Host ("   model: {0}, Android {1}, build {2}" -f (Invoke-Tv 'getprop ro.product.model'),
+$model = Invoke-Tv 'getprop ro.product.model'
+Write-Host ("   model: {0}, Android {1}, build {2}" -f $model,
     (Invoke-Tv 'getprop ro.build.version.release'), (Invoke-Tv 'getprop ro.build.display.id'))
 if (-not (Test-Package $Launcher) -and (Test-Package $OldLauncher)) { $Launcher = $OldLauncher }
 $Helper = "$Launcher/$Cls.HomeRedirectService"
@@ -113,7 +119,24 @@ Save-State 'note_assistant_role_before' (Invoke-Tv 'cmd role get-role-holders an
 
 Write-Step '1. Debloat (disable, never uninstall)'
 $wifiOwner = Invoke-Tv "dumpsys wifi | grep -o 'cname=[^ ]*' | sort -u"
-$packages = Get-Content $List | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ }
+if (-not $List -and $model -eq $TestedModel) { $List = $TestedList }
+if (-not $List) {
+    $named = if ($model) { $model } else { 'unknown' }
+    Write-Skip "the tested list is for $TestedModel, and this TV is $named"
+    $found = @()
+    if ($model) {
+        $word = '(?<!\w)' + [regex]::Escape($model) + '(?!\w)'
+        $found = @(Get-ChildItem -Path (Join-Path $Examples '*\tv.json'), (Join-Path $Examples '*\debloat.txt') |
+            Select-String -Pattern $word -List | ForEach-Object { Split-Path -Leaf (Split-Path -Parent $_.Path) } | Sort-Object -Unique)
+    }
+    if ($found.Count -gt 0) {
+        Write-Host '   Lists that mention this model. Read the top of one before you use it:'
+        foreach ($d in $found) { Write-Host "     powershell -ExecutionPolicy Bypass -File tools\disable.ps1 -TvHost $Serial examples\$d\debloat.txt" }
+    } else {
+        Write-Host '   No list names this model. Look for your TV in examples\README.md or on https://cleanyour.tv/tvs'
+    }
+}
+$packages = @(if ($List) { Get-Content $List }) | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ }
 foreach ($p in $packages) {
     if ($p -in @($GoogleTv, $XiaomiQs, $Voice, $Launcher, $OldLauncher)) { Write-Skip "$p is kept on purpose"; continue }
     if (-not (Test-Package $p)) { Write-Skip "$p is not on this TV"; continue }

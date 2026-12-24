@@ -9,10 +9,14 @@ Google TV's launcher kept on but quiet (the YouTube button needs it), Xiaomi's q
 button needs it), Google's voice app kept, Tordroid CleanYourTV as Home and its Home button helper on. Why each
 step is there: [PROBLEMS-AND-FIXES](PROBLEMS-AND-FIXES.md).
 
+**Another TV?** That list is only for the model `MiTV-MZTU0`. On any other model the PC script (path 2) leaves it out,
+does the other steps, and prints the lists in `examples/` that mention your model, each with the command that applies it.
+The one-line setup in paths 3 and 4 is only for `MiTV-MZTU0`: on another TV use path 1, 2 or 5.
+
 Nothing is uninstalled. Every package is turned off with `pm disable-user`, which `pm enable` undoes, and every
 path below saves what it changed, so the undo puts back exactly that.
 
-The app: download from https://cleanyourtv.tordroid.com/ (beta - tested by unit tests, first TV tests welcome).
+The app: download from https://cleanyourtv.tordroid.com/ (beta; tests on other TVs are welcome).
 **Support and releases:** [Telegram (t.me/TordroidCleanYourTV)](https://t.me/TordroidCleanYourTV).
 Without it the debloat and Google TV steps work on their own, and the Home and helper steps are skipped.
 
@@ -76,6 +80,10 @@ package in the list back on.
 Undo: `tools/tordroid-undo.sh` (the newest undo list) or `tools/tordroid-undo.sh <file>`. Without a list:
 `tools/tordroid-undo.sh --all 192.168.1.50`.
 
+**On another TV model.** If the script prints a command with `tools/disable.sh` or `tools\disable.ps1`, open the list it
+names first and read the notes at the top. Those tools need Python 3 and a one-time setup, which they print when it is
+missing. `tools/restore.sh <list>` or `tools\restore.ps1 <list>` turns the same packages back on.
+
 ## 3. Phone only: one line in a phone ADB app
 
 You need an Android phone on the same Wi-Fi as the TV, and an ADB app. One widely used app is **Bugjaeger (Mobile
@@ -91,7 +99,7 @@ ADB)** by Roman Sisik on Google Play; other "remote ADB shell" apps work the sam
 8. Check with the real remote: Home, the YouTube button, the Settings button, and hold Volume +.
 9. Switch debugging off again on the TV.
 
-**Setup line** (all steps; a package the TV does not have is skipped):
+**Setup line** (only for a Xiaomi TV with the model `MiTV-MZTU0`; a package the TV does not have is skipped):
 
 ```sh
 F=/sdcard/tordroid-cleanyourtv-undo.txt; echo "# Tordroid-CleanYourTV undo list" >> $F; for p in com.google.android.feedback com.miui.tv.analytics com.xiaomi.statistic com.mitv.tvhome.michannel com.mitv.tvhome.oemtab com.xm.webcontent android.autoinstalls.config.google.gtvpai com.google.android.play.games com.xiaomi.mimusic2 com.xiaomi.mitv.tvmanager com.xiaomi.mi_connect_service com.xiaomi.mitv.smartshare com.xiaomi.floatingframe com.mediatek.AirplayAPK com.mediatek.airplaydaemon com.mediatek.partner.airplay_sys com.xiaomi.wfdsinkhelperservice com.iwedia.tvinput com.mediatek.dtv.tvinput.atsctuner com.mediatek.dtv.tvinput.isdbtuner com.google.android.tungsten.setupwraith; do pm path $p >/dev/null 2>&1 || continue; pm list packages -d $p | grep -qx "package:$p" && continue; if [ $p = com.google.android.tungsten.setupwraith ] && dumpsys wifi | grep -q 'cname=com.google.android.tungsten.setupwraith'; then echo "skipped $p: it owns the saved Wi-Fi"; continue; fi; pm disable-user --user 0 $p >/dev/null && echo "disabled=$p" >> $F && echo "off: $p"; done; g=com.google.android.apps.tv.launcherx; if pm path $g >/dev/null 2>&1; then if pm list packages -d $g | grep -qx "package:$g"; then echo "enabled=$g" >> $F; pm enable $g >/dev/null; fi; for o in RUN_ANY_IN_BACKGROUND RUN_IN_BACKGROUND; do m=$(cmd appops get $g $o | sed -n "s/.*$o: \([a-z_]*\).*/\1/p" | head -n 1); echo "appop $g $o=${m:-default}" >> $F; cmd appops set $g $o ignore; done; am set-standby-bucket $g restricted; echo "Google TV launcher: on, kept in the background"; fi; q=com.xiaomi.tvqs.overseas.y24; if pm list packages -d $q | grep -qx "package:$q"; then echo "enabled=$q" >> $F; pm enable $q >/dev/null; echo "on: $q"; fi; v=com.google.android.katniss; if pm path $v >/dev/null 2>&1; then m=$(cmd appops get $v RUN_ANY_IN_BACKGROUND | sed -n 's/.*RUN_ANY_IN_BACKGROUND: \([a-z_]*\).*/\1/p' | head -n 1); echo "appop $v RUN_ANY_IN_BACKGROUND=${m:-default}" >> $F; cmd appops set $v RUN_ANY_IN_BACKGROUND ignore; fi; cmd appops write-settings; L=com.tordroid.cleanyourtv; pm path $L >/dev/null 2>&1 || L=com.gathin.tvhome; if pm path $L >/dev/null 2>&1; then cmd package set-home-activity --user 0 $L/com.gathin.tvhome.MainActivity; if dumpsys package $L | grep -q HomeRedirectService; then s=$(settings get secure enabled_accessibility_services); echo "accessibility_services=$s" >> $F; n=$(echo "$s" | tr ':' '\n' | grep -v -e '^null$' -e '^$' -e HomeRedirectService -e '^com.gathin.tvhome/.*KeyService$' -e '^com.tordroid.cleanyourtv/.*KeyService$' | paste -sd: -); settings put secure enabled_accessibility_services "${n:+$n:}$L/com.gathin.tvhome.HomeRedirectService"; settings put secure accessibility_enabled 1; echo "Home button helper: on"; fi; fi; echo "Done. Undo list: $F"

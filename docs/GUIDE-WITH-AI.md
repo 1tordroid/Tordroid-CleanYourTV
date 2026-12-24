@@ -25,7 +25,10 @@ are ranked in [GUIDE-NORMAL-USERS](GUIDE-NORMAL-USERS.md#which-way-best-result-f
 ## Additions for this fork (paste after PROMPT.md)
 
 ```text
-This is the Tordroid-CleanYourTV fork. Also follow these, they were tested on a Xiaomi TV X Pro 43 (2025), Android model MiTV-MZTU0 (Google TV 14):
+This is the Tordroid-CleanYourTV fork, for any Android TV or Google TV 8.0 or later. Also follow these. They were tested on
+a Xiaomi TV X Pro 43 (2025), Android model MiTV-MZTU0 (Google TV 14), so on another TV check each one before you rely on it:
+- First read ro.product.model. For any other model, look for it in examples/ (tv.json and debloat.txt), show me the list's
+  notes, and apply it with tools/disable.sh, which has its own safety checks. No list: propose one and ask me.
 - For a TV whose Android model is MiTV-MZTU0, use examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt, not debloat.txt. Disable only
   packages the TV has. Never uninstall.
 - Keep Google TV's launcher (com.google.android.apps.tv.launcherx) ENABLED: the YouTube button needs it. Restrict it

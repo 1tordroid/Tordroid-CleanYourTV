@@ -4,6 +4,13 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## Setup and guides, 24 December 2026 (no new app version)
+
+- The PC setup scripts read the TV's model first. The list tested on the Xiaomi `MiTV-MZTU0` is applied only on that
+  model; on any other TV the script names the lists that mention it and gives the command for each.
+- The README and the guides now cover every Android TV and Google TV, and say which TV was tested.
+- New screenshots and a recording of the family theme, from version 3.8.0-tordroid.10.
+
 ## v3.8.0-tordroid.10 (2026-12-22): the holiday looks of CleanYourTV 3.8, and fixes for what happens after a restart
 
 Normal and Auto editions: the same app, package (`com.tordroid.cleanyourtv`), signing key (certificate SHA-256

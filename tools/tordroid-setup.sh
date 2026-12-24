@@ -2,9 +2,10 @@
 # Tordroid-CleanYourTV: the whole TV setup for macOS and Linux, over ADB, with a saved undo.
 # Tordroid - https://tordroid.com | GitHub: https://github.com/1tordroid | CleanYourTV by Gathin, MIT licence.
 #
-# The same steps as tools/tordroid-setup.ps1 (read its header): debloat with
+# The same steps as tools/tordroid-setup.ps1 (read its header): on a MiTV-MZTU0, debloat with
 # examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt (only packages the TV has, never uninstalled; the setup wizard
-# is skipped when it owns the saved Wi-Fi), Google TV's launcher enabled but kept from running in the background,
+# is skipped when it owns the saved Wi-Fi). On any other model that list is not used: the script names the lists in
+# examples/ that mention the model, and tools/disable.sh applies one with its own checks. Then Google TV's launcher enabled but kept from running in the background,
 # Xiaomi quick settings enabled, Google's voice app kept but not in the background, Tordroid CleanYourTV as Home, its
 # Home button helper on and the key-filtering helpers off. Every change goes into a state file next to this script
 # (tordroid-state-<tv address>-<date>.txt); tools/tordroid-undo.sh reads it.
@@ -24,7 +25,10 @@ for arg in "$@"; do
   esac
 done
 HERE="$(cd "$(dirname "$0")" && pwd)"
-LIST="${LIST:-$HERE/../examples/xiaomi-tv-a-pro-2026/debloat-tordroid.txt}"
+EXAMPLES="$HERE/../examples"
+TESTED_MODEL=MiTV-MZTU0
+TESTED_LIST="$EXAMPLES/xiaomi-tv-a-pro-2026/debloat-tordroid.txt"
+LIST="${LIST:-}"
 # The ready-made APK is com.tordroid.cleanyourtv from 3.6.0-tordroid.6 on; older ones (and CleanYourTV itself) are
 # com.gathin.tvhome. The one on the TV is picked after connecting. The classes stay in com.gathin.tvhome either way,
 # so components are always spelled in full.
@@ -50,7 +54,7 @@ failed() { echo "   FAILED  $1"; FAILED=$((FAILED + 1)); }
 skip() { echo "   SKIPPED $1"; }
 
 command -v adb >/dev/null 2>&1 || stop "adb was not found. Install Google's SDK Platform-Tools and put adb on PATH."
-[ -f "$LIST" ] || stop "the debloat list $LIST is missing."
+[ -f "${LIST:-$TESTED_LIST}" ] || stop "the debloat list ${LIST:-$TESTED_LIST} is missing."
 if [ -z "$TV" ]; then read -r -p "The TV's IP address (Settings > Network & Internet, for example 192.168.1.50): " TV; fi
 case "$TV" in *[!0-9A-Za-z.:-]*|"") stop "'$TV' does not look like an IP address." ;; esac
 case "$TV" in *:*) SERIAL="$TV" ;; *) SERIAL="$TV:5555" ;; esac
@@ -74,7 +78,8 @@ for i in $(seq 1 30); do
 done
 [ "$S" = device ] || stop "the TV did not accept the connection ($S). Check the address, that debugging is on, and answer the prompt on the TV."
 ok connected
-echo "   model: $(tv 'getprop ro.product.model'), Android $(tv 'getprop ro.build.version.release'), build $(tv 'getprop ro.build.display.id')"
+MODEL=$(tv 'getprop ro.product.model')
+echo "   model: $MODEL, Android $(tv 'getprop ro.build.version.release'), build $(tv 'getprop ro.build.display.id')"
 if ! has "$LAUNCHER" && has "$OLD_LAUNCHER"; then LAUNCHER=$OLD_LAUNCHER; fi
 HELPER=$LAUNCHER/$CLS.HomeRedirectService
 
@@ -88,6 +93,19 @@ save note_home_role_before "$(tv 'cmd role get-role-holders android.app.role.HOM
 save note_assistant_role_before "$(tv 'cmd role get-role-holders android.app.role.ASSISTANT')"
 
 step "1. Debloat (disable, never uninstall)"
+if [ -z "$LIST" ] && [ "$MODEL" = "$TESTED_MODEL" ]; then LIST="$TESTED_LIST"; fi
+if [ -z "$LIST" ]; then
+  skip "the tested list is for $TESTED_MODEL, and this TV is ${MODEL:-unknown}"
+  FOUND=""
+  if [ -n "$MODEL" ]; then FOUND=$(cd "$EXAMPLES" && grep -liwF -e "$MODEL" -- */tv.json */debloat.txt | cut -d/ -f1 | sort -u); fi
+  if [ -n "$FOUND" ]; then
+    echo "   Lists that mention this model. Read the top of one before you use it:"
+    printf '%s\n' "$FOUND" | while IFS= read -r d; do echo "     TV_HOST=$SERIAL tools/disable.sh examples/$d/debloat.txt"; done
+  else
+    echo "   No list names this model. Look for your TV in examples/README.md or on https://cleanyour.tv/tvs"
+  fi
+  LIST=/dev/null
+fi
 WIFI_OWNER=$(tv "dumpsys wifi | grep -o 'cname=[^ ]*' | sort -u")
 while IFS= read -r raw; do
   p="${raw%%#*}"; p="$(printf '%s' "$p" | tr -d ' \t\r')"
