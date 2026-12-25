@@ -183,7 +183,7 @@ Questions and new versions: [Telegram (t.me/TordroidCleanYourTV)](https://t.me/T
 Made by **Tordroid** ([tordroid.com](https://tordroid.com), [github.com/1tordroid](https://github.com/1tordroid)). An
 independent fork of **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** by
 **[Gathin](https://github.com/Gathin23)** (MIT), listed in its
-[Made with cleanyourtv](https://github.com/Gathin23/cleanyourtv/blob/main/SHOWCASE.md#made-for-one-tv-or-brand) page. The
+[Made with cleanyourtv](https://github.com/Gathin23/cleanyourtv/blob/main/SHOWCASE.md#added-features) page. The
 TV lists, add-ons and most themes come from
 [CleanYourTV's contributors](https://github.com/Gathin23/cleanyourtv/graphs/contributors), and every add-on and theme
 made for it works here too. This version includes CleanYourTV 3.8 and fixes from its open pull requests, each credited in
