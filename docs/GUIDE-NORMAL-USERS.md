@@ -102,6 +102,17 @@ If you see CleanYourTV's **Input** or **Home key** helpers in Accessibility, lea
 stop a held volume key from repeating and break the Settings button
 ([#3360](https://github.com/Gathin23/cleanyourtv/issues/3360)).
 
+### Press OK, or hold it
+
+A short press opens; holding OK for a second shows a menu.
+
+| On Home | Press OK | Hold OK |
+|---|---|---|
+| **The gear** | The TV's own settings | Launcher settings, Module cards, Edit dock, Reorder apps |
+| **An app's tile** | Opens the app | Replace with another app, Move, App info, Uninstall |
+
+Looking for the TV's settings? Press the gear once. Looking for this app's settings? Hold it.
+
 ### Add your own line (optional)
 
 1. On the home screen, hold **OK** on the **Settings** button (the gear).

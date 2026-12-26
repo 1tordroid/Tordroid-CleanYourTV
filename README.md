@@ -50,6 +50,15 @@ working. It is made to stay quick on TVs with little memory too.
   permission at all.
 - **Everything can be undone.** Setup turns apps off, never uninstalls them, and saves a list for the undo script.
 
+## Press OK, or hold it
+
+The same button does two things. A short press opens; holding OK for a second shows the menu.
+
+| On Home | Press OK | Hold OK |
+|---|---|---|
+| **The gear** | The TV's own settings | Launcher settings, Module cards, Edit dock, Reorder apps |
+| **An app's tile** | Opens the app | Replace with another app, Move, App info, Uninstall |
+
 ## Three apps that know each other
 
 Each works on its own. Together they feel like one:
