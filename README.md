@@ -19,7 +19,7 @@
   <a href="https://t.me/TordroidCleanYourTV">Telegram</a>
 </p>
 
-<p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>An unofficial, independent fork of <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin, with thanks.</sub></p>
+<p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Made by Tordroid. An unofficial, independent fork of <a href="https://github.com/Gathin23/cleanyourtv">Gathin's CleanYourTV</a>, with thanks.</sub></p>
 
 **Press Home and find your own apps, your own picture and your own words.** No ads, and no rows you did not ask for.
 Tordroid CleanYourTV replaces the TV's home screen and keeps the remote's Home, YouTube, Settings and volume buttons
