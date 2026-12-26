@@ -110,11 +110,27 @@ stop a held volume key from repeating and break the Settings button
 
 A fresh install starts with the family theme: line drawings that change with the time of day, five apps per row.
 
-The drawing moves a little. A light runs along the heartbeat line and the small hearts beat. In the morning and
-evening the sun's rays sway and two birds fly past; at night the moon glows and the stars twinkle. Your own line
-under the clock stays still. The selected tile has a glass shine and glows in the app's colour. To stop the motion, turn animations off in the TV's settings (Accessibility or
-Developer options, depending on the TV).
+The drawings are still pictures: the sun and two birds in the morning and evening, the moon and stars at night. The
+selected tile has a glass shine and glows in the app's colour.
 In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
+
+### Close apps with the rocket
+
+1. On Home press Up and open the rocket in the top bar. It shows the free memory and the apps you opened from Home lately.
+2. Press OK on an app to close it, or on **Close all**. Files, sign-ins and downloads stay.
+3. **Automatic** sets when apps are closed on their own: Off, 6 hours, 10 hours or your own time (Left and Right change
+   it). Under **Different for one app** each app can have its own time, or **Never**.
+
+On Android 14 the rocket needs the Home button helper from the step above. Without it, OK opens the app's page, where you
+choose Force stop yourself. Apps opened with a button of the remote are not in the list.
+
+### Uninstall an app from Home
+
+Hold OK on its tile and choose **Uninstall**. Apps that came with the TV do not show it.
+
+### Lite mode
+
+Launcher settings, **Lite mode**: on from the start. It leaves out the heavy effects, for TVs with little memory.
 
 ### Show the Play Store (or another app) as a tile
 

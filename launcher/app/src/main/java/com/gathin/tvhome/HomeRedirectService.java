@@ -38,7 +38,8 @@ import java.util.List;
  * home appearing by any other road (after leaving an app, after a restart) is still caught by its window events.
  *
  * It filters no keys ({@code canRequestFilterKeyEvents="false"}), so a held volume key keeps repeating and the
- * Settings button keeps working (upstream #3360), and it reads no window content. It hears only window-state,
+ * Settings button keeps working (upstream #3360), and it reads window content only
+ * for AppCloser, while the rocket closes apps. It hears only window-state,
  * content and focus events from launcherx and from this app (res/xml/home_redirect_service.xml). Other launcherx
  * windows, such as the Settings dashboard (DashboardActivity / DashboardHandler) and the profile chooser, are
  * left alone. Same behaviour as the TV Keys helper tested on a Xiaomi TV X Pro 43 (2025) (MiTV-MZTU0, Google TV 14), 28 Nov 2026.
@@ -59,6 +60,11 @@ public final class HomeRedirectService extends AccessibilityService {
     private static final long COVER_LIMIT_MS = 1500;
     private static final long COVER_AWAIT_LIMIT_MS = 2500;
     private static final long COVER_CHECK_MS = 50;
+    /** A Home that has to start from nothing: about 3 s on a MiTV-MZTU0, its first onResume alone 1.1 s. */
+    private static final long COVER_COLD_LIMIT_MS = 7000;
+    private static final long COVER_AFTER_DRAWN_MS = 250;
+    /** Should Android never tell that Home is drawn. */
+    private static final long COVER_AFTER_COLD_HOME_MS = 4000;
     private static final String REASON = "reason";
     private static final String REASON_HOME_KEY = "homekey";
 
@@ -75,8 +81,13 @@ public final class HomeRedirectService extends AccessibilityService {
     private long coverUptime;
     private long coverQuietMs = COVER_QUIET_MS;
     private boolean awaitGoogleHome;
+    /** The cover went up before Home was ever in front in this process. */
+    private boolean coldHome;
+    /** The rocket is closing apps: the cover stays until it is done. */
+    private boolean closing;
     private long googleHomeUptime = -HOME_KEY_WINDOW_MS;
     private static volatile long homeFrontUptime;
+    private static volatile long homeDrawnUptime;
 
     /** Main thread, like the accessibility events. */
     private final BroadcastReceiver homeKeyReceiver = new BroadcastReceiver() {
@@ -110,6 +121,9 @@ public final class HomeRedirectService extends AccessibilityService {
     protected void onServiceConnected() {
         super.onServiceConnected();
         running = this;
+        HomeCover.restore(getApplicationContext());
+        googleHomeLooks = 0;
+        handler.postDelayed(leaveGoogleHome, 150);   // a moment for the saved picture
         // Before the early return below: the Home press must be heard whatever the service info says.
         if (!receiverRegistered) {
             IntentFilter closing = new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
@@ -181,6 +195,45 @@ public final class HomeRedirectService extends AccessibilityService {
         if (!MainActivity.inFront) redirectNow();
     };
 
+    /**
+     * Android had ended this process and Home was pressed before the helper was back: Google TV's home is in front and
+     * may say nothing for a long time (12 s on a MiTV-MZTU0). An app reads only its own tasks and the home ones here,
+     * so another app in front is never seen, and never left.
+     */
+    private int googleHomeLooks;
+    private final Runnable leaveGoogleHome = () -> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || MainActivity.inFront) return;
+        try {
+            for (android.app.ActivityManager.RunningTaskInfo task
+                    : getSystemService(android.app.ActivityManager.class).getRunningTasks(5)) {
+                if (task.topActivity == null || !task.isVisible()) continue;
+                if (decide(task.topActivity.getPackageName(), task.topActivity.getClassName(),
+                        AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, getPackageName(), false) != REDIRECT) continue;
+                showCover();
+                redirectNow();
+                return;
+            }
+        } catch (RuntimeException ignored) {
+            return;   // not told: its next window event brings this launcher, as before
+        }
+        // After an update Google's Home can come to the front a little later than this helper.
+        if (++googleHomeLooks < 6) handler.postDelayed(this.leaveGoogleHome, 1000);
+    };
+
+    /** The rocket closes these apps through the TV's Force stop, under the picture of Home. False: the helper is off. */
+    static boolean close(java.util.List<String> packages, AppCloser.Done done) {
+        HomeRedirectService service = running;
+        if (service == null || service.closing) return false;
+        service.closing = true;
+        service.showCover();
+        new AppCloser(service, packages, closed -> {
+            service.closing = false;
+            service.redirectNow();
+            done.closed(closed);
+        }).start();
+        return true;
+    }
+
     private void redirectNow() {
         handler.removeCallbacks(redirect);
         lastRedirectUptime = SystemClock.uptimeMillis();
@@ -215,8 +268,10 @@ public final class HomeRedirectService extends AccessibilityService {
 
     private void showCover() {
         Bitmap picture = HomeCover.picture();
-        if (picture == null) return;
+        // No picture yet (the very first start): from another app plain black, rather than Google TV's home.
+        if (picture == null && MainActivity.inFront) return;
         coverUptime = SystemClock.uptimeMillis();
+        if (homeFrontUptime == 0) coldHome = true;
         handler.removeCallbacks(dropCover);
         if (cover == null) {
             try {
@@ -247,6 +302,17 @@ public final class HomeRedirectService extends AccessibilityService {
         @Override
         public void run() {
             long now = SystemClock.uptimeMillis();
+            if (closing) {
+                coverUptime = now;
+                handler.postDelayed(this, COVER_CHECK_MS);
+                return;
+            }
+            if (coldHome) {
+                if (coldCoverDone(MainActivity.inFront, homeDrawnUptime == 0 ? -1 : now - homeDrawnUptime,
+                        now - homeFrontUptime, now - coverUptime)) removeCover();
+                else handler.postDelayed(this, COVER_CHECK_MS);
+                return;
+            }
             if (coverDone(MainActivity.inFront, now - homeFrontUptime, now - coverUptime, coverQuietMs,
                     awaitGoogleHome)) {
                 removeCover();
@@ -256,6 +322,15 @@ public final class HomeRedirectService extends AccessibilityService {
             }
         }
     };
+
+    /**
+     * The same while Home itself still has to start (Android had ended the process to free memory): the cover waits
+     * for it, or Google TV's home was seen again for half a second in between.
+     */
+    static boolean coldCoverDone(boolean homeInFront, long sinceDrawn, long sinceHomeFront, long sinceAsked) {
+        return sinceAsked >= COVER_COLD_LIMIT_MS
+                || homeInFront && (sinceDrawn >= COVER_AFTER_DRAWN_MS || sinceHomeFront >= COVER_AFTER_COLD_HOME_MS);
+    }
 
     /** Whether the cover has done its work: Home steadily in front and the presses over, or the limit reached. */
     static boolean coverDone(boolean homeInFront, long sinceHomeFront, long sinceAsked, long quiet,
@@ -269,6 +344,7 @@ public final class HomeRedirectService extends AccessibilityService {
         handler.removeCallbacks(dropCover);
         handler.removeCallbacks(showCover);
         awaitGoogleHome = false;
+        coldHome = false;
         View view = cover;
         cover = null;
         if (view == null) return;
@@ -277,6 +353,10 @@ public final class HomeRedirectService extends AccessibilityService {
         } catch (RuntimeException ignored) {
             // already gone
         }
+    }
+
+    static void homeIsDrawn() {
+        homeDrawnUptime = SystemClock.uptimeMillis();
     }
 
     /** Home is in front again (MainActivity.onResume): the cover may go once that has lasted. */

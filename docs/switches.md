@@ -26,6 +26,7 @@ rule sit on its wanted list until a screenshot arrives.
 
 | Key | Screenshot |
 |---|---|
+| `live_art` | <img src="switches/live_art.jpg" width="320" alt="live_art on a TV: a small bird sits on the heart at the end of the line"> |
 | `personal_line` | <img src="switches/personal_line.jpg" width="320" alt="personal_line on a TV: a line under the clock with a pink heart"> |
 | `personal_line_text` | <img src="switches/personal_line.jpg" width="320" alt="personal_line_text on a TV: a line under the clock with a pink heart"> |
 | `personal_line_emoji` | <img src="switches/personal_line.jpg" width="320" alt="personal_line_emoji on a TV: a line under the clock with a pink heart"> |

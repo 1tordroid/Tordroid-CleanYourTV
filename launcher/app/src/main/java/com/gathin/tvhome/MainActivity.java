@@ -435,6 +435,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
     };
     private final IntentFilter packageFilter = new IntentFilter();
+    /** Takes the first picture of a newly built Home, once its wallpaper and tiles are drawn. */
+    private final Runnable takeCover = () -> {
+        if (inFront && HomeRedirectService.enabled(this)) HomeCover.capture(this, null);
+    };
+    /** The app whose App info page was opened from its tile menu, until Home is back in front. */
+    private String appInfoOpen;
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -447,6 +453,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             }
             // In the background this only marks the tiles stale; onResume rebuilds them once.
             onPackagesChanged();
+            // Uninstalled from the App info page the tile menu opened: that page stays in front with nothing left on
+            // it (MiTV-MZTU0), so Home comes back by itself.
+            if (Intent.ACTION_PACKAGE_REMOVED.equals(intent.getAction()) && appInfoOpen != null
+                    && intent.getData() != null && appInfoOpen.equals(intent.getData().getSchemeSpecificPart())) {
+                open(new Intent(context, MainActivity.class).setAction(Intent.ACTION_MAIN)
+                        .addCategory(Intent.CATEGORY_HOME));
+            }
         }
     };
     // Home starts a few seconds before user 0 is unlocked; until then the package query returns only
@@ -482,6 +495,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (reloadIfStorageArrived()) return;
             sky.update();
             wallpaperPlayer.update();
+            closeDueApps();
             handler.postDelayed(this, MINUTE_MS);
         }
     };
@@ -494,6 +508,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        HomeCover.homeRebuilt();
         setContentView(R.layout.activity_main);
         density = getResources().getDisplayMetrics().density;
         // Tordroid-CleanYourTV: a fresh install starts on the family theme (once; see DefaultTheme).
@@ -900,6 +915,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             else if (buttonPanel) open(new Intent(this, QuickSettingsActivity.class));
             else open(systemIntent(Settings.ACTION_SETTINGS));
         });
+        View btnRocket = findViewById(R.id.btnRocket);
+        btnRocket.setOnClickListener(v -> showRocket(v));
+        btnRocket.setVisibility(cfg.topMenu ? View.GONE : View.VISIBLE);
         btnReorder = findViewById(R.id.btnReorder);
         btnReorder.setOnClickListener(v -> toggleReorder());
         btnReorder.setVisibility(cfg.reorderButton ? View.VISIBLE : View.GONE);
@@ -981,10 +999,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnVpn.setOnKeyListener(pillKeys);
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
+        btnRocket.setOnKeyListener(pillKeys);
         btnLibraryTop.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
-            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
+            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnRocket, btnReorder, btnLibraryTop, btnSettings));
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -1201,8 +1220,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onResume();
         resumed = true;
         inFront = true;
+        appInfoOpen = null;
+        if (LastOpened.last != null) {
+            Booster.markLeft(this, LastOpened.last);
+            LastOpened.last = null;
+        }
         HomeCover.front(this);
         HomeRedirectService.homeIsBack();
+        // The cover shows this owner's Home as it looks now, also when Home is not left before the process ends.
+        if (HomeCover.outdated()) handler.postDelayed(takeCover, 4000);
         // A festival that started or ended while Home was in the background: rebuild with or without it.
         if (festive != festival.active(LocalDate.now())) {
             recreate();
@@ -1213,6 +1239,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // delivered their RESULT_OK; Home (the remote's button) clears them off this task and the result comes
         // back cancelled, so a new wallpaper or layout waited for the next process start.
         if (Config.settingsChanged(settingsRevision, settingsRevision())) {
+            HomeCover.forget(this);
             recreate();
             return;
         }
@@ -1435,12 +1462,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     public void onUserInteraction() {
         super.onUserInteraction();
+        lastKeyUptime = SystemClock.uptimeMillis();
         restartIdleClock();
     }
 
     private void restartIdleClock() {
         root.removeCallbacks(showIdleClock);
         if (resumed && idleClockMs > 0) root.postDelayed(showIdleClock, idleClockMs);
+    }
+
+    /** Home is drawn and its opening animation over. */
+    @Override
+    public void onEnterAnimationComplete() {
+        super.onEnterAnimationComplete();
+        HomeRedirectService.homeIsDrawn();
     }
 
     @Override
@@ -1462,6 +1497,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         ambient.animate().cancel();
         heroArt.animate().cancel();
         handler.removeCallbacks(minuteTick);
+        handler.removeCallbacks(takeCover);
         handler.removeCallbacks(openWhenOnline);
         startPending = null;   // leaving Home before the network came back: the boot's app stays closed
         stopStats();
@@ -1487,16 +1523,22 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         tileRefresh.onStop();
         // With a key helper on, the process stays in the foreground: Android sends RUNNING_LOW once, often while
         // Home is still in front (which keeps everything), and calls onTrimMemory again only when the level
-        // changes. Read the level now that Home is gone, so the tiles go even when the callback came too early.
+        // changes. Read the level now that Home is gone, so the memory goes even when the callback came too early.
+        // That level can also stay up long after the shortage (MiTV-MZTU0), which dropped and rebuilt the wallpaper
+        // on every trip to an app: only when the TV is short of memory right now.
         android.app.ActivityManager.RunningAppProcessInfo state = new android.app.ActivityManager.RunningAppProcessInfo();
         android.app.ActivityManager.getMyMemoryState(state);
-        if (MemoryTrimPolicy.shouldRelease(state.lastTrimLevel, started)) onTrimMemory(state.lastTrimLevel);
+        if (MemoryTrimPolicy.shouldRelease(state.lastTrimLevel, started)) {
+            android.app.ActivityManager.MemoryInfo memory = new android.app.ActivityManager.MemoryInfo();
+            getSystemService(android.app.ActivityManager.class).getMemoryInfo(memory);
+            if (memory.lowMemory) onTrimMemory(state.lastTrimLevel);
+        }
     }
 
     /**
-     * Another app needs the memory while Home is in the background: let go of every tile's artwork, and
-     * rebuild it when Home comes back. Not at UI_HIDDEN, the ordinary trip to an app, where keeping the
-     * tiles is what makes the return instant.
+     * Another app needs the memory while Home is in the background: let go of the wallpaper and the backdrops,
+     * which come back in the background. The tiles stay until the last level (MemoryTrimPolicy.shouldReleaseTiles):
+     * keeping them is what makes the return instant.
      */
     @Override
     public void onTrimMemory(int level) {
@@ -1504,14 +1546,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // RUNNING_LOW and CRITICAL also arrive while Home is visible when an accessibility service keeps the
         // process in the foreground; never blank the screen the owner is looking at.
         if (!MemoryTrimPolicy.shouldRelease(level, started)) return;
+        heroArtCache.clear();
+        heroArtKey = null;
+        wallpaperPlayer.releaseForMemoryPressure();
+        if (!MemoryTrimPolicy.shouldReleaseTiles(level, started)) return;
         adapter.clear();
         // Detach the adapter too: with Home stopped no layout pass runs, so the tile views (and the bitmaps
         // they hold) would stay attached until Home comes back. setAdapter(null) recycles them now.
         grid.setAdapter(null);
         grid.getRecycledViewPool().clear();
-        heroArtCache.clear();
-        heroArtKey = null;
-        wallpaperPlayer.releaseForMemoryPressure();
         tileRefresh.invalidate();
     }
 
@@ -3980,6 +4023,212 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         rows.getChildAt(0).requestFocus();
     }
 
+    /** The rocket: free memory, the apps opened lately, one press to close each, or all (Booster, AppCloser). */
+    private void showRocket(View anchor) {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (300 * density));
+        long[] memory = Booster.memoryMb(this);
+        addRocketText(rows, getString(R.string.rocket_memory, memory[0], memory[1]));
+        PackageManager pm = getPackageManager();
+        boolean direct = Booster.canClose() || HomeRedirectService.enabled(this);
+        List<String> all = new ArrayList<>();   // Close all leaves the Tordroid family alone (Booster.family)
+        List<String> shown = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for (String pkg : Booster.recent(this)) {
+            try {
+                names.add(Cards.cleanLabel(String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))), pkg));
+            } catch (PackageManager.NameNotFoundException e) {
+                continue;   // uninstalled since
+            }
+            shown.add(pkg);
+            if (!Booster.family(pkg)) all.add(pkg);
+            if (shown.size() == Booster.SHOWN) break;
+        }
+        if (direct && !all.isEmpty()) {
+            addInputRow(rows, popup, R.drawable.ic_rocket, getString(R.string.rocket_close_all), -1, () -> closeApps(all));
+            addSeparator(rows);
+        }
+        addRocketText(rows, getString(shown.isEmpty() ? R.string.rocket_none
+                : direct ? R.string.rocket_recent : R.string.rocket_recent_info));
+        for (int i = 0; i < shown.size(); i++) {
+            String pkg = shown.get(i);
+            addInputRow(rows, popup, R.drawable.ic_apps_pill, names.get(i), -1, () -> {
+                Intent info = direct ? null : SystemSettings.appInfo(this, pkg);
+                if (info != null) open(info);
+                else closeApps(Collections.singletonList(pkg));
+            });
+            if (!direct) continue;
+            TextView close = rows.getChildAt(rows.getChildCount() - 1).findViewById(R.id.status);
+            close.setText(R.string.rocket_close);
+            close.setVisibility(View.VISIBLE);
+        }
+        addSeparator(rows);
+        rowStatus(addInputRow(rows, popup, R.drawable.ic_settings, getString(R.string.rocket_auto), -1,
+                () -> root.post(() -> showRocketTimes(anchor, null))), timeWords(Booster.allMinutes(this)));
+        dropIn(popup, panel, anchor, getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        for (int i = 0; i < rows.getChildCount(); i++) if (rows.getChildAt(i).requestFocus()) break;
+    }
+
+    private static void rowStatus(View row, String text) {
+        TextView status = row.findViewById(R.id.status);
+        status.setText(text);
+        status.setVisibility(View.VISIBLE);
+    }
+
+    private String timeWords(int minutes) {
+        if (minutes < 0) return getString(R.string.rocket_never);
+        if (minutes == 0) return getString(R.string.off);
+        if (minutes == 60) return getString(R.string.rocket_one_hour);
+        if (minutes % 60 == 0) return getString(R.string.rocket_hours, minutes / 60);
+        return minutes < 60 ? getString(R.string.rocket_minutes, minutes)
+                : getString(R.string.rocket_hours_minutes, minutes / 60, minutes % 60);
+    }
+
+    /** When the rocket closes apps on its own: the rule for all, and the apps that differ. focus: the app just changed. */
+    private void showRocketTimes(View anchor, String focus) {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (300 * density));
+        addRocketText(rows, getString(R.string.rocket_auto_help));
+        View first = addInputRow(rows, popup, R.drawable.ic_rocket, getString(R.string.rocket_all_apps), -1,
+                () -> root.post(() -> showRocketTime(anchor, null, getString(R.string.rocket_all_apps))));
+        rowStatus(first, timeWords(Booster.allMinutes(this)));
+        addSeparator(rows);
+        addRocketText(rows, getString(R.string.rocket_each_app));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.addView(list);
+        rows.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (5 * 42 * density)));
+        PackageManager pm = getPackageManager();
+        java.util.TreeMap<String, String> apps = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        Intent tv = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+        for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(tv, 0)) {
+            String pkg = r.activityInfo.packageName;
+            if (!Booster.isProtected(pkg, getPackageName())) apps.put(Cards.cleanLabel(String.valueOf(r.loadLabel(pm)), pkg), pkg);
+        }
+        View wanted = first;
+        for (java.util.Map.Entry<String, String> app : apps.entrySet()) {
+            int own = Booster.appMinutes(this, app.getValue());
+            View row = addInputRow(list, popup, R.drawable.ic_apps_pill, app.getKey(), -1,
+                    () -> root.post(() -> showRocketTime(anchor, app.getValue(), app.getKey())));
+            rowStatus(row, own == Booster.AS_ALL ? getString(R.string.rocket_as_all) : timeWords(own));
+            if (app.getValue().equals(focus)) wanted = row;
+        }
+        dropIn(popup, panel, anchor, getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        View target = wanted;
+        target.post(target::requestFocus);
+    }
+
+    /** One time: for all apps (pkg null) or for one. The own time is set with Left and Right and saved at each step. */
+    private void showRocketTime(View anchor, String pkg, String title) {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (260 * density));
+        addRocketText(rows, title);
+        int now = pkg == null ? Booster.allMinutes(this) : Booster.appMinutes(this, pkg);
+        View wanted = null;
+        View[] chosen = {null};
+        for (int minutes : pkg == null ? new int[] {0, 360, 600} : new int[] {Booster.AS_ALL, Booster.NEVER, 360, 600}) {
+            View row = addInputRow(rows, popup, R.drawable.ic_rocket,
+                    pkg != null && minutes == Booster.AS_ALL ? getString(R.string.rocket_as_all) : timeWords(minutes), -1, () -> {
+                        saveRocketTime(pkg, minutes);
+                        root.post(() -> showRocketTimes(anchor, pkg));
+                    });
+            row.findViewById(R.id.icon).setVisibility(View.GONE);
+            if (minutes != now) continue;
+            chosen[0] = row.findViewById(R.id.dot);
+            chosen[0].setVisibility(View.VISIBLE);
+            wanted = row;
+        }
+        addSeparator(rows);
+        addRocketText(rows, getString(R.string.rocket_own_time));
+        int start = now > 0 ? now : Booster.allMinutes(this) > 0 ? Booster.allMinutes(this) : 360;
+        int[] time = {start / 60, start % 60};
+        for (int part = 0; part < 2; part++) {
+            int p = part;
+            View row = addInputRow(rows, popup, R.drawable.ic_rocket, stepText(p, time[p]), -1, () -> {
+                saveRocketTime(pkg, Booster.ownMinutes(time[0], time[1]));
+                root.post(() -> showRocketTimes(anchor, pkg));
+            });
+            row.findViewById(R.id.icon).setVisibility(View.GONE);
+            TextView text = row.findViewById(R.id.title);
+            text.setGravity(Gravity.CENTER);
+            row.setOnKeyListener((v, code, event) -> {
+                if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+                if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
+                int size = p == 0 ? 169 : 60, step = p == 0 ? 1 : 5;
+                time[p] = Math.floorMod(time[p] + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -step : step), size);
+                text.setText(stepText(p, time[p]));
+                if (chosen[0] != null) chosen[0].setVisibility(View.GONE);
+                saveRocketTime(pkg, Booster.ownMinutes(time[0], time[1]));
+                return true;
+            });
+            if (wanted == null) wanted = row;
+        }
+        dropIn(popup, panel, anchor, getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        wanted.requestFocus();
+    }
+
+    private String stepText(int part, int value) {
+        return "\u2039   " + getString(part == 0 ? R.string.rocket_hours : R.string.rocket_minutes, value) + "   \u203A";
+    }
+
+    private void saveRocketTime(String pkg, int minutes) {
+        if (pkg == null) Booster.setAllMinutes(this, minutes);
+        else Booster.setAppMinutes(this, pkg, minutes);
+    }
+
+    private long lastKeyUptime, lastAutoCloseUptime;
+
+    /** The rocket's own times are up for some apps: closed while Home is in front, nothing plays and nobody is at the remote. */
+    private void closeDueApps() {
+        long now = SystemClock.uptimeMillis();
+        if (!inFront || openPopup != null || appLibrary != null || reordering || cardPrompt != null
+                || now - lastKeyUptime < MINUTE_MS || lastAutoCloseUptime != 0 && now - lastAutoCloseUptime < 30 * MINUTE_MS) return;
+        if (!Booster.canClose() && !HomeRedirectService.enabled(this)) return;
+        if (getSystemService(android.media.AudioManager.class).isMusicActive()) return;
+        List<String> due = Booster.dueApps(this);
+        if (due.isEmpty()) return;
+        lastAutoCloseUptime = now;
+        closeApps(due);
+    }
+
+    private void closeApps(List<String> packages) {
+        long before = Booster.memoryMb(this)[0];
+        Context app = getApplicationContext();
+        AppCloser.Done done = closed -> {
+            Booster.markClosed(app, closed);
+            // Android needs a moment to take the memory back; the number shown is the real difference.
+            handler.postDelayed(() -> Toast.makeText(app, closed.isEmpty() ? app.getString(R.string.rocket_failed)
+                    : app.getString(R.string.rocket_freed, closed.size(),
+                    Math.max(0, Booster.memoryMb(app)[0] - before)), Toast.LENGTH_LONG).show(), 1500);
+        };
+        if (Booster.canClose()) {
+            android.app.ActivityManager manager = getSystemService(android.app.ActivityManager.class);
+            for (String pkg : packages) manager.killBackgroundProcesses(pkg);
+            done.closed(packages);
+        } else {
+            Toast.makeText(app, R.string.rocket_closing, Toast.LENGTH_SHORT).show();
+            // The menu goes first: the cover is a picture of Home without it.
+            handler.postDelayed(() -> HomeCover.captureFront(() -> {
+                if (!HomeRedirectService.close(packages, done)) done.closed(Collections.emptyList());
+            }), 300);
+        }
+    }
+
+    private void addRocketText(LinearLayout rows, String text) {
+        TextView line = new TextView(this);
+        line.setText(text);
+        line.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        line.setTextColor(0xFFB8C2CA);
+        int h = (int) (12 * density), v = (int) (6 * density);
+        line.setPadding(h, v, h, v);
+        rows.addView(line);
+    }
+
     /** The header opens launcher settings directly; hold OK keeps the extra home actions available. */
     private void showSettingsMenu() {
         View anchor = findViewById(R.id.btnSettings);
@@ -4133,7 +4382,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         });
         // Some firmware has no App info page at all; a row that only toasts "can't open" helps nobody.
         Intent info = SystemSettings.appInfo(this, pkg);
-        if (info != null) addSettingsMenuRow(rows, popup, R.string.library_app_info, () -> open(info));
+        if (info != null) addSettingsMenuRow(rows, popup, R.string.library_app_info, () -> {
+            appInfoOpen = pkg;
+            open(info);
+        });
+        Intent uninstall = SystemSettings.uninstall(this, pkg);
+        if (uninstall != null) addSettingsMenuRow(rows, popup, R.string.tile_uninstall, () -> open(uninstall));
         panel.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         popup.setWidth(Math.max((int) (200 * density), panel.getMeasuredWidth()));
         // Dock tiles sit near the bottom of the screen: open the menu above the tile when it would not fit below.

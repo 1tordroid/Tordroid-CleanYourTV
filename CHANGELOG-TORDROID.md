@@ -4,6 +4,50 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.11 (2026-12-26): fast on TVs with little memory, and a rocket that closes apps
+
+Normal and Auto editions: the same app, signing key and version code (27), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.11).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.11.apk` | 873,277 | `869a8e08e7e700909a0f09c46c527170016d16a6e7c9d43cd053b0b75d9ea9b9` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.11.apk` | 877,429 | `f8092cfe3b1d6351076620cc204108769cef67eb908a39918ae2f2df9cd15982` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.5.apk` | 41,771 | `e65cfc27fb25d04d43609a18ecd9871a404ac01a248b0bb2a5464f1414e2afbc` |
+
+**New:**
+- A rocket in the top bar. It shows the free memory and the apps you opened lately. Close one, or press Close all.
+  It uses the TV's own Force stop, so files, sign-ins and downloads stay. On Android 14 it needs the Home button helper.
+- The rocket can also do it on its own: 6 hours after you leave an app, 10 hours, your own time, or never, for all apps
+  and for each app. It waits until Home is open, nothing plays and nobody has used the remote for a minute.
+- Close all leaves Droid Stream alone. CleanYourTV and Remote Mapper are never in the rocket's list.
+- Uninstall in the menu of a tile (hold OK), for every app that is not part of the TV's system.
+- Lite mode in Launcher settings, on from the start: no heavy effects.
+- Birds in the family theme: four in the sky in the morning and evening, and one that sits on the heart.
+
+**Better:**
+- Coming back to Home from an app is much faster when the TV is short of memory. On a Xiaomi TV X Pro 43 the first
+  return took about 1.6 seconds before and 5 to 30 ms now.
+- The family theme is a still picture now. Home uses almost no processor time while it is open.
+- "Add to dock" is called "Put in top row", which is what it does.
+- From CleanYourTV by Gathin: the missing Bengali and Spanish texts, and fixes for other TVs and for the setup script.
+- After an update, Home comes back on its own. Google TV's home can still show for some seconds while Android replaces the
+  app.
+- Remote Mapper 1.0.0-beta.5: from this version on, a page tells you about an update and what is new in it. It waits until
+  nothing plays.
+- Security and stability improvements.
+
+**Fixed:**
+- When Android had ended the app to free memory, Google TV's home could stay on the screen after a press of Home. Now it
+  leaves after a few seconds at most.
+- A theme with an empty background colour no longer stops Home from starting.
+
+**Tested on** a Xiaomi TV X Pro 43 (2025) with 2 GB, and on an Android TV 14 emulator set up like a small TV: 1 GB
+of memory and the storage of an 8 GB TV. There the slowest return to Home went from 0.54 to 0.15 seconds. The
+rocket was tested on Android 14 only. Do you have a
+real TV with 1 GB? Tell us in [Issues](https://github.com/1tordroid/Tordroid-CleanYourTV/issues) how it runs.
+
 ## Setup and guides, 24 December 2026 (no new app version)
 
 - The PC setup scripts read the TV's model first. The list tested on the Xiaomi `MiTV-MZTU0` is applied only on that

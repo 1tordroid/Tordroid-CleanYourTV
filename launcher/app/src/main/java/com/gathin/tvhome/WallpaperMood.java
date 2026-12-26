@@ -33,6 +33,14 @@ final class WallpaperMood {
         return NIGHT;
     }
 
+    /** Minutes from this minute of the day until the mood changes. */
+    static int untilNext(int minute, int sunrise, int sunset) {
+        String now = timeOfDay(minute, sunrise, sunset);
+        int minutes = 1;
+        while (minutes < 24 * 60 && timeOfDay((minute + minutes) % (24 * 60), sunrise, sunset).equals(now)) minutes++;
+        return minutes;
+    }
+
     /** That day's {sunrise, sunset} at config.xml's latitude and longitude; the defaults when either is unusable. */
     static int[] sun(LocalDate day, String latitude, String longitude, ZoneId zone) {
         int[] times = null;

@@ -378,6 +378,13 @@
                     android:nextFocusDown="@+id/grid" />
 
                 <TextView
+                    android:id="@+id/btnRocket"
+                    style="@style/TopButtonIcon"
+                    android:contentDescription="@string/rocket"
+                    android:drawableStart="@drawable/ic_rocket"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
                     android:id="@+id/btnReorder"
                     style="@style/TopButtonIcon"
                     android:contentDescription="@string/reorder"

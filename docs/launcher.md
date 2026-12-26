@@ -92,6 +92,7 @@ The launcher's own page has these rows, top to bottom:
 - **Wallpaper**: one picture from the theme's collection (or its `wallpaper.jpg`), **None**, or **Theme
   default**. A pick holds that picture and stops the rotation until you choose Theme default, press
   Follow theme, or push the theme again.
+- **Lite mode** on (the default) or off: it leaves out the advanced effects and 32-bit wallpapers. Switching Advanced effects on switches it off.
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
 - **Setup guide** (Tordroid-CleanYourTV): the guided first start again: the Home button helper, Home and the family

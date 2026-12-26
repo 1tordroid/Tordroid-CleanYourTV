@@ -57,6 +57,10 @@ SHIPPED = {
     "yandex.tv.permission.ACCESS_TV_SOURCE",
     # Hisense's Launch Management lists only apps that request it (#3304); BootListing does nothing at boot.
     "android.permission.RECEIVE_BOOT_COMPLETED",
+    # The tile menu's Uninstall opens Android's own question, which the owner answers; nothing is removed without it.
+    "android.permission.REQUEST_DELETE_PACKAGES",
+    # The rocket in the top bar closes apps left in the background (Android 13 and older; 14 ignores it).
+    "android.permission.KILL_BACKGROUND_PROCESSES",
 }
 
 # The shapes a network connection is opened with, in plain Java and in the libraries that wrap it. A

@@ -1,5 +1,6 @@
 package com.gathin.tvhome;
 
+import android.content.pm.ApplicationInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -78,5 +79,24 @@ final class SystemSettings {
             return new Intent().setComponent(xiaomi);
         }
         return intent(context, Settings.ACTION_DISPLAY_SETTINGS);
+    }
+
+    /**
+     * Android's own "Do you want to uninstall this app?" for an app the owner can remove, or null for one that is part
+     * of the TV's system: Android can only turn those off, on their App info page.
+     */
+    static Intent uninstall(Context ctx, String pkg) {
+        try {
+            if (!removable(ctx.getPackageManager().getApplicationInfo(pkg, 0).flags)) return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            return null;
+        }
+        Intent ask = new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null));
+        return ask.resolveActivity(ctx.getPackageManager()) == null ? null : ask;
+    }
+
+    /** An updated system app keeps FLAG_SYSTEM: removing it would only take the update away. */
+    static boolean removable(int flags) {
+        return (flags & ApplicationInfo.FLAG_SYSTEM) == 0;
     }
 }

@@ -73,4 +73,11 @@ public class WallpaperMoodTest {
         assertEquals(all, WallpaperMood.select(all, groups, WallpaperMood.EVENING));   // no group at all
         assertEquals(all, WallpaperMood.select(all, Collections.emptyMap(), WallpaperMood.NIGHT));
     }
+
+    @Test
+    public void theNextChangeIsFoundAlsoPastMidnight() {
+        org.junit.Assert.assertEquals(60, WallpaperMood.untilNext(11 * 60, 420, 1110));
+        org.junit.Assert.assertEquals(1, WallpaperMood.untilNext(1139, 420, 1110));
+        org.junit.Assert.assertEquals(8 * 60, WallpaperMood.untilNext(23 * 60, 420, 1110));
+    }
 }

@@ -41,7 +41,7 @@ CleanYourTV launcher holding the Home role and `cmd package set-home-activity` a
 **Why.** On this Google TV 14 build, Home is resolved by intent priority, and the saved default Home is ignored.
 launcherx has the highest priority, so it wins whenever it is enabled.
 
-**Fix.** A small accessibility service that does **not** filter keys and does **not** read window content. It only
+**Fix.** A small accessibility service that does **not** filter keys and reads the TV's app page only while the rocket closes apps. It only
 hears window events from launcherx and from the CleanYourTV launcher. When Google TV's home appears, it opens the
 CleanYourTV launcher. In the fork's app (beta) it is built into the launcher as the **Home button helper**
 (`com.tordroid.cleanyourtv/com.gathin.tvhome.HomeRedirectService`; `com.gathin.tvhome/.HomeRedirectService` in

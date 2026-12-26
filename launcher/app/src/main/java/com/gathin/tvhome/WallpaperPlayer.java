@@ -52,7 +52,7 @@ final class WallpaperPlayer {
     private boolean closed;
     private boolean loading;
     private String displayed = "";
-    /** Theme "live_art": the motion over the picture (LiveArt); null when the theme has none. */
+    /** Theme "live_art": still birds over the picture (LiveArt); null when the theme has none. */
     private final LiveArt live;
     private final String liveArt;
     /** wallpaper_captions: the shown picture's name from wallpapers/captions.txt; null when off or there are none. */
@@ -65,6 +65,8 @@ final class WallpaperPlayer {
     /** config.xml latitude and longitude for the sun's times, and today's {sunrise, sunset} once worked out. */
     private final String latitude, longitude;
     private LocalDate sunDay;
+    /** The time of day playable() chose for last; empty without wallpaper_moods. */
+    private String mood = "";
     private int[] sun;
 
     WallpaperPlayer(Context context, FrameLayout root, Config config) {
@@ -78,6 +80,7 @@ final class WallpaperPlayer {
         order = config.wallpaperOrder;
         preferences = context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE);
         moods = config.wallpaperMoods;
+        if (moods.isEmpty()) HomeCover.day(context, null);
         latitude = moods.isEmpty() ? "" : context.getString(R.string.latitude);
         longitude = moods.isEmpty() ? "" : context.getString(R.string.longitude);
         // Playback state belongs to one collection. Changing the collection starts from its first
@@ -86,6 +89,7 @@ final class WallpaperPlayer {
         if (!collection.equals(preferences.getString("collection", ""))) {
             preferences.edit().putString("collection", collection)
                     .remove("image").remove("changed").apply();
+            HomeCover.forget(context);   // the saved pictures of Home show the old collection
         }
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         width = metrics.widthPixels;
@@ -97,7 +101,6 @@ final class WallpaperPlayer {
                 ? WallpaperCaptions.read(files.get(0).getParentFile()) : Collections.emptyMap();
         caption = names.isEmpty() ? null : makeCaption(context, root);
         liveArt = config.liveArt;
-        // A dimmed picture is left still: the layer is cut from the undimmed file and would not match it.
         live = liveArt.isEmpty() || dimColor != 0 || !config.wallpaperEnabled || files.isEmpty() ? null : new LiveArt(context);
         if (config.wallpaperEnabled && !files.isEmpty()) {
             root.addView(image, 0, new FrameLayout.LayoutParams(
@@ -125,6 +128,7 @@ final class WallpaperPlayer {
                 // The picture covers the whole screen: the root's plain colour under it is overdraw.
                 root.setBackground(null);
                 displayed = first.getName();
+                HomeCover.homeShows(mood);
                 enliven(first);
                 showCaption(false);
                 long now = System.currentTimeMillis();
@@ -141,13 +145,11 @@ final class WallpaperPlayer {
 
     void start() {
         active = true;
-        if (live != null) live.setRunning(true);
         update();
     }
 
     void stop() {
         active = false;
-        if (live != null) live.setRunning(false);
     }
 
     /** Drops the wallpaper texture when Home is hidden and Android asks the process to free memory. */
@@ -169,11 +171,13 @@ final class WallpaperPlayer {
         if (!now.toLocalDate().equals(sunDay)) {
             sunDay = now.toLocalDate();
             sun = WallpaperMood.sun(sunDay, latitude, longitude, ZoneId.systemDefault());
+            HomeCover.day(root.getContext(), sun);
         }
-        return WallpaperMood.select(files, moods, WallpaperMood.timeOfDay(now.getHour() * 60 + now.getMinute(), sun[0], sun[1]));
+        mood = WallpaperMood.timeOfDay(now.getHour() * 60 + now.getMinute(), sun[0], sun[1]);
+        return WallpaperMood.select(files, moods, mood);
     }
 
-    /** Prepares the shown picture's motion in the background and starts it if that picture is still the one on screen. */
+    /** Prepares the shown picture's birds in the background and shows them if that picture is still the one on screen. */
     private void enliven(File file) {
         if (live == null || closed) return;
         live.show(null);
@@ -204,7 +208,12 @@ final class WallpaperPlayer {
         if (selected == null || WallpaperRotation.due(changed, System.currentTimeMillis(), interval)) {
             selected = WallpaperRotation.pick(playable, previous, order, random);
         }
-        if (selected == null || selected.getName().equals(displayed)) return;
+        if (selected == null) return;
+        String nextMood = mood;
+        if (selected.getName().equals(displayed)) {
+            HomeCover.homeShows(nextMood);
+            return;
+        }
         File next = selected;
         loading = true;
         decoder.execute(() -> {
@@ -223,6 +232,7 @@ final class WallpaperPlayer {
                 }
                 show(bitmap);
                 displayed = next.getName();
+                HomeCover.homeShows(nextMood);
                 enliven(next);
                 showCaption(true);
                 long now = System.currentTimeMillis();

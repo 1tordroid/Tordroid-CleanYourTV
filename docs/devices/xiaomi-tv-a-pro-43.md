@@ -262,7 +262,7 @@ added here.
   disables that package as a quality-stats uploader, so a unit cleaned with it loses the Settings button until
   `tools/tv.py 'pm enable com.xiaomi.tvqs.overseas.y24'` turns it back on.
 - **Home:** with launcherx enabled, the Home button opens Google TV's home on this firmware, even with this
-  launcher set as Home. A small accessibility service that filters no keys and reads no window content sends it
+  launcher set as Home. A small accessibility service that filters no keys sends it
   back. It hears only window events from launcherx and from this launcher, opens this launcher whenever Google
   TV's home comes up (`.home.HomeActivity`, or its root `FrameLayout` changing with no window-state event),
   leaves launcherx's other windows such as the Settings dashboard (`DashboardActivity` / `DashboardHandler`)

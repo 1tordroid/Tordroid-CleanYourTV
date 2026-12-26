@@ -14,12 +14,16 @@ import java.util.Locale;
 final class LastOpened {
     private static final String PREFS = "last_opened";
 
+    /** The app Home opened last, until Home is back from it (Booster.markLeft). */
+    static String last;
+
     private LastOpened() {
     }
 
     /** Notes that Home just opened this app. */
     static void record(Context ctx, String pkg) {
         prefs(ctx).edit().putLong(pkg, System.currentTimeMillis()).apply();
+        last = pkg;
     }
 
     /** Milliseconds since the epoch, or 0 when Home never opened the app. */
@@ -44,6 +48,11 @@ final class LastOpened {
             day = Character.toLowerCase(day.charAt(0)) + day.substring(1);
         }
         return day + ", " + DateUtils.formatDateTime(ctx, when, DateUtils.FORMAT_SHOW_TIME);
+    }
+
+    /** Every package Home opened, with the time. */
+    static java.util.Map<String, ?> all(Context ctx) {
+        return prefs(ctx).getAll();
     }
 
     private static SharedPreferences prefs(Context ctx) {

@@ -44,6 +44,7 @@ final class Config {
     static final String ROWS_BELOW_DOCK_KEY = "rows_below_dock";
     static final String WALLPAPER_CHOICE_KEY = "wallpaper_choice";
     static final String DOCK_OPACITY_KEY = "dock_opacity";
+    static final String LITE_KEY = "lite_mode";
     static final String CLOCK_FORMAT_KEY = "clock_format";
     /**
      * Counts the changes made in Launcher settings. Home remembers the count it was built with and rebuilds on
@@ -146,7 +147,7 @@ final class Config {
     boolean personalLineOn;
     String personalLineText = "";
     String personalLineEmoji = "";
-    /** Theme "live_art" as JSON text: motion over a line-art wallpaper, per picture (LiveArt); empty is none. */
+    /** Theme "live_art" as JSON text: still birds over a line-art wallpaper, per picture (LiveArt); empty is none. */
     String liveArt = "";
     /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
     boolean wallpaperMissing;
@@ -761,6 +762,10 @@ final class Config {
         if (chosenRows >= 0 && chosenRows <= 3) rowsBelow = chosenRows;
         animations = choices.getBoolean("animations", animations);
         advancedEffects = choices.getBoolean("advanced_effects", advancedEffects);
+        if (lite(choices)) {
+            advancedEffects = false;
+            wallpaperTrueColor = false;
+        }
         File wallpaper = new File(pictures, WALLPAPER_NAME);
         if (!(wallpaper.isFile() && wallpaper.length() > 0)) wallpaper = null;
         // A theme can also switch the wallpaper off while the file is still there.
@@ -888,6 +893,11 @@ final class Config {
         return races;
     }
 
+    /** Lite mode (Launcher settings): on unless switched off, or unless Advanced effects were chosen on this TV. */
+    static boolean lite(SharedPreferences choices) {
+        return choices.getBoolean(LITE_KEY, !choices.getBoolean("advanced_effects", false));
+    }
+
     private static void syncThemeChoices(SharedPreferences choices, File dir, File config) {
         File revision = dir == null ? null : new File(dir, THEME_REVISION_NAME);
         String token = revisionToken(revision);
@@ -964,11 +974,23 @@ final class Config {
             while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
             String text = new String(buf, 0, n, StandardCharsets.UTF_8);
             if (text.startsWith("\uFEFF")) text = text.substring(1);   // Windows editors add a BOM
+            if (tooDeep(text)) throw new IOException("nested too deeply");
             return new JSONObject(text);
         } catch (Exception e) {
             Log.w(TAG, "ignoring " + file + ": " + e.getMessage());
             return null;
         }
+    }
+
+    /** Android's JSON parser recurses with no limit, so a small file of brackets overflows the stack. Brackets inside strings count too. */
+    static boolean tooDeep(String json) {
+        int depth = 0;
+        for (int i = 0; i < json.length(); i++) {
+            char c = json.charAt(i);
+            if ((c == '[' || c == '{') && ++depth > 32) return true;
+            if (c == ']' || c == '}') depth--;
+        }
+        return false;
     }
 
     /** wallpaper_moods as JSON text (config.xml); empty or unreadable is no groups. */
@@ -1022,7 +1044,7 @@ final class Config {
 
     private static int color(JSONObject o, String key, int fallback) {
         Object v = o.opt(key);
-        if (!(v instanceof String)) return fallback;
+        if (!(v instanceof String) || ((String) v).trim().isEmpty()) return fallback;   // parseColor("") crashes
         try {
             int c = Color.parseColor(((String) v).trim());
             return c | 0xFF000000;   // always opaque: the window behind is black anyway

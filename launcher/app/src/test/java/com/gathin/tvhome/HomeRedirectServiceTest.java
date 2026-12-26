@@ -87,4 +87,12 @@ public class HomeRedirectServiceTest {
         assertFalse(HomeRedirectService.coverDone(true, 1000, 600, 1200, false));
         assertTrue(HomeRedirectService.coverDone(true, 1000, 1200, 1200, false));
     }
+
+    @Test
+    public void theCoverWaitsForAHomeThatHasToStart() {
+        org.junit.Assert.assertFalse(HomeRedirectService.coldCoverDone(false, -1, 0, 2500));
+        org.junit.Assert.assertFalse(HomeRedirectService.coldCoverDone(true, -1, 1600, 4000));
+        org.junit.Assert.assertTrue(HomeRedirectService.coldCoverDone(true, 250, 1600, 4000));
+        org.junit.Assert.assertTrue(HomeRedirectService.coldCoverDone(false, -1, 0, 7000));
+    }
 }

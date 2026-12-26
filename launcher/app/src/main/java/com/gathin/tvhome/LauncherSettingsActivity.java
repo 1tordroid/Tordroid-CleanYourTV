@@ -35,6 +35,7 @@ public final class LauncherSettingsActivity extends Activity {
     private static final String[] CLOCK_FORMATS = {"system", "12", "24"};
     private final TextView[] clockChoices = new TextView[CLOCK_FORMATS.length];
     private TextView wallpaperChoice;
+    private TextView liteChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
     private TextView followThemeChoice;
@@ -125,6 +126,13 @@ public final class LauncherSettingsActivity extends Activity {
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        liteChoice = findViewById(R.id.liteChoice);
+        liteChoice.setOnClickListener(v -> {
+            choices.edit().putBoolean(Config.LITE_KEY, !Config.lite(choices)).apply();
+            advancedEffects = Config.load(this).advancedEffects;
+            changed();
+            refresh();
+        });
         animationsChoice = findViewById(R.id.animationsChoice);
         animationsChoice.setOnClickListener(v -> {
             animations = !animations;
@@ -292,7 +300,10 @@ public final class LauncherSettingsActivity extends Activity {
 
     private void setAdvanced(boolean enabled) {
         advancedEffects = enabled;
-        choices.edit().putBoolean("advanced_effects", enabled).apply();
+        // Advanced effects are what Lite mode leaves out: switching them on switches Lite off.
+        SharedPreferences.Editor editor = choices.edit().putBoolean("advanced_effects", enabled);
+        if (enabled) editor.putBoolean(Config.LITE_KEY, false);
+        editor.apply();
         changed();
         refresh();
     }
@@ -310,6 +321,8 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < clockChoices.length; i++) {
             clockChoices[i].setSelected(CLOCK_FORMATS[i].equals(clockFormat));
         }
+        liteChoice.setText(getString(R.string.lite_mode_state,
+                getString(Config.lite(choices) ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,

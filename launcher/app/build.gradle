@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 26
-        versionName '3.8.0-tordroid.10'
+        versionCode 27
+        versionName '3.8.0-tordroid.11'
         // Tamper check: empty by default, so debug / CI / plain upstream builds never run the signer check.
         // The release build signed with the fork key fills this in below with that key's certificate SHA-256.
         buildConfigField 'String', 'RELEASE_CERT_SHA256', '""'
@@ -103,7 +103,10 @@ android {
             certSha = tordroidCertSha256(rootProject.file('../work/signing/' + props.getProperty('storeFile')),
                     props.getProperty('storePassword'), props.getProperty('keyAlias'))
         }
+        if (!certSha) throw new GradleException('No release certificate read from work/signing: the release would not check itself.')
         buildTypes.release.buildConfigField 'String', 'RELEASE_CERT_SHA256', "\"${certSha}\""
+    } else if (providers.gradleProperty('tordroidRelease').getOrElse('false') == 'true') {
+        throw new GradleException('-PtordroidRelease=true needs work/signing/keystore.properties; it must never fall back to the debug key.')
     }
 
     packagingOptions {

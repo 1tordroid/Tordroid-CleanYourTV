@@ -86,27 +86,25 @@ Static example:
 `wallpaper_moods` needs `wallpaper_rotation_minutes` greater than 0 to load the collection; for a
 single picture, set it to 0 and use `wallpaper.jpg`.
 
-### Motion over a line drawing (`live_art`, Tordroid-CleanYourTV)
+### Birds over a line drawing (`live_art`, Tordroid-CleanYourTV)
 
-A wallpaper made of bright lines on a dark background can move a little. Add `live_art` with one entry per
-picture; a picture without an entry stays still. `x` and radii are thousandths of the picture's width, `y` of its
-height, and the picture has to have the screen's shape (16:9).
+A wallpaper made of bright lines on a dark background can get a few small birds, in the colour of its lines. Add `live_art` with one entry per picture. The picture has to have the screen's shape (16:9).
 
 ```json
-"live_art": {
-  "evening.jpg": {"pulse": [102, 296, 535, 567], "hearts": [[124, 437, 25]], "sun": [390, 456, 16, 33], "birds": "low"},
-  "night.jpg": {"pulse": [102, 296, 535, 567], "moon": [796, 219, 31], "stars": true}
+{
+  "live_art": {
+    "morning.jpg": {"birds": "high", "hearts": [[878, 452, 25]]},
+    "evening.jpg": {"birds": "low", "hearts": [[878, 452, 25]]}
+  }
 }
 ```
 
-- `pulse` `[x0, y0, x1, y1]`: a light runs left to right along the lines inside this box.
-- `hearts` `[[x, y, r], ...]`: the lines in each circle beat (up to six).
-- `sun` `[x, y, rIn, rOut]`: the short strokes between the two radii, above the centre, sway. Lines that only
-  pass through are left alone.
-- `moon` `[x, y, r]`: the lines in the circle glow slowly. `stars: true` adds twinkling stars and a shooting star.
-- `birds`: `"high"` or `"low"`, two birds crossing the top right.
+- `birds`: four small birds at the top, `"high"`, or `"low"` for a little lower. They do not move.
+- `hearts` `[[x, y, r], ...]`: a bird sits on the right-most heart of the drawing, also without `birds` (a night picture). `x` and `r` are thousandths of the
+  picture's width, `y` of its height.
 
-It needs `wallpaper_dim` 0. `themes/family` is the worked example. Check each picture on the real TV.
+Themes made for 3.7.0-tordroid.9 or 3.8.0-tordroid.10 may also list `pulse`, `sun`, `moon` and `stars`
+here. Those were motion and are ignored now. `themes/family` is the worked example.
 
 ## 4. Push and check on the real TV
 

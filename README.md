@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/banner.png" width="100%" alt="Tordroid CleanYourTV. A calm home screen for Android TV and Google TV, version 8.0 or later. Every setup step can be undone. On the right, the real Home on a TV: line drawings of a family, a clock, a personal line and app tiles."></a>
+  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/banner.png" width="100%" alt="Tordroid CleanYourTV. A calm home screen for Android TV and Google TV, version 8.0 or later. Every setup step can be undone. On the right, the real Home on a TV: line drawings of a couple, a clock, a personal line and app tiles."></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.10"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.10%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.10, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.11"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.11%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.11, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://img.shields.io/badge/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://img.shields.io/github/downloads/1tordroid/Tordroid-CleanYourTV/total?label=downloads&color=4fd6b8&labelColor=0b2b24" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-4fd6b8?style=flat&labelColor=0b2b24" alt="Licence: MIT"></a>
@@ -19,21 +19,29 @@
   <a href="https://t.me/TordroidCleanYourTV">Telegram</a>
 </p>
 
+<p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Built on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin, with thanks.</sub></p>
+
 Your TV's own home screen shows ads and rows you did not ask for. Tordroid CleanYourTV replaces it with your apps, a
 clock and a picture you like, and keeps the remote's Home, YouTube, Settings and volume buttons working.
 
-<p align="center"><img src="docs/tordroid/living-theme.webp" width="100%" alt="The family theme on a TV, moving: a light runs along the heartbeat line, the hearts beat and birds fly past behind the app tiles"></p>
-<p align="center"><sub>The family theme, recorded on a real TV. The other apps' tiles are blurred.</sub></p>
+<p align="center"><img src="docs/tordroid/home.webp" width="100%" alt="The family theme at night on a TV: line drawings of a couple, a heartbeat line, a small bird on a heart, a clock and the app tiles"></p>
+<p align="center"><sub>The family theme on a real TV. The other apps' tiles are blurred.</sub></p>
 
 ## What this app does
 
 |  |  |
 |---|---|
-| ![Edit my line on a TV: the text Love you always, a row of emojis to choose from, and a preview](docs/tordroid/show-line.webp) | ![The Inputs menu on Home: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/show-inputs.webp) |
-| ![The menu of a tile on Home: Replace with another app, Move, App info](docs/tordroid/show-tiles.webp) | ![Launcher settings: apps per row, rows below the dock, dock band opacity and clock](docs/tordroid/show-settings.webp) |
+| ![The rocket on Home: free memory, Close all, and the apps used recently](docs/tordroid/show-rocket.webp) | ![Automatic closing: 6 hours for all apps, and a list to set one app differently](docs/tordroid/show-rocket-times.webp) |
+| ![Edit my line on a TV: the text Love you always, a row of emojis to choose from, and a preview](docs/tordroid/show-line.webp) | ![The Inputs menu on Home, next to Wi-Fi, the rocket and Settings: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/show-inputs.webp) |
+| ![The menu of a tile on Home: Replace with another app, Move, App info, Uninstall](docs/tordroid/show-tiles.webp) | ![Launcher settings: apps per row, rows below the dock, dock band opacity and clock](docs/tordroid/show-settings.webp) |
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
   appears. It filters no keys, so holding a volume button keeps working.
+- **A rocket that closes apps.** It lists the apps you opened lately and closes one or all of them, so the app you are
+  watching gets the memory. It can also close them some hours after you leave them, with its own time for each app.
+- **Made for TVs with little memory.** Lite mode is on from the start, and Home comes back quickly from an app. Tested on
+  a Xiaomi TV with 2 GB and on an emulator with 1 GB. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
+- **Uninstall from Home.** Hold OK on a tile to remove an app that is not part of the TV's system.
 - **Your own line.** Write a name or a few words under the clock and pick an emoji, all on the TV.
 - **A theme that follows the day.** Morning, evening and night have their own drawing. 34 more themes are in
   [`themes/`](themes/README.md).
@@ -47,11 +55,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.10.apk`, 841 KB | `54a6a474faca7cee7e9402a22f92bcfbecdee6eee38a4674718c030c36519375` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.10.apk`, 837 KB | `5ba4f468a5ebb8816c69efcaacc98e182ee5fab3e00636ed07fff9937ea9d047` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.11.apk`, 857 KB | `f8092cfe3b1d6351076620cc204108769cef67eb908a39918ae2f2df9cd15982` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.11.apk`, 853 KB | `869a8e08e7e700909a0f09c46c527170016d16a6e7c9d43cd053b0b75d9ea9b9` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.10). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.11). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>
@@ -497,7 +505,7 @@ set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 | **Themes** | Background, wallpaper and layout from a `config.json` pushed over Wi-Fi, no rebuild. Thirty-five ship in [`themes/`](themes/), the built-in `default/` included |
 | **36 languages** | Follows the TV's language, with a fully mirrored right-to-left layout for Hebrew |
 | **App library** | Optional: browse every installed app and add or remove Home shortcuts. See [the app library guide](docs/app-library.md) |
-| **Tile menu** | On by default (`tile_menu`): hold OK on a tile for Add to dock (with `dock_row`), Move and App info, plus Remove from Home when the app library is on. Off, holding OK opens App info |
+| **Tile menu** | On by default (`tile_menu`): hold OK on a tile for Put in top row (with `dock_row`), Move, App info and Uninstall (apps that are not part of the TV's system), plus Remove from Home when the app library is on. Off, holding OK opens App info |
 | **Module cards** | Any TV app can offer its own tile; you approve each one once. See [`docs/modules.md`](docs/modules.md) |
 | **Add-ons** | Optional apps that plug in as module cards, kept in [`addons/`](addons/) and never built into the launcher |
 | **Clock screensaver** | A drifting clock over the glow, so nothing burns in |

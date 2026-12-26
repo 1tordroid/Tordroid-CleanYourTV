@@ -16,4 +16,11 @@ public class HomeCoverTest {
         assertArrayEquals(new int[] {1280, 720}, HomeCover.size(1280, 720));
         assertArrayEquals(new int[] {960, 540}, HomeCover.size(960, 540));
     }
+
+    @Test
+    public void theCopyIsSavedOnceAndThenAtMostOnceAnHour() {
+        org.junit.Assert.assertTrue(HomeCover.saveDue(0, 5));
+        org.junit.Assert.assertFalse(HomeCover.saveDue(1000, 3_600_999));
+        org.junit.Assert.assertTrue(HomeCover.saveDue(1000, 3_601_000));
+    }
 }
