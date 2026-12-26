@@ -34,7 +34,7 @@ working. It is made to stay quick on TVs with little memory too.
 |---|---|
 | ![The rocket on Home: free memory, Close all, and the apps used recently](docs/tordroid/show-rocket.webp) | ![Automatic closing: 6 hours for all apps, and a list to set one app differently](docs/tordroid/show-rocket-times.webp) |
 | ![Edit my line on a TV: the text Love you always, a row of emojis to choose from, and a preview](docs/tordroid/show-line.webp) | ![The Inputs menu on Home, next to Wi-Fi, the rocket and Settings: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/show-inputs.webp) |
-| ![The menu of a tile on Home: Replace with another app, Move, App info, Uninstall](docs/tordroid/show-tiles.webp) | ![Launcher settings: apps per row, rows below the dock, dock band opacity and clock](docs/tordroid/show-settings.webp) |
+| ![The menu of a tile on Home: Replace with another app, Move, App info, Uninstall](docs/tordroid/show-tiles.webp) | ![Launcher settings: dock band opacity, clock, wallpaper, Lite mode on, animations and advanced effects](docs/tordroid/show-settings.webp) |
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
   appears. It filters no keys, so holding a volume button keeps working.
