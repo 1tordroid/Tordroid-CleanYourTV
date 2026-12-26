@@ -82,8 +82,9 @@ after the first home screen.
 **Status.** It can still happen while the TV starts, and goes away once the helper is running. With
 3.7.0-tordroid.9 a restart of our Xiaomi Google TV opened straight into CleanYourTV.
 
-**The flash after each Home press** is fixed in 3.7.0-tordroid.9: while Home opens, a still picture of your own
-Home covers the screen. It needs the **Tordroid CleanYourTV Home button** helper switched on in Accessibility.
+**The flash after each Home press** is fixed since 3.7.0-tordroid.9: while Home opens, a still picture of your own
+Home covers the screen. Since 3.8.0-tordroid.11 that picture is there right after a restart too, and Home also comes back
+on its own after an update of the app. It needs the **Tordroid CleanYourTV Home button** helper switched on in Accessibility.
 
 ## The final working setup
 

@@ -28,10 +28,10 @@ sees the TV's IP address, and the downloads come from GitHub's own download serv
 
 - It **does**: receive window events (which screen opened) from Google TV's launcher
   (`com.google.android.apps.tv.launcherx`) and from this app only, and open this launcher when Google TV's home
-  screen appears.
-- It **does not**: filter or read your remote's keys (`canRequestFilterKeyEvents="false"`), read what is on the
-  screen (`canRetrieveWindowContent="false"`), see other apps, read what you type, store anything, or send
-  anything anywhere.
+  screen appears. While the rocket closes an app on Android 14, it also receives them from the TV's settings app, reads
+  that app's page there (`canRetrieveWindowContent="true"`) and presses Force stop.
+- It **does not**: filter or read your remote's keys (`canRequestFilterKeyEvents="false"`), read any other
+  screen, read what you type, or send anything anywhere.
 
 Upstream's optional key helpers (`InputKeyService`, `HomeKeyService`) are still in the app and stay off unless you
 switch them on; this fork's guides tell you to leave them off on TVs like the tested Xiaomi TV X Pro 43 (2025).

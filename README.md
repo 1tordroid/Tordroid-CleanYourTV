@@ -21,8 +21,9 @@
 
 <p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Built on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a> by Gathin, with thanks.</sub></p>
 
-Your TV's own home screen shows ads and rows you did not ask for. Tordroid CleanYourTV replaces it with your apps, a
-clock and a picture you like, and keeps the remote's Home, YouTube, Settings and volume buttons working.
+**Press Home and find your own apps, your own picture and your own words.** No ads, and no rows you did not ask for.
+Tordroid CleanYourTV replaces the TV's home screen and keeps the remote's Home, YouTube, Settings and volume buttons
+working. It is made to stay quick on TVs with little memory too.
 
 <p align="center"><img src="docs/tordroid/home.webp" width="100%" alt="The family theme at night on a TV: line drawings of a couple, a heartbeat line, a small bird on a heart, a clock and the app tiles"></p>
 <p align="center"><sub>The family theme on a real TV. The other apps' tiles are blurred.</sub></p>
@@ -48,6 +49,16 @@ clock and a picture you like, and keeps the remote's Home, YouTube, Settings and
 - **Updates by itself, or never online.** The Auto edition installs new releases. The Normal edition has no internet
   permission at all.
 - **Everything can be undone.** Setup turns apps off, never uninstalls them, and saves a list for the undo script.
+
+## Three apps that know each other
+
+Each works on its own. Together they feel like one:
+
+- **[Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** gives a button on the remote a new job: on our
+  TV the Xiaomi TV+ button opens Live TV in Droid Stream.
+- **[Droid Stream](https://github.com/1tordroid/Droid-Stream-Releases)** plays, and one press of Home brings you back here.
+- **CleanYourTV's rocket** makes room for what you are watching. Close all leaves Droid Stream alone, and Remote Mapper is
+  never in its list.
 
 ## Download
 
@@ -75,6 +86,24 @@ announced on [Telegram](https://t.me/TordroidCleanYourTV).
   ([details](CHANGELOG-TORDROID.md)).
 
 </details>
+
+## One switch to turn on
+
+On Google TV the Home button belongs to Google's own home screen. To open yours instead, the app needs one switch in the
+TV's **Accessibility** settings. You turn it on yourself, once:
+
+1. The guide on the first start has a button that opens the right settings page.
+2. Choose **Tordroid CleanYourTV Home button**, switch it on and confirm.
+
+It stays on after restarts and updates. The setup scripts (paths 2 to 4 below) switch it on for you.
+
+- **What it is for:** it notices when Google TV's home opens and brings up yours, and it presses Force stop when you close
+  an app with the rocket.
+- **What it does not do:** it does not read your remote's keys or what you type, and it sends nothing.
+- **Without it** the app still works, but the Home button opens Google TV's home, and on Android 14 the rocket opens an
+  app's page where you press Force stop yourself.
+
+Remote Mapper has a switch of its own in the same list, because it is a separate app.
 
 ## Will it work on my TV?
 
@@ -124,10 +153,10 @@ Upstream's list files the same model code under Xiaomi TV A Pro 43. The list use
   are kept there. The launcher now keeps its own copy of them, so Home has its wallpaper at once, and it does not wait
   for the storage.
 
-**Why does Google TV's home show for a moment after Home?** On Google TV the Home key passes through Google TV's own
-home for a moment before Tordroid CleanYourTV opens. Switching off Google TV's launcher removes that step, but the
-remote's YouTube button then stops working, so this setup keeps it on. After a restart Google TV's home can also show
-for a few seconds. The full story is in [Problems and fixes](docs/PROBLEMS-AND-FIXES.md).
+**Does Google TV's home still show after Home?** Not in normal use, as long as the Home button helper is on: the Home key
+still passes through Google TV's own home, but a still picture of your Home covers it. It can show for some seconds while
+the TV starts, while an update of this app installs, or when Android had ended the app to free memory. The full story is
+in [Problems and fixes](docs/PROBLEMS-AND-FIXES.md).
 
 **Xiaomi TVs that share its platform.** These come from upstream CleanYourTV's own device list and share the tested TV's platform. This fork's setup has
 **not been tested** on any of them yet.
@@ -170,9 +199,9 @@ out and prints the lists that mention your model, with the command for each.
 
 <a href="https://github.com/1tordroid/Tordroid-Remote-Mapper"><img src="docs/tordroid/remote-mapper.png" width="100%" alt="Remote Mapper on a TV: the Xiaomi TV+ button is set to open Droid Stream's Live TV"></a>
 
-Does a button on your remote open an app you never use?
-**[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the one you want. It is a
-separate app of about 24 KB for Android TV 7.0 or later, and it is in the same
+Does a button on your remote open an app you never use? Give it a better job.
+**[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
+separate app of about 41 KB for Android TV 7.0 or later, and it is in the same
 [release](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest).
 
 ## Help and guides

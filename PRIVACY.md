@@ -2,8 +2,8 @@
 
 # Privacy policy
 
-Last updated: 20 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
-Auto editions, version 3.7.0-tordroid.8 and later. Terms of use: [TERMS.md](TERMS.md).
+Last updated: 26 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
+Auto editions, version 3.8.0-tordroid.11 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
 
@@ -16,14 +16,14 @@ Auto editions, version 3.7.0-tordroid.8 and later. Terms of use: [TERMS.md](TERM
 
 ## What the app keeps on the TV
 
-- Its settings, the line you type under the clock, which app opens at start, and the wallpaper rotation, in the
-  app's private storage.
+- Its settings, the line you type under the clock, which app opens at start, the wallpaper rotation, when you last opened
+  an app from Home, and the rocket's times, in the app's private storage.
+- With the Home button helper on: a still picture of this app's own Home for each time of day, to cover the screen while
+  Home opens. It is in the app's private storage, left out of backups, and shows only this app's Home.
 - The theme files (pictures and colours), in the app's folder `Android/data/com.tordroid.cleanyourtv/files`.
 
 To read the list of apps it shows as tiles, the app asks Android which apps are installed. That list is used on
-screen only and is never stored or sent. With the Home button helper on, the app keeps a still picture of its own Home in memory,
-to cover the screen while Home opens. The picture shows only this app's Home; it is never saved to storage and
-never sent anywhere. Uninstalling the app, or clearing its data in Settings > Apps, deletes
+screen only and is never sent. Uninstalling the app, or clearing its data in Settings > Apps, deletes
 everything it kept.
 
 ## Permissions, and what each one is for
@@ -34,14 +34,17 @@ everything it kept.
 | Precise location | Android requires it to read the Wi-Fi network's name, which Home can show. The app never asks for it, never uses your location, and this fork's setup script does not grant it, so the name appears only if you grant it yourself with ADB. |
 | Change secure settings | Lets the app switch the remote's optional key helpers back on after the TV force-stops it. Only granted if you grant it with ADB. |
 | Run at start-up | Only so some TVs (Hisense) list the app as a launcher. Switched off in these builds; nothing runs at boot. |
+| Ask to uninstall an app | Only when you choose Uninstall in the menu of a tile. Android then asks you to confirm. |
+| Close background apps | For the rocket on Android 13 and older, to close the apps you chose. |
 | Yandex TV source | Only on Yandex TV OS, to open HDMI, AV and the tuner. Ignored on other TVs. |
 | `INTERNET`, install packages, update without asking (Auto edition only) | To download and install a newer version of itself. |
 
 The app also has these optional parts, each off until you turn it on yourself:
 
 - **Home button helper** (an accessibility service): opens this Home when Google TV's own home screen appears. It
-  sees only which screen of Google TV's launcher or this app opened. It does not read your remote's keys, what is
-  on screen, other apps or what you type, and stores and sends nothing.
+  sees which screen of Google TV's launcher or this app opened. When the rocket closes an app on Android 14, it also opens
+  that app's page in the TV's settings, finds the Force stop button there and presses it. It does not read your remote's
+  keys, anything else on the screen or what you type, and it sends nothing.
 - **Upstream's key helpers** (`InputKeyService`, `HomeKeyService`, accessibility services): remap remote keys
   when you set them up.
 - **Restart helper** (a notification listener): only used so Android restarts Home after the TV stops it. It

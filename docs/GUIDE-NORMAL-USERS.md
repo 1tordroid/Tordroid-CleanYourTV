@@ -79,14 +79,20 @@ It was signed with a different key, so Android will not update it.
 
 ### Switch on the Home button helper
 
-On Google TV the Home button opens Google TV's own home. The helper lets Tordroid CleanYourTV open instead. It
-does not read your screen or your keys.
+On Google TV the Home button opens Google TV's own home. The helper lets Tordroid CleanYourTV open instead. You switch it
+on yourself, once. It does not read your keys or what you type. When you close an app with the rocket, it presses Force
+stop for you on that app's page.
 
 1. The app explains this on its first start. Choose **Open Accessibility settings**.
 2. In the list, choose **Tordroid CleanYourTV Home button**.
 3. Switch it **on**. The TV asks to confirm. Choose **Allow** (or **OK**).
 4. Press **Back** to return to the app.
 5. Press **Home** on the remote. Tordroid CleanYourTV opens, and Google TV's home is not shown on the way.
+
+**The switch is grey, or the TV says "Restricted setting"?** Android 13 and later can block this switch for apps that were
+installed from a file. If the app's page in Settings > Apps offers **Allow restricted settings**, choose it and try again.
+If not, allow it from a computer: `adb shell cmd appops set com.tordroid.cleanyourtv ACCESS_RESTRICTED_SETTINGS allow`. We
+have not met this on our own TV, where the app was installed over ADB: tell us if you do.
 
 The helper has to stay **on**. With it off, the Home button opens Google TV's home again. After an app update or
 a TV restart it stays on by itself; if the Home button ever opens Google TV, come back to this list and check
@@ -110,8 +116,8 @@ stop a held volume key from repeating and break the Settings button
 
 A fresh install starts with the family theme: line drawings that change with the time of day, five apps per row.
 
-The drawings are still pictures: the sun and two birds in the morning and evening, the moon and stars at night. The
-selected tile has a glass shine and glows in the app's colour.
+The drawings are still pictures: the sun and four birds in the morning and evening, the moon and stars at night, and
+always a small bird on the heart at the end of the line.
 In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
 
 ### Close apps with the rocket
