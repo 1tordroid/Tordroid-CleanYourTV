@@ -43,16 +43,17 @@ final class Booster {
 
     /** The apps opened from Home lately and not closed with the rocket since, newest first. */
     static List<String> recent(Context ctx) {
-        return recent(LastOpened.all(ctx), prefs(ctx).getAll(), ctx.getPackageName());
+        return recent(LastOpened.all(ctx), prefs(ctx).getAll(), ctx.getPackageName(), System.currentTimeMillis());
     }
 
     /** opened: package to the time it was opened. saved: this class's own notes, "closed:package" to the time. */
-    static List<String> recent(Map<String, ?> opened, Map<String, ?> saved, String own) {
+    static List<String> recent(Map<String, ?> opened, Map<String, ?> saved, String own, long now) {
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, ?> e : opened.entrySet()) {
             if (!(e.getValue() instanceof Long) || isProtected(e.getKey(), own)) continue;
             Object shut = saved.get(SHUT + e.getKey());
-            if (!(shut instanceof Long) || (Long) shut < (Long) e.getValue()) out.add(e.getKey());
+            // A closing time in the future was noted while the TV's clock was wrong: it says nothing.
+            if (!(shut instanceof Long) || (Long) shut < (Long) e.getValue() || (Long) shut > now) out.add(e.getKey());
         }
         Collections.sort(out, (a, b) -> Long.compare((Long) opened.get(b), (Long) opened.get(a)));
         return out;

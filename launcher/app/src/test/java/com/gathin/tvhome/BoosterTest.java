@@ -20,8 +20,8 @@ public class BoosterTest {
         opened.put("c.mid", 5L);
         opened.put("own", 10L);
         opened.put("broken", "text");
-        assertEquals(Arrays.asList("b.new", "c.mid", "a.old"), Booster.recent(opened, Collections.emptyMap(), "own"));
-        assertEquals(Collections.emptyList(), Booster.recent(Collections.emptyMap(), Collections.emptyMap(), "own"));
+        assertEquals(Arrays.asList("b.new", "c.mid", "a.old"), Booster.recent(opened, Collections.emptyMap(), "own", 1000));
+        assertEquals(Collections.emptyList(), Booster.recent(Collections.emptyMap(), Collections.emptyMap(), "own", 1000));
     }
 
     @Test
@@ -31,7 +31,7 @@ public class BoosterTest {
         opened.put("again", 9L);
         closed.put("closed:shut", 6L);
         closed.put("closed:again", 8L);
-        assertEquals(Collections.singletonList("again"), Booster.recent(opened, closed, "own"));
+        assertEquals(Collections.singletonList("again"), Booster.recent(opened, closed, "own", 1000));
     }
 
     @Test
@@ -70,6 +70,15 @@ public class BoosterTest {
         opened.put("own", 5L);
         opened.put("com.tordroid.remotemapper", 6L);
         opened.put("film", 7L);
-        assertEquals(java.util.Collections.singletonList("film"), Booster.recent(opened, new java.util.HashMap<>(), "own"));
+        assertEquals(java.util.Collections.singletonList("film"), Booster.recent(opened, new java.util.HashMap<>(), "own", 1000));
+    }
+
+    @Test
+    public void aClosingTimeInTheFutureHidesNothing() {
+        java.util.Map<String, Object> opened = new java.util.HashMap<>(), saved = new java.util.HashMap<>();
+        opened.put("film", 100L);
+        saved.put("closed:film", 5000L);
+        assertEquals(java.util.Collections.singletonList("film"), Booster.recent(opened, saved, "own", 200));
+        assertEquals(java.util.Collections.emptyList(), Booster.recent(opened, saved, "own", 6000));
     }
 }
