@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.12%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.12, beta"></a>
-  <a href="#will-it-work-on-my-tv"><img src="https://img.shields.io/badge/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12"><img src="https://tordroid.com/b/release-3.8.0--tordroid.12%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.12, beta"></a>
+  <a href="#will-it-work-on-my-tv"><img src="https://tordroid.com/b/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
-  <a href="#what-this-app-does"><img src="https://img.shields.io/badge/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-4fd6b8?style=flat&labelColor=0b2b24" alt="Licence: MIT"></a>
-  <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/Telegram-support-29a9eb?style=flat&labelColor=0b2b24" alt="Support on Telegram"></a>
+  <a href="#what-this-app-does"><img src="https://tordroid.com/b/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
+  <a href="LICENSE"><img src="https://tordroid.com/b/licence-MIT-4fd6b8?style=flat&labelColor=0b2b24" alt="Licence: MIT"></a>
+  <a href="https://t.me/TordroidCleanYourTV"><img src="https://tordroid.com/b/Telegram-support-29a9eb?style=flat&labelColor=0b2b24" alt="Support on Telegram"></a>
 </p>
 
 <p align="center">
@@ -285,8 +285,8 @@ This fork stays MIT-licensed ([LICENSE](LICENSE)); the family theme's drawings a
   <a href="https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Amerged"><img src="https://img.shields.io/github/issues-search?query=repo%3AGathin23%2Fcleanyourtv%20is%3Apr%20is%3Amerged&style=flat&cacheSeconds=1800&label=merged%20PRs&color=cfffcf&labelColor=15181e" alt="Merged PRs"></a>
   <a href="https://github.com/Gathin23/cleanyourtv/network/members"><img src="https://img.shields.io/github/forks/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="Forks"></a>
   <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://img.shields.io/github/contributors/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="Contributors"></a>
-  <a href="https://buymeacoffee.com/gathint"><img src="https://img.shields.io/badge/support-%E2%9D%A4-ff5e8a?style=flat&labelColor=15181e" alt="Support, buy me a coffee"></a>
-  <a href="https://www.producthunt.com/products/cleanyourtv"><img src="https://img.shields.io/badge/Product%20Hunt-upvote%20%E2%96%B2-da552f?style=flat&logo=producthunt&logoColor=white&labelColor=15181e" alt="CleanYourTV on Product Hunt"></a>
+  <a href="https://buymeacoffee.com/gathint"><img src="https://tordroid.com/b/support-%E2%9D%A4-ff5e8a?style=flat&labelColor=15181e" alt="Support, buy me a coffee"></a>
+  <a href="https://www.producthunt.com/products/cleanyourtv"><img src="https://tordroid.com/b/Product%20Hunt-upvote%20%E2%96%B2-da552f?style=flat&logo=producthunt&logoColor=white&labelColor=15181e" alt="CleanYourTV on Product Hunt"></a>
 </p>
 
 <p align="center">
