@@ -33,13 +33,21 @@ working. It is made to stay quick on TVs with little memory too.
 
 <p align="center"><sub>Real pictures from a Xiaomi TV. App names and logos belong to their owners. They are not connected with this project.</sub></p>
 
+## What makes it different
+
+- **Three apps that work as one.** A button on the remote opens Live TV in Droid Stream, Droid Stream plays, and the rocket
+  on Home gives it the memory. [How they work together](#three-apps-that-know-each-other).
+- **It can say something of yours.** Your own line under the clock, in handwriting, with an emoji.
+- **It is made for the small TV too.** Light from the first start, and tried with 1 GB of memory.
+- **Nothing is final.** Setup removes nothing for good, and every step has its undo.
+
 ## What this app does
 
 |  |  |
 |---|---|
-| ![The rocket on Home: free memory, Close all, and the apps used recently](docs/tordroid/show-rocket.webp) | ![Automatic closing: 6 hours for all apps, and a list to set one app differently](docs/tordroid/show-rocket-times.webp) |
-| ![Edit my line on a TV: the text Love you always, a row of emojis to choose from, and a preview](docs/tordroid/show-line.webp) | ![The Inputs menu on Home, next to Wi-Fi, the rocket and Settings: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/show-inputs.webp) |
-| ![The menu of a tile on Home: Replace with another app, Move, App info, Uninstall](docs/tordroid/show-tiles.webp) | ![Launcher settings: dock band opacity, clock, wallpaper, Lite mode on, animations and advanced effects](docs/tordroid/show-settings.webp) |
+| ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
+| ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
+| ![Hold OK on a tile: Replace with another app, Move, App info, Uninstall](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
   appears. It filters no keys, so holding a volume button keeps working.
@@ -69,6 +77,8 @@ The same button does two things. A short press opens; holding OK for a second sh
 | **An app's tile** | Opens the app | Replace with another app, Move, App info, Uninstall |
 
 ## Three apps that know each other
+
+<p align="center"><img src="docs/tordroid/feat-three.webp" width="820" alt="Three apps, one home: a Remote Mapper line that opens Live TV in Droid Stream, the Droid Stream TV tile and the rocket menu, over the real Home"></p>
 
 Each works on its own. Together they feel like one:
 
@@ -215,7 +225,7 @@ out and prints the lists that mention your model, with the command for each.
 
 ## Remote Mapper
 
-<a href="https://github.com/1tordroid/Tordroid-Remote-Mapper"><img src="docs/tordroid/remote-mapper.png" width="100%" alt="Remote Mapper on a TV: the Xiaomi TV+ button is set to open Droid Stream's Live TV"></a>
+<a href="https://github.com/1tordroid/Tordroid-Remote-Mapper"><img src="docs/tordroid/feat-mapper.webp" width="820" alt="Make that button useful: Remote Mapper settings on a TV, with the line Xiaomi TV+ opens Droid Stream: Live TV enlarged"></a>
 
 Does a button on your remote open an app you never use? Give it a better job.
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
