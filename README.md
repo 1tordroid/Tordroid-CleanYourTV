@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.12%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.12, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://img.shields.io/badge/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://img.shields.io/github/downloads/1tordroid/Tordroid-CleanYourTV/total?label=downloads&color=4fd6b8&labelColor=0b2b24" alt="Downloads"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://img.shields.io/badge/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-4fd6b8?style=flat&labelColor=0b2b24" alt="Licence: MIT"></a>
   <a href="https://t.me/TordroidCleanYourTV"><img src="https://img.shields.io/badge/Telegram-support-29a9eb?style=flat&labelColor=0b2b24" alt="Support on Telegram"></a>
