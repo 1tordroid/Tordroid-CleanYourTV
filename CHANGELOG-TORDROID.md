@@ -14,7 +14,7 @@ older versions, keeping the theme, your line and the settings. Beta. Download fr
 |---|---|---|---|
 | Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.12.apk` | 1,283,957 | `742c211475688cfdb04c056c6acbe90de1309800d52870b9a031664a5dc470ec` |
 | Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.12.apk` | 1,288,109 | `aab3fdcb4cf9dd70045ae6c4c72111036aecbd14847ef8d5d4b44ee433d7660d` |
-| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.5.apk` | 41,771 | `e65cfc27fb25d04d43609a18ecd9871a404ac01a248b0bb2a5464f1414e2afbc` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.6.apk` | 70,599 | `23c32d432568d8acaab8905f4b2d1c57aa7eb305821ee0e7e6828d36d9e38bba` |
 
 **New:**
 - Themes on the TV: Launcher settings, Theme. Left and Right show each one over the whole screen, OK takes it. Until now
