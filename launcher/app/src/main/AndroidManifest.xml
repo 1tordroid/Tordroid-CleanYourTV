@@ -18,6 +18,8 @@
          list (ServiceRepair). Granted with pm grant by build-and-install when a helper is enabled. -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
+    <!-- Continue watching: the titles other apps share with home screens. Asked for when it is switched on. -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
     <!-- Only so Hisense's Launch Management can list the launcher (BootListing below); nothing runs at boot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- "Uninstall" in the tile menu: lets the launcher open Android's own uninstall question, which the owner answers. -->
@@ -131,6 +133,13 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
+        <!-- Tordroid-CleanYourTV: Continue watching, over the lower half of Home. -->
+        <activity
+            android:name=".FilmRowActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
         <!-- Tordroid-CleanYourTV: the bundled themes (Launcher settings > Theme). -->
         <activity
             android:name=".ThemesActivity"

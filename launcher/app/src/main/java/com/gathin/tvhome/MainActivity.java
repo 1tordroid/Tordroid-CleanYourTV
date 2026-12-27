@@ -164,6 +164,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** config.xml cinematic_white_focus: the cinematic shelf keeps the white highlight. */
     private boolean cinematicWhiteFocus;
     private ImageView heroArt;
+    /** Continue watching (FilmRow), only while it is switched on. */
+    private View btnFilms;
     /** Drawn over the glow, in its colour, when the theme has pulse_line; null otherwise. */
     private PulseLine pulseLine;
     /** config.xml cinematic_dots: false leaves the dock position dots out of the cinematic shelf. */
@@ -925,6 +927,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         View btnRocket = findViewById(R.id.btnRocket);
         btnRocket.setOnClickListener(v -> showRocket(v));
         btnRocket.setVisibility(cfg.topMenu ? View.GONE : View.VISIBLE);
+        btnFilms = findViewById(R.id.btnFilms);
+        btnFilms.setOnClickListener(v -> startActivity(new Intent(this, FilmRowActivity.class)));
+        btnFilms.setVisibility(FilmRow.on(this) ? View.VISIBLE : View.GONE);
         btnReorder = findViewById(R.id.btnReorder);
         btnReorder.setOnClickListener(v -> toggleReorder());
         btnReorder.setVisibility(cfg.reorderButton ? View.VISIBLE : View.GONE);
@@ -1007,10 +1012,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
         btnRocket.setOnKeyListener(pillKeys);
+        btnFilms.setOnKeyListener(pillKeys);
         btnLibraryTop.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
-            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnRocket, btnReorder, btnLibraryTop, btnSettings));
+            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnFilms, btnRocket, btnReorder, btnLibraryTop, btnSettings));
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -1233,6 +1239,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             LastOpened.last = null;
         }
         HomeCover.front(this);
+        btnFilms.setVisibility(FilmRow.on(this) ? View.VISIBLE : View.GONE);
         HomeRedirectService.homeIsBack();
         // The cover shows this owner's Home as it looks now, also when Home is not left before the process ends.
         if (HomeCover.outdated()) handler.postDelayed(takeCover, 4000);

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.11"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.11%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.11, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12"><img src="https://img.shields.io/badge/release-3.8.0--tordroid.12%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.12, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://img.shields.io/badge/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://img.shields.io/github/downloads/1tordroid/Tordroid-CleanYourTV/total?label=downloads&color=4fd6b8&labelColor=0b2b24" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://img.shields.io/badge/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
@@ -26,8 +26,12 @@
 Tordroid CleanYourTV replaces the TV's home screen and keeps the remote's Home, YouTube, Settings and volume buttons
 working. It is made to stay quick on TVs with little memory too.
 
-<p align="center"><img src="docs/tordroid/home.webp" width="100%" alt="The family theme at night on a TV: line drawings of a couple, a heartbeat line, a small bird on a heart, a clock and the app tiles"></p>
-<p align="center"><sub>The family theme on a real TV. The other apps' tiles are blurred.</sub></p>
+|  |  |
+|---|---|
+| ![Your words, your TV: the family theme with a line of the owner's own under the clock](docs/tordroid/look-words.webp) | ![Every app sets the mood: the Pulse theme in red while Netflix is selected](docs/tordroid/look-pulse.webp) |
+| ![Sunset on your Home: the Ridgelines theme](docs/tordroid/look-ridgelines.webp) | ![A quiet city at night: the Stockholm theme](docs/tordroid/look-stockholm.webp) |
+
+<p align="center"><sub>Real pictures from a Xiaomi TV. App names and logos belong to their owners. They are not connected with this project.</sub></p>
 
 ## What this app does
 
@@ -46,8 +50,11 @@ working. It is made to stay quick on TVs with little memory too.
   0.15 seconds at most, down from 0.54. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
 - **Uninstall from Home.** Hold OK on a tile to remove an app that is not part of the TV's system.
 - **Your own line.** Write a name or a few words under the clock and pick an emoji, all on the TV.
-- **A theme that follows the day.** Morning, evening and night have their own drawing. 34 more themes are in
+- **Choose a theme on the TV.** Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. You see each one over
+  the whole screen before you take it. Pulse takes the colour of the app you are on. More themes are in
   [`themes/`](themes/README.md).
+- **Continue watching, if you want it.** One button at the top opens the films and series you started, Droid Stream first,
+  then the other apps that share their titles. The posters stand still. It is off until you switch it on.
 - **Updates by itself, or never online.** The Auto edition installs new releases. The Normal edition has no internet
   permission at all.
 - **Everything can be undone.** Setup turns apps off, never uninstalls them, and saves a list for the undo script.
@@ -77,11 +84,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.11.apk`, 857 KB | `f8092cfe3b1d6351076620cc204108769cef67eb908a39918ae2f2df9cd15982` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.11.apk`, 853 KB | `869a8e08e7e700909a0f09c46c527170016d16a6e7c9d43cd053b0b75d9ea9b9` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.12.apk`, 1258 KB | `aab3fdcb4cf9dd70045ae6c4c72111036aecbd14847ef8d5d4b44ee433d7660d` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.12.apk`, 1254 KB | `742c211475688cfdb04c056c6acbe90de1309800d52870b9a031664a5dc470ec` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.11). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>

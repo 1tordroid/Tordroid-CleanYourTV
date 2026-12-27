@@ -61,6 +61,8 @@ SHIPPED = {
     "android.permission.REQUEST_DELETE_PACKAGES",
     # The rocket in the top bar closes apps left in the background (Android 13 and older; 14 ignores it).
     "android.permission.KILL_BACKGROUND_PROCESSES",
+    # Continue watching reads the titles other apps share with home screens; asked for only when it is switched on.
+    "android.permission.READ_TV_LISTINGS",
 }
 
 # The shapes a network connection is opened with, in plain Java and in the libraries that wrap it. A

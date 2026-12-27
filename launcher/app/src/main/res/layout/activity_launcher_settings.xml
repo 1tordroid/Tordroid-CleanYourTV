@@ -177,6 +177,19 @@
             android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/filmsChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/films_help"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
             android:id="@+id/personalLineChoice"
             style="@style/SettingsRow"
             android:layout_marginTop="28dp"

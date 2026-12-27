@@ -378,6 +378,14 @@
                     android:nextFocusDown="@+id/grid" />
 
                 <TextView
+                    android:id="@+id/btnFilms"
+                    style="@style/TopButtonIcon"
+                    android:visibility="gone"
+                    android:contentDescription="@string/films_title"
+                    android:drawableStart="@drawable/ic_film"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
                     android:id="@+id/btnRocket"
                     style="@style/TopButtonIcon"
                     android:contentDescription="@string/rocket"

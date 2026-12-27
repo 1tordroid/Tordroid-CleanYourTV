@@ -2,8 +2,8 @@
 
 # Privacy policy
 
-Last updated: 26 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
-Auto editions, version 3.8.0-tordroid.11 and later. Terms of use: [TERMS.md](TERMS.md).
+Last updated: 27 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
+Auto editions, version 3.8.0-tordroid.12 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
 
@@ -12,7 +12,8 @@ Auto editions, version 3.8.0-tordroid.11 and later. Terms of use: [TERMS.md](TER
   DynamicAnimation).
 - Everything the app keeps stays on your TV. We, the developer, receive nothing from the app.
 - The **Normal edition** has no `INTERNET` permission, so it cannot connect to anything.
-- The **Auto edition** connects to GitHub, and only to update itself (see below).
+- The **Auto edition** connects to GitHub to update itself and, only if you switch on Continue watching, to the picture
+  servers of the titles in that row (see below).
 
 ## What the app keeps on the TV
 
@@ -20,6 +21,7 @@ Auto editions, version 3.8.0-tordroid.11 and later. Terms of use: [TERMS.md](TER
   an app from Home, and the rocket's times, in the app's private storage.
 - With the Home button helper on: a still picture of this app's own Home for each time of day, to cover the screen while
   Home opens. It is in the app's private storage, left out of backups, and shows only this app's Home.
+- If you took titles out of Continue watching, which ones, in the app's private storage.
 - The theme files (pictures and colours), in the app's folder `Android/data/com.tordroid.cleanyourtv/files`.
 
 To read the list of apps it shows as tiles, the app asks Android which apps are installed. That list is used on
@@ -36,8 +38,9 @@ everything it kept.
 | Run at start-up | Only so some TVs (Hisense) list the app as a launcher. Switched off in these builds; nothing runs at boot. |
 | Ask to uninstall an app | Only when you choose Uninstall in the menu of a tile. Android then asks you to confirm. |
 | Close background apps | For the rocket on Android 13 and older, to close the apps you chose. |
+| Read TV listings | Only for Continue watching, which is off until you switch it on; Android asks you then. The app reads the list of films and series other apps share with home screens, only while the row is open, and shows it on this TV. It is not sent anywhere. |
 | Yandex TV source | Only on Yandex TV OS, to open HDMI, AV and the tuner. Ignored on other TVs. |
-| `INTERNET`, install packages, update without asking (Auto edition only) | To download and install a newer version of itself. |
+| `INTERNET`, install packages, update without asking (Auto edition only) | To download and install a newer version of itself, and to show the posters in Continue watching. |
 
 The app also has these optional parts, each off until you turn it on yourself:
 
@@ -61,6 +64,14 @@ These are ordinary web requests. They carry no ID, account, list of apps or anyt
 Like any website, GitHub sees the TV's IP address and the request, under
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 To stop it, use the Normal edition, which installs over the Auto edition and keeps your settings.
+
+## Continue watching and its posters
+
+Continue watching is off until you switch it on in Launcher settings. An app that shares a title often gives its poster as
+a web address. The Auto edition then loads that picture from the address the app gave, over https, each time you open the
+row. The server that holds the picture sees the TV's IP address and which picture was asked for, as with any web page. The
+request carries no account, no ID and no list of what you watched. The Normal edition loads nothing from the web and shows
+the title without that picture. Anyone who can see the TV can see the row while it is open.
 
 ## The setup tools
 

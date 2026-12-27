@@ -114,7 +114,28 @@ final class ThemeStore {
         List<File> images = WallpaperRotation.images(new File(dir, WALLS));
         File single = new File(dir, Config.WALLPAPER_NAME);
         if (single.isFile()) images = java.util.Collections.singletonList(single);
+        for (File image : images) if (image.getName().equals(mood + ".jpg")) return new FileInputStream(image);
         return images.isEmpty() ? null : new FileInputStream(images.get(0));
+    }
+
+    /** The still birds of this time of day's picture, as Home draws them (LiveArt), or null. Slow: off the main thread. */
+    static LiveArt.Scene birds(Context ctx, String id, String mood, int width, int height) {
+        boolean mineInUse = MINE.equals(id) && MINE.equals(current(ctx));
+        File config = new File(mineInUse ? Config.dir(ctx) : mine(ctx), Config.FILE_NAME);
+        JSONObject json = parse(MINE.equals(id) ? file(config) : asset(ctx.getAssets(), base(id) + Config.FILE_NAME));
+        JSONObject art = json == null ? null : json.optJSONObject("live_art");
+        if (art == null || !art.has(mood + ".jpg")) return null;
+        File copy = new File(ctx.getCacheDir(), "theme_preview/" + mood + ".jpg");
+        try {
+            InputStream picture = picture(ctx, id, mood);
+            if (picture == null) return null;
+            write(picture, copy);
+            return LiveArt.prepare(copy, art.toString(), width, height);
+        } catch (IOException e) {
+            return null;
+        } finally {
+            copy.delete();
+        }
     }
 
     /**

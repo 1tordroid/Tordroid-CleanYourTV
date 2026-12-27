@@ -131,6 +131,29 @@ The drawings are still pictures: the sun and four birds in the morning and eveni
 always a small bird on the heart at the end of the line.
 In **Launcher settings** you can change **Apps per row** (4 to 7), the **Wallpaper** and the **Clock**.
 
+### Choose a theme on the TV
+
+Open **Launcher settings** (hold OK on the gear) and choose **Theme** at the top. Left and Right show each theme over the
+whole screen, OK takes it, Back keeps the one you have.
+
+- **Family**: a family drawn in lines, for the morning, the evening and the night.
+- **Pulse**: the screen takes the colour of the app you are on, with a heartbeat running through it.
+- **Ridgelines** and **Stockholm**: mountains, or a city across the water, with a picture for each part of the day.
+- **Tidal**: soft teal light on black.
+
+A theme you put on the TV from a computer stays in the list as **Your theme**. Only the look changes: the order of your
+apps, Live TV and the buttons of the remote stay as they are.
+
+### Continue watching
+
+Launcher settings, **Continue watching**: off from the start. Switch it on and allow it when Android asks. A new button at
+the top of Home then opens a row with the films and series you started, those of Droid Stream first, then those of your
+other apps. OK opens the title in its app. Hold OK to take it out of the row.
+
+- An app shows there only if it shares its titles with home screens. Not every app does.
+- Everyone in the room can see the row while it is open.
+- Posters from the web show in the Auto edition. The Normal edition has no internet permission and shows the titles.
+
 ### Close apps with the rocket
 
 1. On Home press Up and open the rocket in the top bar. It shows the free memory and the apps you opened from Home lately.

@@ -109,11 +109,17 @@ public final class Updater {
         return url != null && url.startsWith(DOWNLOADS) && !url.contains("..") && !url.contains("@");
     }
 
+    /** A film poster for Continue watching: https only, no sign-in data, no larger than max. */
+    static byte[] poster(String url, int max) throws IOException {
+        if (!url.startsWith("https://") || url.contains("@")) throw new IOException("not a plain https address");
+        return get(url, max);
+    }
+
     private static byte[] get(String url, int max) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15_000);
         c.setReadTimeout(30_000);
-        c.setRequestProperty("User-Agent", "Tordroid-CleanYourTV-updater");
+        c.setRequestProperty("User-Agent", "Tordroid-CleanYourTV");
         c.setRequestProperty("Accept", "application/vnd.github+json, application/octet-stream, */*");
         try {
             // Release downloads redirect to GitHub's file host; HttpURLConnection follows https-to-https redirects.

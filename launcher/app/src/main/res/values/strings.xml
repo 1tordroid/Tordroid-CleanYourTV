@@ -193,6 +193,14 @@
     <string name="redirect_card_later" translatable="false">Not now</string>
     <string name="home_redirect_settings" translatable="false">Home button helper</string>
     <string name="home_redirect_settings_help" translatable="false">On Google TV, lets the Home button open this home screen. Opens Settings &gt; Accessibility.</string>
+    <string name="films_title" translatable="false">Continue watching</string>
+    <string name="films_state" translatable="false">Continue watching: %1$s</string>
+    <string name="films_help" translatable="false">A button at the top of Home shows the films and series you started, from Droid Stream first and then from your other apps. Everyone in the room can see them.</string>
+    <string name="films_loading" translatable="false">One moment\u2026</string>
+    <string name="films_none" translatable="false">Nothing here yet. Films and series appear after you start one in an app that shares them with Home.</string>
+    <string name="films_remove" translatable="false">Take it out</string>
+    <string name="films_remove_ask" translatable="false">Take this title out of Continue watching? The app itself keeps your place.</string>
+    <string name="films_not_allowed" translatable="false">Without this permission Home cannot see what you were watching.</string>
     <string name="themes" translatable="false">Themes</string>
     <string name="theme_state" translatable="false">Theme: %1$s</string>
     <string name="theme_in_use" translatable="false">In use now</string>
@@ -244,8 +252,5 @@
     <string name="first_run_start" translatable="false">Start</string>
     <string name="first_run_settings" translatable="false">Setup guide</string>
     <string name="first_run_settings_help" translatable="false">The first-start steps again: the Home button helper, Home and the theme, your own line.</string>
-    <string name="credits" translatable="false">Tordroid — https://tordroid.com
-GitHub: https://github.com/1tordroid (this fork: 1tordroid/Tordroid-CleanYourTV)
-CleanYourTV by Gathin — github.com/Gathin23/cleanyourtv — MIT licence
-Support and releases: Telegram — t.me/TordroidCleanYourTV</string>
+    <string name="credits" translatable="false">Made by Tordroid: tordroid.com\nAn unofficial, independent fork of CleanYourTV by Gathin (MIT licence), with thanks: github.com/Gathin23/cleanyourtv\nCode and releases: github.com/1tordroid/Tordroid-CleanYourTV\nSupport on Telegram: t.me/TordroidCleanYourTV</string>
 </resources>

@@ -4,6 +4,36 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.12 (2026-12-27): choose a theme on the TV, and pick up a film where you left it
+
+Normal and Auto editions: the same app, signing key and version code (28), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.12).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.12.apk` | 1,283,957 | `742c211475688cfdb04c056c6acbe90de1309800d52870b9a031664a5dc470ec` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.12.apk` | 1,288,109 | `aab3fdcb4cf9dd70045ae6c4c72111036aecbd14847ef8d5d4b44ee433d7660d` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.5.apk` | 41,771 | `e65cfc27fb25d04d43609a18ecd9871a404ac01a248b0bb2a5464f1414e2afbc` |
+
+**New:**
+- Themes on the TV: Launcher settings, Theme. Left and Right show each one over the whole screen, OK takes it. Until now
+  a theme needed a computer. Your own theme stays in the list, and your apps, Live TV and buttons stay as they are.
+- Pulse, a new theme: the screen takes the colour of the app you are on, with a heartbeat running through it.
+- Ridgelines, Stockholm and Tidal come with the app, next to the family theme, which is still the first one you see.
+- Continue watching: a button at the top of Home opens a row with the films and series you started, Droid Stream first,
+  then the other apps that share their titles with home screens. OK opens the title in its app, holding OK takes it out.
+  Off until you switch it on. Posters from the web show in the Auto edition.
+
+**Better:**
+- While Home opens, the picture that covers Google TV's home is of the theme you chose, from the first moment.
+- The new parts use no memory worth naming while they are closed: on a Xiaomi TV X Pro 43 this version and the last one
+  measured the same.
+
+**Fixed:**
+- The rocket no longer hides an app when the TV's clock was wrong for a while.
+- The page about the Home button helper now says that it also presses Force stop for the rocket.
+
 ## v3.8.0-tordroid.11 (2026-12-26): fast on TVs with little memory, and a rocket that closes apps
 
 Normal and Auto editions: the same app, signing key and version code (27), so either installs over the other and over

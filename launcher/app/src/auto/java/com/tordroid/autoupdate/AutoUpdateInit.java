@@ -24,6 +24,7 @@ public final class AutoUpdateInit extends ContentProvider {
 
     @Override
     public boolean onCreate() {
+        com.gathin.tvhome.FilmRow.net = Updater::poster;
         Application app = (Application) getContext().getApplicationContext();
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override

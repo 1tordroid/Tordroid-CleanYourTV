@@ -42,6 +42,10 @@ public final class ThemesActivity extends Activity {
     private float density;
     private String inUse, mood, shown;
     private ImageView back;
+    /** What Home draws over a theme's picture. */
+    private LiveArt birds;
+    /** The owner's words, shown on every theme but Pulse, whose app name stands there; null when there are none. */
+    private View line;
     private TextView name, about, keep;
     private boolean applying;
 
@@ -63,10 +67,23 @@ public final class ThemesActivity extends Activity {
         back = new ImageView(this);
         back.setScaleType(ImageView.ScaleType.CENTER_CROP);
         root.addView(back);
+        birds = new LiveArt(this);
+        root.addView(birds);
         View shade = new View(this);
         shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
                 new int[]{0xF50B0A0C, 0xC00B0A0C, 0x300B0A0C, 0x500B0A0C}));
         root.addView(shade);
+
+        Config cfg = Config.load(this);
+        if (PersonalLine.shows(cfg.personalLineOn, cfg.personalLineText, cfg.personalLineEmoji)) {
+            line = MainActivity.buildPersonalLineView(this, PersonalLine.compose(cfg.personalLineText, cfg.personalLineEmoji),
+                    PersonalLine.emojiStart(cfg.personalLineText, cfg.personalLineEmoji), density);
+            FrameLayout.LayoutParams under = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+            under.setMarginStart(dp(57));
+            under.topMargin = dp(100);
+            root.addView(line, under);
+        }
 
         LinearLayout text = new LinearLayout(this);
         text.setOrientation(LinearLayout.VERTICAL);
@@ -156,6 +173,7 @@ public final class ThemesActivity extends Activity {
 
     private void show(String id) {
         shown = id;
+        if (line != null) line.setVisibility("pulse".equals(id) ? View.GONE : View.VISIBLE);
         name.setText(title(id));
         about.setText(about(id));
         keep.setText(id.equals(inUse) ? getString(R.string.theme_keys_same)
@@ -163,8 +181,11 @@ public final class ThemesActivity extends Activity {
         worker.execute(() -> {
             if (!id.equals(shown)) return;   // the focus has moved on
             Bitmap full = picture(id, 1);
+            LiveArt.Scene scene = ThemeStore.birds(this, id, mood, getResources().getDisplayMetrics().widthPixels,
+                    getResources().getDisplayMetrics().heightPixels);
             runOnUiThread(() -> {
                 if (!id.equals(shown) || isDestroyed()) return;
+                birds.show(scene);
                 back.setImageBitmap(full);
             });
         });

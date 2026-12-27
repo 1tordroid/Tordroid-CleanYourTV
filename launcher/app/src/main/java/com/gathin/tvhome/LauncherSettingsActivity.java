@@ -36,6 +36,7 @@ public final class LauncherSettingsActivity extends Activity {
     private final TextView[] clockChoices = new TextView[CLOCK_FORMATS.length];
     private TextView wallpaperChoice;
     private TextView liteChoice;
+    private TextView filmsChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
     private TextView followThemeChoice;
@@ -182,6 +183,16 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        filmsChoice = findViewById(R.id.filmsChoice);
+        filmsChoice.setOnClickListener(v -> {
+            if (FilmRow.on(this)) FilmRow.set(this, false);
+            else if (FilmRow.allowed(this)) FilmRow.set(this, true);
+            else {
+                requestPermissions(new String[] {FilmRow.PERMISSION}, 1);
+                return;
+            }
+            refresh();
+        });
         // Tordroid-CleanYourTV: the owner's line under the clock, and the Home button helper.
         findViewById(R.id.personalLineChoice).setOnClickListener(v ->
                 open(new Intent(this, PersonalLineActivity.class)));
@@ -194,6 +205,14 @@ public final class LauncherSettingsActivity extends Activity {
         refresh();
         if (config.launcherSettingsButton) reorderChoice.requestFocus();
         else columnChoices[Math.max(0, Math.min(columns - 4, 3))].requestFocus();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        FilmRow.set(this, FilmRow.allowed(this));
+        if (!FilmRow.allowed(this)) Toast.makeText(this, R.string.films_not_allowed, Toast.LENGTH_LONG).show();
+        refresh();
     }
 
     private void reverseRow(TextView[] views) {
@@ -327,6 +346,7 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < clockChoices.length; i++) {
             clockChoices[i].setSelected(CLOCK_FORMATS[i].equals(clockFormat));
         }
+        filmsChoice.setText(getString(R.string.films_state, getString(FilmRow.on(this) ? R.string.on : R.string.off)));
         liteChoice.setText(getString(R.string.lite_mode_state,
                 getString(Config.lite(choices) ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,

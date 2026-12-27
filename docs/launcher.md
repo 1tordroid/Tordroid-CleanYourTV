@@ -92,6 +92,8 @@ The launcher's own page has these rows, top to bottom:
 - **Wallpaper**: one picture from the theme's collection (or its `wallpaper.jpg`), **None**, or **Theme
   default**. A pick holds that picture and stops the rotation until you choose Theme default, press
   Follow theme, or push the theme again.
+- **Theme**: Family, Pulse, Ridgelines, Stockholm or Tidal, each shown over the whole screen before you take it. A theme you pushed from a computer stays in the list as "Your theme". Only the look changes.
+- **Continue watching** off (the default) or on: a button at the top of Home opens a row with the films and series you started, Droid Stream's first, then those of the other apps that share them with home screens. The posters stand still. Hold OK on a title to take it out. Posters from the web show in the Auto edition only; the normal edition shows the titles.
 - **Lite mode** on (the default) or off: it leaves out the advanced effects and 32-bit wallpapers. Switching Advanced effects on switches it off.
 - **Animations** on or off, and **Advanced effects** (tile lift, icon zoom and smooth ambient-colour
   transitions; they may use more memory) once animations are on.
