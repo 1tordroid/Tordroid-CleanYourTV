@@ -268,6 +268,11 @@ This fork stays MIT-licensed ([LICENSE](LICENSE)); the family theme's drawings a
 <sub>Tordroid CleanYourTV - maintained by Tordroid ([tordroid.com](https://tordroid.com) · [github.com/1tordroid](https://github.com/1tordroid)) · based on [CleanYourTV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT). Everything below is upstream CleanYourTV's README by Gathin, kept as upstream has it; the rows this fork adds are marked "Tordroid-CleanYourTV".</sub>
 
 <p align="center">
+  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/by-tordroid.png" width="100%" alt="Tordroid CleanYourTV: our version, built on Gathin's CleanYourTV. Questions? Ask us on t.me/TordroidCleanYourTV or see cleanyourtv.tordroid.com."></a>
+  <br><sub>From here on: the original CleanYourTV by Gathin. The banner, the numbers and the press below are about their project.</sub>
+</p>
+
+<p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
 </p>
 
