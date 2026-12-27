@@ -219,7 +219,7 @@ out and prints the lists that mention your model, with the command for each.
 
 Does a button on your remote open an app you never use? Give it a better job.
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
-separate app of about 41 KB for Android TV 7.0 or later, and it is in the same
+separate app of about 69 KB for Android TV 7.0 or later, and it is in the same
 [release](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest).
 
 ## Help and guides
