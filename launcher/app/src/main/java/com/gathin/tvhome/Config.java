@@ -149,6 +149,8 @@ final class Config {
     String personalLineEmoji = "";
     /** Theme "live_art" as JSON text: still birds over a line-art wallpaper, per picture (LiveArt); empty is none. */
     String liveArt = "";
+    /** Tordroid-CleanYourTV: a heartbeat line in the focused app's colour over the glow (a theme's pulse_line). */
+    boolean pulseLine;
     /** Set by load: the theme asks for a wallpaper but none could be read then (see wallpaperArrived). */
     boolean wallpaperMissing;
     /** Set by load: the theme folder could not be read, so this came from the app's own copies (ThemeCopy). */
@@ -842,6 +844,7 @@ final class Config {
                 settingsKeyClearTask, powerMenuViaSettings, settingsButtonPanel);
         loaded.personalLineOn = lineOn;
         loaded.liveArt = liveArtJson;
+        loaded.pulseLine = json != null && bool(json, "pulse_line", false);
         loaded.personalLineText = PersonalLine.clean(lineText);
         loaded.personalLineEmoji = PersonalLine.cleanEmoji(lineEmoji);
         loaded.wallpaperChoice = wallpaperChoice;

@@ -131,6 +131,12 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
+        <!-- Tordroid-CleanYourTV: the bundled themes (Launcher settings > Theme). -->
+        <activity
+            android:name=".ThemesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape" />
         <!-- Tordroid-CleanYourTV: the guided first run (Launcher settings > Setup guide). -->
         <activity
             android:name=".FirstRunActivity"

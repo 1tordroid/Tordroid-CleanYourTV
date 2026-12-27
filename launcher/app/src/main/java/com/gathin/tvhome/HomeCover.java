@@ -125,6 +125,12 @@ final class HomeCover {
         return day.contains("sunrise") ? WallpaperMood.timeOfDay(minute(), day.getInt("sunrise", 0), day.getInt("sunset", 0)) : "";
     }
 
+    /** morning, evening or night, by the day of the theme in use, else by the usual hours. */
+    static String moodNow(Context ctx) {
+        String mood = mood(ctx);
+        return mood.isEmpty() ? WallpaperMood.timeOfDay(minute(), 7 * 60, 18 * 60 + 30) : mood;
+    }
+
     private static int minute() {
         java.time.LocalTime now = java.time.LocalTime.now();
         return now.getHour() * 60 + now.getMinute();
@@ -148,6 +154,12 @@ final class HomeCover {
         file(ctx, "").delete();
         for (String mood : WallpaperMood.ALL) file(ctx, mood).delete();
         homeRebuilt();
+    }
+
+    /** A theme was chosen on the TV: its own picture covers Google TV's home until Home was seen in it. Null: none. */
+    static void themeChosen(Context ctx, Bitmap preview) {
+        forget(ctx);
+        picture = preview;
     }
 
     /** Home was built anew: take it, and its copy, again. */

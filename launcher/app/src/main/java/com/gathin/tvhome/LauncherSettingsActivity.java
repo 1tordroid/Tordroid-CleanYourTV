@@ -124,6 +124,12 @@ public final class LauncherSettingsActivity extends Activity {
             reverseRow(dockChoices);
             reverseRow(clockChoices);
         }
+        TextView themeChoice = findViewById(R.id.themeChoice);
+        if (ThemeStore.available(this)) {
+            themeChoice.setVisibility(View.VISIBLE);
+            themeChoice.setText(getString(R.string.theme_state, getString(ThemesActivity.title(ThemeStore.current(this)))));
+            themeChoice.setOnClickListener(v -> open(new Intent(this, ThemesActivity.class)));
+        }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
         liteChoice = findViewById(R.id.liteChoice);

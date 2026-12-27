@@ -234,6 +234,12 @@ public final class HomeRedirectService extends AccessibilityService {
         return true;
     }
 
+    /** Another theme was chosen: its picture (HomeCover) stays in front until Home is built in it. */
+    static void coverForTheme() {
+        HomeRedirectService service = running;
+        if (service != null) service.showCover();
+    }
+
     private void redirectNow() {
         handler.removeCallbacks(redirect);
         lastRedirectUptime = SystemClock.uptimeMillis();

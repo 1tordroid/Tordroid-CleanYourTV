@@ -1,0 +1,19 @@
+{
+  "theme_id": "tidal",
+  "columns": 5,
+  "dock_title": false,
+  "dock_glass": true,
+  "dock_even_padding": true,
+  "ambient_glow": false,
+  "app_glow": false,
+  "icon_only_buttons": true,
+  "icon_only_inputs": true,
+  "clock_wallpaper": true,
+  "tile_menu": true,
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 60,
+  "wallpaper_order": "sequential",
+  "background_color": "#000000",
+  "dock_opacity": 30,
+  "wallpaper_dim": 20
+}

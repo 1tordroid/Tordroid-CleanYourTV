@@ -193,6 +193,29 @@
     <string name="redirect_card_later" translatable="false">Not now</string>
     <string name="home_redirect_settings" translatable="false">Home button helper</string>
     <string name="home_redirect_settings_help" translatable="false">On Google TV, lets the Home button open this home screen. Opens Settings &gt; Accessibility.</string>
+    <string name="themes" translatable="false">Themes</string>
+    <string name="theme_state" translatable="false">Theme: %1$s</string>
+    <string name="theme_in_use" translatable="false">In use now</string>
+    <string name="theme_keys" translatable="false">OK: use this theme.   Back: keep %1$s</string>
+    <string name="theme_keys_same" translatable="false">In use now</string>
+    <string name="theme_failed" translatable="false">The theme could not be changed. Please try again.</string>
+    <string name="theme_family" translatable="false">Family</string>
+    <string name="theme_pulse" translatable="false">Pulse</string>
+    <string name="theme_ridgelines" translatable="false">Ridgelines</string>
+    <string name="theme_stockholm" translatable="false">Stockholm</string>
+    <string name="theme_tidal" translatable="false">Tidal</string>
+    <string name="theme_mine" translatable="false">Your theme</string>
+    <string name="theme_family_note" translatable="false">A drawing in lines</string>
+    <string name="theme_pulse_note" translatable="false">Takes each app\'s colour</string>
+    <string name="theme_day_note" translatable="false">Morning, evening, night</string>
+    <string name="theme_tidal_note" translatable="false">Soft and dark</string>
+    <string name="theme_mine_note" translatable="false">From your computer</string>
+    <string name="theme_family_about" translatable="false">A family drawn in one line. The drawing changes with the time of day.</string>
+    <string name="theme_pulse_about" translatable="false">The screen takes the colour of the app you are on, with a heartbeat running through it.</string>
+    <string name="theme_ridgelines_about" translatable="false">Mountains in layers of colour. The light changes with the time of day.</string>
+    <string name="theme_stockholm_about" translatable="false">A city across the water, in the morning, in the evening and at night.</string>
+    <string name="theme_tidal_about" translatable="false">Soft teal light on black. One quiet picture, all day.</string>
+    <string name="theme_mine_about" translatable="false">The theme you put on this TV yourself.</string>
     <string name="personal_line_settings" translatable="false">Edit my line</string>
     <string name="personal_line_settings_help" translatable="false">Your own words under the clock, with an emoji.</string>
     <string name="personal_line_hint" translatable="false">Type your line (up to 40 characters)</string>
