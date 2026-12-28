@@ -67,10 +67,9 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 - **A rocket that closes apps.** It lists the apps you opened lately and closes one or all of them, so the app you are
   watching gets the memory. It can also close them some hours after you leave them, with its own time for each app.
 - **Made for TVs with little memory.** Lite mode is on from the start, and Home comes back quickly from an app. Tested on
-  a Xiaomi TV with 2 GB and on an emulator with 1 GB. On that emulator, version .12
-  returned to Home in less than 0.07 seconds every time; the version before the speed work needed up to 0.54.
-  Also tried on an Android 13 TV emulator: Home and the rocket's menu work. On Android 13 and
-  older, an app you have just used can stay in memory after Close all. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
+  a Xiaomi TV with 2 GB. Tested on emulators too: a TV with 1 GB of memory, and Android TV 13 (Home and the rocket's menu).
+  With 1 GB, version .12 returned to Home in less than 0.07 seconds every time; the version before the speed work
+  needed up to 0.54. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
 - **Uninstall from Home.** Hold OK on a tile to remove an app that is not part of the TV's system.
 - **Your own line.** Write a name or a few words under the clock and pick an emoji, all on the TV.
 - **Choose a theme on the TV.** Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. You see each one over
