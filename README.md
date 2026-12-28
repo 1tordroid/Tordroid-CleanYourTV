@@ -93,8 +93,10 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 | ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
 | **Write your own line** | **Five looks, chosen on the TV** |
 | ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
-| **Hold OK on a tile** | **HDMI, one press away** |
-| ![Hold OK on a tile: Replace with another app, Move, App info, Uninstall](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
+| **Make a tile your own** | **HDMI, one press away** |
+| ![Make a tile your own: hold OK on an app to rename it or change its picture; the first tile shows an own picture](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
+
+<p align="center"><img src="docs/tordroid/feat-buttons.webp" width="820" alt="A new job for a button: hold OK on the gear, choose Remote buttons, then pick what the button opens instead, here Droid Stream Live TV"></p>
 
 </details>
 
