@@ -53,7 +53,7 @@ Android TV มีช่องทางดีบักเหมือนมือ
 | **คอมพิวเตอร์ แต่ไม่มีผู้ช่วยเขียนโค้ด** | ทำสามขั้นตอนเองได้ คำสั่งอยู่ในหัวข้อ "ทำด้วยตัวเอง" |
 | **มือถือหรือแล็ปท็อป ไม่มีผู้ช่วยเขียนโค้ด** | เลือกหนึ่งใน [แอปจากชุมชน](https://cleanyour.tv/app) เป็นแอปฟรีโอเพนซอร์สที่สร้างบนรายการของโปรเจกต์นี้ โดยนักพัฒนาอิสระ |
 
-สามขั้นตอนด้านล่างเขียนสำหรับผู้ช่วยเขียนโค้ด คอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกับทีวี มีเชลล์ใช้งานได้ และมี Python 3, JDK เวอร์ชัน 17 ถึง 22 และ Android SDK platform 34 พร้อม build-tools 34 (ผู้ช่วยจะบิลด์ลอนเชอร์บนเครื่องนี้) ถ้าไม่ใช้ผู้ช่วย หัวข้อ "ทำด้วยตัวเอง" คืองานเดียวกันที่คุณรันเอง และมีคำสั่งติดตั้งครบ
+สามขั้นตอนด้านล่างเขียนสำหรับผู้ช่วยเขียนโค้ด คอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกับทีวี มีเชลล์ใช้งานได้ และมี Python 3, JDK เวอร์ชัน 17 ถึง 22 และ Android SDK platform 37 พร้อม build-tools 34 (ผู้ช่วยจะบิลด์ลอนเชอร์บนเครื่องนี้) ถ้าไม่ใช้ผู้ช่วย หัวข้อ "ทำด้วยตัวเอง" คืองานเดียวกันที่คุณรันเอง และมีคำสั่งติดตั้งครบ
 
 ใช้ตัวไหนก็ได้: Claude Code (บน [0G Private Computer](https://pc.0g.ai/?utm_source=cleanyourtv&utm_medium=github&utm_campaign=readme) หรือ [แพ็กเกจของ Anthropic](https://claude.com/pricing)), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Antigravity CLI](https://antigravity.google/product/antigravity-cli) หรือ [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 
@@ -118,7 +118,7 @@ Android TV มีช่องทางดีบักเหมือนมือ
 | สิ่งที่ต้องมี | ใช้ทำอะไร |
 |---|---|
 | **Python 3** (3.x ใดก็ได้) | เครื่องมือต่างๆ คำสั่ง venv ด้านล่างติดตั้งสิ่งที่เครื่องมือ import ให้ |
-| **JDK 17 ถึง 22** (JDK เต็มรูปแบบที่มี `jlink`) และ **Android SDK platform 34** พร้อม **build-tools 34.0.0 หรือ 34.x ที่ใหม่กว่า** | บิลด์ลอนเชอร์ JDK 23 ขึ้นไปทำให้ Gradle 8.9 ใช้ไม่ได้ Gradle อ่าน platform 34 เท่านั้น platform ที่ใหม่กว่าใช้แทนไม่ได้ บน macOS ถ้ายังไม่มีสิ่งเหล่านี้: `brew install openjdk@17 android-commandlinetools` แล้ว `sdkmanager "platforms;android-34" "build-tools;34.0.0"` บน Linux สคริปต์ติดตั้งจะมองหาใน `~/Android/Sdk` และหา `java` ใน PATH ของคุณ |
+| **JDK 17 ถึง 22** (JDK เต็มรูปแบบที่มี `jlink`) และ **Android SDK platform 37** พร้อม **build-tools 34.0.0 หรือ 34.x ที่ใหม่กว่า** | บิลด์ลอนเชอร์ JDK 23 ขึ้นไปทำให้ Gradle 8.9 ใช้ไม่ได้ Gradle อ่าน platform 37 เท่านั้น platform ที่ใหม่กว่าใช้แทนไม่ได้ บน macOS ถ้ายังไม่มีสิ่งเหล่านี้: `brew install openjdk@17 android-commandlinetools` แล้ว `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"` บน Linux สคริปต์ติดตั้งจะมองหาใน `~/Android/Sdk` และหา `java` ใน PATH ของคุณ |
 
 `tools/tv.py` คุยกับ ADB ผ่านเครือข่ายที่พอร์ต 5555 ถ้าพอร์ตนั้นยังปิดอยู่ และทีวีมี Wireless debugging พร้อมรหัสจับคู่ (Chromecast with Google TV และ Google TV Streamer มี) ให้จับคู่หนึ่งครั้งด้วย `adb` ตัวมาตรฐาน จากนั้นเลือกอย่างใดอย่างหนึ่ง: รัน `adb tcpip 5555` เพื่อเปิดพอร์ต ซึ่งมักอยู่ได้จนกว่าทีวีจะรีบูต หรือจะคงให้ปิดไว้ก็ได้ โดยชี้ `TV_ADB_BINARY` ไปที่ `adb` ตัวเดียวกัน และชี้ `TV_HOST` ไปที่พอร์ตที่หน้า Wireless debugging แสดง เครื่องมือจะเข้าถึงทีวีผ่านการเชื่อมต่อที่จับคู่ไว้ โดยไม่มีอะไรฟังที่พอร์ต 5555 ([tools/native-adb.md](tools/native-adb.md)) [การแก้ปัญหา](docs/TROUBLESHOOTING.md#connecting) มีทั้งสองวิธีพร้อมขั้นตอนจับคู่
 
@@ -164,7 +164,7 @@ tools/venv/bin/python -I tools/wallpaper_prep.py ~/Pictures/trip mytheme/wallpap
 <details>
 <summary><b>Windows (PowerShell)</b></summary>
 
-ทุกสคริปต์มีฉบับ PowerShell อยู่ข้างกัน ติดตั้ง Python 3 และ JDK 17 ถึง 22 และใน SDK Manager ให้เพิ่ม platform 34 และ build-tools 34 (34.0.0 หรือ 34.x ที่ใหม่กว่า) สคริปต์ใช้ `JAVA_HOME` เมื่อชี้ไปที่ JDK ในช่วงนั้น มิฉะนั้นใช้ JDK ที่มากับ Android Studio เมื่ออยู่ในช่วงเดียวกัน:
+ทุกสคริปต์มีฉบับ PowerShell อยู่ข้างกัน ติดตั้ง Python 3 และ JDK 17 ถึง 22 และใน SDK Manager ให้เพิ่ม platform 37 และ build-tools 34 (34.0.0 หรือ 34.x ที่ใหม่กว่า) สคริปต์ใช้ `JAVA_HOME` เมื่อชี้ไปที่ JDK ในช่วงนั้น มิฉะนั้นใช้ JDK ที่มากับ Android Studio เมื่ออยู่ในช่วงเดียวกัน:
 
 ```powershell
 python -m venv tools\venv; tools\venv\Scripts\python.exe -m pip install -r tools\requirements.txt

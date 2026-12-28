@@ -180,12 +180,12 @@ trước khi tắt; `tools/disable.sh` không tạo bản sao lưu đó.
 
 ### 3. Build và cài launcher
 
-Launcher viết bằng Java và AndroidX RecyclerView, tên gói `com.gathin.tvhome`. Cần JDK 17, Android SDK Platform 34 và
+Launcher viết bằng Java và AndroidX RecyclerView, tên gói `com.gathin.tvhome`. Cần JDK 17, Android SDK Platform 37 và
 Build Tools 34.0.0. Trên macOS:
 
 ```bash
 brew install openjdk@17 android-commandlinetools
-sdkmanager "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platforms;android-37.0" "build-tools;34.0.0"
 ```
 
 Trên Linux, script cài đặt tìm SDK ở `~/Android/Sdk` và Java trong `PATH`. Chuẩn bị xong thì chạy:

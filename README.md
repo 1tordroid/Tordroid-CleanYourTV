@@ -366,7 +366,7 @@ before touching anything you might use.
 | **A phone or laptop, no coding assistant** | Pick one of the [community apps](https://cleanyour.tv/app): free, open-source apps built on these TV lists by independent developers. |
 
 The three steps below are written for a coding assistant: the computer needs to be on the same Wi-Fi as
-the TV, with a shell on it, plus Python 3, a JDK from 17 through 22, and Android SDK platform 34
+the TV, with a shell on it, plus Python 3, a JDK from 17 through 22, and Android SDK platform 37
 with build-tools 34 (the assistant builds the launcher there).
 Without an assistant, [Doing it by hand](#doing-it-by-hand)
 is the same job, run by you, and it has the install commands.
@@ -469,7 +469,7 @@ Everything the assistant does, you can run yourself. Two things have to be on th
 | You need | For |
 |---|---|
 | **Python 3** (any 3.x) | The tools. The venv command below installs what they import. |
-| **JDK 17 through 22** (a full JDK, including `jlink`) and **Android SDK platform 34** with **build-tools 34.0.0 or any newer 34.x** | Building the launcher. JDK 23 and newer stops Gradle 8.9. Platform 34 is the one the build reads; a newer platform does not replace it. On macOS, when none of these is installed: `brew install openjdk@17 android-commandlinetools`, then `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. On Linux the install script looks in `~/Android/Sdk` and for `java` on your PATH. |
+| **JDK 17 through 22** (a full JDK, including `jlink`) and **Android SDK platform 37** with **build-tools 34.0.0 or any newer 34.x** | Building the launcher. The install script uses a JDK from this range. Platform 37 is the one the build reads; a newer platform does not replace it. On macOS, when none of these is installed: `brew install openjdk@17 android-commandlinetools`, then `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. On Linux the install script looks in `~/Android/Sdk` and for `java` on your PATH. |
 
 `tools/tv.py` talks to network ADB on port 5555. If that port stays closed and the TV offers
 Wireless debugging with a pairing code (the Chromecast with Google TV and the Google TV Streamer
@@ -527,7 +527,7 @@ the repository: list paths are relative to the directory you run from, and absol
 <summary><b>Windows (PowerShell)</b></summary>
 
 Every script has a PowerShell twin next to it. Install Python 3 and a JDK from 17 through 22, and
-in the SDK Manager add platform 34 and build-tools 34 (34.0.0 or any newer 34.x). The script uses
+in the SDK Manager add platform 37 and build-tools 34 (34.0.0 or any newer 34.x). The script uses
 `JAVA_HOME` when it points at a JDK in that range, and otherwise Android Studio's bundled JDK when
 that JDK is in the same range:
 

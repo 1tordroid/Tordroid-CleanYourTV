@@ -204,14 +204,14 @@ app e impostazioni, fallo tu prima di disattivare: `tools/disable.sh` non lo cre
 ### 3. Compilare e installare il launcher
 
 Il launcher è scritto in Java con AndroidX RecyclerView, nome del pacchetto `com.gathin.tvhome`. Servono un JDK
-da 17 a 22 (completo, con `jlink`; dal JDK 23 in poi Gradle 8.9 si ferma), Android SDK Platform 34 e Build Tools 34.0.0 o una
+da 17 a 22 (completo, con `jlink`; dal JDK 23 in poi Gradle 8.9 si ferma), Android SDK Platform 37 e Build Tools 34.0.0 o una
 34.x più recente. Se preferisci non installare nulla a parte Docker, [`tools/docker-build.sh`](tools/docker-build.sh)
 compila il launcher in un contenitore: poi lo installi con `SKIP_BUILD=1` (guida in inglese:
 [tools/docker-build.md](tools/docker-build.md)). Su macOS:
 
 ```bash
 brew install openjdk@17 android-commandlinetools
-sdkmanager "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platforms;android-37.0" "build-tools;34.0.0"
 ```
 
 Su Linux lo script di installazione cerca l'SDK in `~/Android/Sdk` e Java nel `PATH`. Quando è tutto pronto:

@@ -88,7 +88,7 @@ oʻzi topishni va siz ishlatishingiz mumkin boʻlgan narsaga tegishdan oldin so�
 
 Quyidagi uch qadam kodlash yordamchisi uchun yozilgan: kompyuter televizor bilan bir xil Wi-Fi da boʻlishi,
 unda shell, Python 3, 17 dan 22 gacha JDK va build-tools 34 bilan Android SDK
-platform 34 boʻlishi kerak (yordamchi launcherni shu yerda yigʻadi).
+platform 37 boʻlishi kerak (yordamchi launcherni shu yerda yigʻadi).
 Yordamchisiz [Qoʻlda bajarish](#qoʻlda-bajarish) xuddi shu ish, faqat siz bajarasiz; oʻrnatish
 buyruqlari ham shu yerda.
 
@@ -162,7 +162,7 @@ Yordamchi qilgan hamma narsani oʻzingiz ham bajarishingiz mumkin. Avval kompyut
 | Kerak | Nima uchun |
 |---|---|
 | **Python 3** (har qanday 3.x) | Vositalar. Quyidagi venv buyrugʻi ular import qiladigan hamma narsani oʻrnatadi. |
-| **JDK 17 dan 22 gacha** (`jlink` ni oʻz ichiga olgan toʻliq JDK) va **build-tools 34.0.0 yoki undan yangiroq har qanday 34.x** bilan **Android SDK platform 34** | Launcherni yigʻish. JDK 23 va undan keyingisi Gradle 8.9 ni toʻxtatadi. Yigʻish oʻqiydigan platforma 34; yangiroq platforma uning oʻrnini bosmaydi. macOS da bularning hech biri oʻrnatilmagan boʻlsa: `brew install openjdk@17 android-commandlinetools`, soʻng `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Linux da oʻrnatish skripti `~/Android/Sdk` ga va PATH dagi `java` ga qarab chiqadi. |
+| **JDK 17 dan 22 gacha** (`jlink` ni oʻz ichiga olgan toʻliq JDK) va **build-tools 34.0.0 yoki undan yangiroq har qanday 34.x** bilan **Android SDK platform 37** | Launcherni yigʻish. JDK 23 va undan keyingisi Gradle 8.9 ni toʻxtatadi. Yigʻish oʻqiydigan platforma 34; yangiroq platforma uning oʻrnini bosmaydi. macOS da bularning hech biri oʻrnatilmagan boʻlsa: `brew install openjdk@17 android-commandlinetools`, soʻng `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Linux da oʻrnatish skripti `~/Android/Sdk` ga va PATH dagi `java` ga qarab chiqadi. |
 
 `tools/tv.py` 5555-portdagi tarmoq ADB si bilan gaplashadi. Bu port yopiq qolsa va televizor juftlash
 kodi bilan Wireless debugging taklif qilsa (Chromecast with Google TV va Google TV Streamer shunday qiladi),
@@ -216,7 +216,7 @@ katalogga nisbatan, mutlaq yoʻllar ham ishlaydi.
 <summary><b>Windows (PowerShell)</b></summary>
 
 Har bir skriptning yonida PowerShell jufti bor. Python 3 va 17 dan 22 gacha JDK oʻrnating; SDK Manager da
-platform 34 va build-tools 34 ni (34.0.0 yoki undan yangiroq har qanday 34.x) qoʻshing. Skript shu oralikdagi
+platform 37 va build-tools 34 ni (34.0.0 yoki undan yangiroq har qanday 34.x) qoʻshing. Skript shu oralikdagi
 JDK ni koʻrsatayotgan boʻlsa `JAVA_HOME` ni, aks holda shu oralikda boʻlsa Android Studio bilan kelgan JDK ni ishlatadi:
 
 ```powershell

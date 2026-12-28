@@ -164,7 +164,7 @@ Mindent, amit az asszisztens csinál, magad is futtathatsz. Először két dolog
 | Amire szükséged van | Mire |
 |---|---|
 | **Python 3** (bármely 3.x) | Az eszközökhöz. Az alábbi venv parancs telepíti, amit importálnak. |
-| **17-től 22-ig terjedő JDK** (teljes JDK, beleértve a `jlink`-et) és **Android SDK 34-es platform** **34.0.0 vagy bármely újabb 34.x build-tools-szal** | A launcher leépítéséhez. A JDK 23 és újabb leállítja a Gradle 8.9-et. A 34-es platform az, amelyet a build olvas; egy újabb platform nem helyettesíti. macOS-en, amikor ezek közül egyik sincs telepítve: `brew install openjdk@17 android-commandlinetools`, majd `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Linuxon a telepítő szkript a `~/Android/Sdk` könyvtárban és a PATH-odon lévő `java` után néz. |
+| **17-től 22-ig terjedő JDK** (teljes JDK, beleértve a `jlink`-et) és **Android SDK 34-es platform** **34.0.0 vagy bármely újabb 34.x build-tools-szal** | A launcher leépítéséhez. A JDK 23 és újabb leállítja a Gradle 8.9-et. A 34-es platform az, amelyet a build olvas; egy újabb platform nem helyettesíti. macOS-en, amikor ezek közül egyik sincs telepítve: `brew install openjdk@17 android-commandlinetools`, majd `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Linuxon a telepítő szkript a `~/Android/Sdk` könyvtárban és a PATH-odon lévő `java` után néz. |
 
 A `tools/tv.py` a hálózati ADB-vel beszél az 5555-ös porton. Ha az a port zárva marad, és a tévé
 vezeték nélküli hibakeresést kínál párosítási kóddal (a Chromecast with Google TV és a Google TV Streamer

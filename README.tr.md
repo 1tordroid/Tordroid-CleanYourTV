@@ -66,7 +66,7 @@ kendisinin bulmasını ve kullanıyor olabileceğiniz bir şeye dokunmadan önce
 
 Aşağıdaki üç adım bir kodlama asistanı için yazılmıştır: bilgisayarın TV ile aynı Wi-Fi ağında olması,
 üzerinde bir kabuk (shell), Python 3, 17 ile 22 arası bir JDK ve build-tools 34 ile birlikte Android SDK
-platform 34 bulunması gerekir (asistan başlatıcıyı orada derler).
+platform 37 bulunması gerekir (asistan başlatıcıyı orada derler).
 Asistan olmadan [Elle yapmak](#elle-yapmak) aynı iştir, yalnızca siz çalıştırırsınız; kurulum
 komutları da oradadır.
 
@@ -169,7 +169,7 @@ Asistanın yaptığı her şeyi kendiniz de çalıştırabilirsiniz. Önce bilgi
 | Gereken | Ne için |
 |---|---|
 | **Python 3** (herhangi bir 3.x) | Araçlar. Aşağıdaki venv komutu, araçların içe aktardığı her şeyi kurar. |
-| **JDK 17 ile 22 arası** (`jlink` dahil tam bir JDK) ve **build-tools 34.0.0 veya daha yeni herhangi bir 34.x** ile **Android SDK platform 34** | Başlatıcıyı derlemek. JDK 23 ve sonrası Gradle 8.9'u durdurur. Derlemenin okuduğu platform 34'tür; daha yeni bir platform onun yerini tutmaz. macOS'ta bunların hiçbiri kurulu değilse: `brew install openjdk@17 android-commandlinetools`, ardından `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Linux'ta kurulum betiği `~/Android/Sdk` dizinine ve PATH'inizdeki `java`'ya bakar. |
+| **JDK 17 ile 22 arası** (`jlink` dahil tam bir JDK) ve **build-tools 34.0.0 veya daha yeni herhangi bir 34.x** ile **Android SDK platform 37** | Başlatıcıyı derlemek. JDK 23 ve sonrası Gradle 8.9'u durdurur. Derlemenin okuduğu platform 37'tür; daha yeni bir platform onun yerini tutmaz. macOS'ta bunların hiçbiri kurulu değilse: `brew install openjdk@17 android-commandlinetools`, ardından `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Linux'ta kurulum betiği `~/Android/Sdk` dizinine ve PATH'inizdeki `java`'ya bakar. |
 
 `tools/tv.py`, 5555 numaralı porttaki ağ ADB'si ile konuşur. Bu port kapalı kalıyorsa ve TV eşleştirme
 koduyla Kablosuz hata ayıklama sunuyorsa (Chromecast with Google TV ve Google TV Streamer bunu yapar),
@@ -226,7 +226,7 @@ yollar da çalışır.
 <summary><b>Windows (PowerShell)</b></summary>
 
 Her betiğin yanında bir PowerShell ikizi vardır. Python 3 ve 17 ile 22 arası bir JDK kurun; SDK Manager'da
-platform 34'ü ve build-tools 34'ü (34.0.0 veya daha yeni herhangi bir 34.x) ekleyin. Betik, bu aralıktaki bir
+platform 37'ü ve build-tools 34'ü (34.0.0 veya daha yeni herhangi bir 34.x) ekleyin. Betik, bu aralıktaki bir
 JDK'yı gösteriyorsa `JAVA_HOME`'u, aksi hâlde aynı aralıktaysa Android Studio ile gelen JDK'yı kullanır:
 
 ```powershell

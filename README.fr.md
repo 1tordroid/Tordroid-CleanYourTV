@@ -163,7 +163,7 @@ l'ordinateur :
 | Il vous faut | Pour |
 |---|---|
 | **Python 3** (n'importe quelle 3.x) | Les outils. La commande venv ci-dessous installe ce qu'ils importent. |
-| **JDK 17 à 22** (un JDK complet, avec `jlink`) et **la plateforme 34 du SDK Android** avec **les build-tools 34.0.0 ou toute 34.x plus récente** | Compiler le launcher. À partir du JDK 23, Gradle 8.9 ne fonctionne plus. La plateforme 34 est celle que lit la compilation ; une plateforme plus récente ne la remplace pas. Sur macOS, si rien de tout cela n'est installé : `brew install openjdk@17 android-commandlinetools`, puis `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Sous Linux, le script d'installation cherche dans `~/Android/Sdk` et cherche `java` dans votre PATH. |
+| **JDK 17 à 22** (un JDK complet, avec `jlink`) et **la plateforme 34 du SDK Android** avec **les build-tools 34.0.0 ou toute 34.x plus récente** | Compiler le launcher. À partir du JDK 23, Gradle 8.9 ne fonctionne plus. La plateforme 34 est celle que lit la compilation ; une plateforme plus récente ne la remplace pas. Sur macOS, si rien de tout cela n'est installé : `brew install openjdk@17 android-commandlinetools`, puis `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Sous Linux, le script d'installation cherche dans `~/Android/Sdk` et cherche `java` dans votre PATH. |
 
 `tools/tv.py` communique avec l'ADB réseau sur le port 5555. Si ce port reste fermé et que le téléviseur propose
 le Débogage sans fil avec un code d'association (c'est le cas du Chromecast avec Google TV et du Google TV

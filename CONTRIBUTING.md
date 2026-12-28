@@ -119,10 +119,10 @@ DynamicAnimation, no Kotlin, no Compose, no network. It targets TVs with 1 GB of
   a test setup failure. A delivered trim callback tests recovery behavior, not performance
   under real memory pressure.
 
-Build with `TV_HOST=<ip> launcher/build-and-install.sh` (JDK 17, Android SDK platform 34 and
+Build with `TV_HOST=<ip> launcher/build-and-install.sh` (JDK 17, Android SDK platform 37 and
 build-tools 34.0.0; on macOS `brew install openjdk@17 android-commandlinetools` then
-`sdkmanager "platforms;android-34" "build-tools;34.0.0"`; with the newer command-line tools the form is
-`android sdk install platforms/android-34 build-tools/34.0.0`).
+`sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`; with the newer command-line tools the form is
+`android sdk install platforms/android-37.0 build-tools/34.0.0`).
 
 No TV on the network, or an APK for someone else to install? Build it on its own: from `launcher/`,
 `./gradlew --no-daemon assembleRelease` leaves it at

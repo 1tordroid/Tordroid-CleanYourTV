@@ -140,7 +140,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 
 ```bash
 brew install openjdk@17 android-commandlinetools
-sdkmanager "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platforms;android-37.0" "build-tools;34.0.0"
 ```
 
 </div>

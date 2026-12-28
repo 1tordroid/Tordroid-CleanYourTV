@@ -82,7 +82,7 @@ identifique o que existe na sua TV e pergunte antes de alterar qualquer coisa qu
 
 As três etapas abaixo foram escritas para serem executadas com um assistente de programação: o computador
 precisa estar na mesma rede Wi-Fi da TV e ter um terminal disponível, além de Python 3, um JDK entre as versões
-17 e 22 e Android SDK platform 34 com build-tools 34 (o assistente compila o launcher nesse ambiente).
+17 e 22 e Android SDK platform 37 com build-tools 34 (o assistente compila o launcher nesse ambiente).
 Sem um assistente, [Fazendo manualmente](#fazendo-manualmente) é o mesmo processo, executado por você,
 com os comandos de instalação incluídos.
 
@@ -161,7 +161,7 @@ instaladas no computador:
 | Você precisa de | Para quê |
 |---|---|
 | **Python 3** (qualquer versão 3.x) | Para as ferramentas. O comando de criação do ambiente virtual abaixo instala as dependências utilizadas por elas. |
-| **JDK 17 a 22** (um JDK completo, incluindo `jlink`) e **Android SDK platform 34** com **build-tools 34.0.0 ou qualquer versão 34.x mais recente** | Para compilar o launcher. O JDK 23 e versões mais recentes impedem o funcionamento do Gradle 8.9. A plataforma 34 é a utilizada pelo processo de build; uma plataforma mais nova não a substitui. No macOS, se nenhum desses componentes estiver instalado: `brew install openjdk@17 android-commandlinetools` e, em seguida, `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. No Linux, o script de instalação procura o SDK em `~/Android/Sdk` e o executável `java` no seu PATH. |
+| **JDK 17 a 22** (um JDK completo, incluindo `jlink`) e **Android SDK platform 37** com **build-tools 34.0.0 ou qualquer versão 34.x mais recente** | Para compilar o launcher. O JDK 23 e versões mais recentes impedem o funcionamento do Gradle 8.9. A plataforma 34 é a utilizada pelo processo de build; uma plataforma mais nova não a substitui. No macOS, se nenhum desses componentes estiver instalado: `brew install openjdk@17 android-commandlinetools` e, em seguida, `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. No Linux, o script de instalação procura o SDK em `~/Android/Sdk` e o executável `java` no seu PATH. |
 
 `tools/tv.py` se comunica com a TV por meio do ADB de rede na porta 5555. Se essa porta continuar fechada
 e a TV oferecer Depuração sem fio com código de pareamento (como acontece com o Chromecast com Google TV e

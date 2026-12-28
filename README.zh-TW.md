@@ -45,7 +45,7 @@ Android 電視和 Android 手機使用相同的偵錯橋接工具。在電視的
 | 電腦，但沒有程式開發助理 | 依照[手動操作](#手動操作)自行執行。 |
 | 只有手機或筆電，沒有程式開發助理 | 可使用由獨立開發者打造的[社群應用程式](https://cleanyour.tv/app)（Android 手機、Mac 與 Windows）。這些應用程式與 CleanYourTV 無隸屬關係，問題請回報至各應用程式的儲存庫。 |
 
-使用助理時，請準備與電視連接同一個 Wi-Fi 網路、可執行終端機指令的電腦，並安裝 Python 3、完整的 JDK 17 至 22、Android SDK Platform 34 與 34.x Build Tools，供助理編譯啟動器。可使用的助理包括 [Claude Code](https://claude.com/product/claude-code)、[Codex](https://github.com/openai/codex)、[Gemini CLI](https://github.com/google-gemini/gemini-cli) 或 [Antigravity CLI](https://antigravity.google/product/antigravity-cli)。
+使用助理時，請準備與電視連接同一個 Wi-Fi 網路、可執行終端機指令的電腦，並安裝 Python 3、完整的 JDK 17 至 22、Android SDK Platform 37 與 34.x Build Tools，供助理編譯啟動器。可使用的助理包括 [Claude Code](https://claude.com/product/claude-code)、[Codex](https://github.com/openai/codex)、[Gemini CLI](https://github.com/google-gemini/gemini-cli) 或 [Antigravity CLI](https://antigravity.google/product/antigravity-cli)。
 
 開啟偵錯前，請確認電視 USB 埠接了哪些裝置，以及是否透過 USB 乙太網路轉接器上網：部分電視開啟 USB 偵錯時會切斷 USB 埠電源。使用 USB 乙太網路時，先依 [`PROMPT.md`](PROMPT.md) 確認實際網路連線、盡量在同一次作業完成；若支援無線偵錯，可優先使用。
 
@@ -191,11 +191,11 @@ tools/disable.sh examples/xiaomi-mi-tv-4a/debloat.txt
 
 ### 3. 編譯並安裝啟動器
 
-啟動器的套件名稱是 `com.gathin.tvhome`。本機編譯需要完整的 JDK 17 至 22（僅有 JRE 不足）、Android SDK Platform 34 與 Build Tools 34.0.0 或更新的 34.x 版本。JDK 23 以上無法配合目前的 Gradle 8.9；較新的 Android SDK Platform 不能取代 Platform 34。macOS 可使用：
+啟動器的套件名稱是 `com.gathin.tvhome`。本機編譯需要完整的 JDK 17 至 22（僅有 JRE 不足）、Android SDK Platform 37 與 Build Tools 34.0.0 或更新的 34.x 版本。JDK 23 以上無法配合目前的 Gradle 8.9；較新的 Android SDK Platform 不能取代 Platform 37。macOS 可使用：
 
 ```bash
 brew install openjdk@17 android-commandlinetools
-sdkmanager "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platforms;android-37.0" "build-tools;34.0.0"
 ```
 
 Linux 安裝腳本會尋找 `~/Android/Sdk` 和 `PATH` 中的 Java。環境準備好後執行：

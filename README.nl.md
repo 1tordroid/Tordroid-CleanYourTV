@@ -827,7 +827,7 @@ De **tv** moet Android 8.0 (API 26) of nieuwer gebruiken. `minSdk` stelt de mini
 <details>
 <summary><b>Zelf bouwen</b></summary>
 
-Hiervoor heb je JDK 17 en Android SDK-platform 34 nodig. Op macOS: `brew install openjdk@17 android-commandlinetools` en `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Op Linux vindt het installatiescript `~/Android/Sdk` en de `java` die op je PATH staat.
+Hiervoor heb je JDK 17 en Android SDK-platform 37 nodig. Op macOS: `brew install openjdk@17 android-commandlinetools` en `sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Op Linux vindt het installatiescript `~/Android/Sdk` en de `java` die op je PATH staat.
 
 </details>
 

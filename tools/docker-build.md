@@ -47,7 +47,7 @@ script left that arm64 image behind, remove it once so the next run builds the r
 docker image rm cleanyourtv-android-build
 ```
 
-A native build works on these computers too: Homebrew's `openjdk@17` and an Android SDK with platform 34 and
+A native build works on these computers too: Homebrew's `openjdk@17` and an Android SDK with platform 37 and
 build-tools 34.0.0, which the install script below finds on its own when run without `SKIP_BUILD`.
 
 ## Install

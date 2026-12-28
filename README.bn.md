@@ -53,7 +53,7 @@ Android TV-তে ফোনের মতোই ডিবাগ ব্রিজ (
 | **শুধু ফোন বা ল্যাপটপ, কোডিং অ্যাসিস্ট্যান্ট নেই** | একটি [কমিউনিটি অ্যাপ](https://cleanyour.tv/app) বেছে নিন: স্বাধীন ডেভেলপারদের তৈরি, বিনামূল্যের ওপেন-সোর্স অ্যাপ। |
 
 কম্পিউটারটি টিভির একই Wi-Fi-তে থাকতে হবে, তাতে একটি শেল, Python 3, JDK 17 থেকে 22-এর মধ্যে কোনোটি, আর
-Android SDK platform 34 ও build-tools 34 লাগবে (অ্যাসিস্ট্যান্ট সেখানেই লঞ্চার বিল্ড করে)।
+Android SDK platform 37 ও build-tools 34 লাগবে (অ্যাসিস্ট্যান্ট সেখানেই লঞ্চার বিল্ড করে)।
 
 যেকোনোটি চলবে: Claude Code, [Codex](https://github.com/openai/codex),
 [Gemini CLI](https://github.com/google-gemini/gemini-cli),
@@ -141,7 +141,7 @@ tools/theme.sh themes/aurora                                 # একটি থ�
 <summary><b>Windows (PowerShell)</b></summary>
 
 প্রতিটি স্ক্রিপ্টের পাশে একটি PowerShell সংস্করণ আছে। Python 3 আর JDK 17 থেকে 22-এর মধ্যে একটি ইনস্টল করুন, আর SDK
-Manager-এ platform 34 ও build-tools 34 যোগ করুন:
+Manager-এ platform 37 ও build-tools 34 যোগ করুন:
 
 ```powershell
 python -m venv tools\venv; tools\venv\Scripts\python.exe -m pip install -r tools\requirements.txt

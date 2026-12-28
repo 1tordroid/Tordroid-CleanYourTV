@@ -172,11 +172,11 @@ tools/disable.sh examples/xiaomi-mi-tv-4a/debloat.txt
 ### 3. ランチャーをビルドしてインストールする
 
 ランチャーは Java と AndroidX RecyclerView で書かれており、パッケージ名は `com.gathin.tvhome` です。JDK 17、
-Android SDK Platform 34、Build Tools 34.0.0 が必要です。macOS では：
+Android SDK Platform 37、Build Tools 34.0.0 が必要です。macOS では：
 
 ```bash
 brew install openjdk@17 android-commandlinetools
-sdkmanager "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platforms;android-37.0" "build-tools;34.0.0"
 ```
 
 Linux では、インストールスクリプトが `~/Android/Sdk` の SDK と `PATH` 上の Java を見つけます。準備ができたら実行します：

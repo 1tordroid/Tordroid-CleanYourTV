@@ -20,8 +20,8 @@ apparecchio simile).
 
 ## Compilarlo da soli
 
-Servono JDK 17 e Android SDK platform 34. Su macOS: `brew install openjdk@17 android-commandlinetools` e
-`sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Su Linux lo script di installazione trova
+Servono JDK 17 e Android SDK platform 37. Su macOS: `brew install openjdk@17 android-commandlinetools` e
+`sdkmanager "platforms;android-37.0" "build-tools;34.0.0"`. Su Linux lo script di installazione trova
 `~/Android/Sdk` e il `java` nel tuo PATH.
 
 La compilazione legge due proprietà di progetto. La prima è `launcherApplicationId`
