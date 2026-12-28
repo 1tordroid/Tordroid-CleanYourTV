@@ -64,12 +64,16 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
   appears. It filters no keys, so holding a volume button keeps working.
+- **Give a remote button a new job.** Your remote has a button for an app you never use? Pick another app for it, right on
+  the TV: hold OK on the gear, then Remote buttons. It is off until you add a button.
 - **A rocket that closes apps.** It lists the apps you opened lately and closes one or all of them, so the app you are
   watching gets the memory. It can also close them some hours after you leave them, with its own time for each app.
 - **Made for TVs with little memory.** Lite mode is on from the start, and Home comes back quickly from an app. Tested on
-  a Xiaomi TV with 2 GB. Tested on emulators too: a TV with 1 GB of memory, and Android TV 13 (Home and the rocket's menu).
+  a Xiaomi TV with 2 GB. Tested on emulators too: a TV with 1 GB of memory, and Android 13 (Home and the rocket).
   With 1 GB, version .12 returned to Home in less than 0.07 seconds every time; the version before the speed work
   needed up to 0.54. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
+- **Your own names and pictures.** Hold OK on a tile to rename it or give it another picture. One press brings the
+  original back.
 - **Uninstall from Home.** Hold OK on a tile to remove an app that is not part of the TV's system.
 - **Your own line.** Write a name or a few words under the clock and pick an emoji, all on the TV.
 - **Choose a theme on the TV.** Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. You see each one over
@@ -100,8 +104,8 @@ The same button does two things. A short press opens; holding OK for a second sh
 
 | On Home | Press OK | Hold OK |
 |---|---|---|
-| **The gear** | The TV's own settings | Launcher settings, Module cards, Edit dock, Reorder apps |
-| **An app's tile** | Opens the app | Replace with another app, Move, App info, Uninstall |
+| **The gear** | The TV's own settings | Launcher settings, Remote buttons, Module cards, Edit dock, Reorder apps |
+| **An app's tile** | Opens the app | Replace with another app, Move, Rename, Change picture, App info, Uninstall |
 
 ## Three apps that know each other
 
@@ -593,7 +597,7 @@ set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 | **Themes** | Background, wallpaper and layout from a `config.json` pushed over Wi-Fi, no rebuild. Thirty-five ship in [`themes/`](themes/), the built-in `default/` included |
 | **36 languages** | Follows the TV's language, with a fully mirrored right-to-left layout for Hebrew |
 | **App library** | Optional: browse every installed app and add or remove Home shortcuts. See [the app library guide](docs/app-library.md) |
-| **Tile menu** | On by default (`tile_menu`): hold OK on a tile for Put in top row (with `dock_row`), Move, App info and Uninstall (apps that are not part of the TV's system), plus Remove from Home when the app library is on. Off, holding OK opens App info |
+| **Tile menu** | On by default (`tile_menu`): hold OK on a tile for Put in top row (with `dock_row`), Move, Rename, Change picture, App info and Uninstall (apps that are not part of the TV's system), plus Remove from Home when the app library is on. Off, holding OK opens App info |
 | **Module cards** | Any TV app can offer its own tile; you approve each one once. See [`docs/modules.md`](docs/modules.md) |
 | **Add-ons** | Optional apps that plug in as module cards, kept in [`addons/`](addons/) and never built into the launcher |
 | **Clock screensaver** | A drifting clock over the glow, so nothing burns in |
