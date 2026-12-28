@@ -41,13 +41,13 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 ## The small things you will use every day
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-line-dark.webp"><img src="docs/look/c-line-light.webp" width="410" alt="Write a line for someone you love: a text, an emoji and a preview"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-watch-dark.webp"><img src="docs/look/c-watch-light.webp" width="410" alt="Go on where you stopped: Continue watching on Home"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-line-dark.webp"><img src="docs/look/c-line-light.webp" width="400" alt="Write a line for someone you love: a text, an emoji and a preview"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-watch-dark.webp"><img src="docs/look/c-watch-light.webp" width="400" alt="Go on where you stopped: Continue watching on Home"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-hdmi-dark.webp"><img src="docs/look/c-hdmi-light.webp" width="410" alt="HDMI is one press away: HDMI 1, 2, 3 and AV"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-gear-dark.webp"><img src="docs/look/c-gear-light.webp" width="410" alt="Press opens, hold shows more: the small guide of the gear"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-hdmi-dark.webp"><img src="docs/look/c-hdmi-light.webp" width="400" alt="HDMI is one press away: HDMI 1, 2, 3 and AV"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-gear-dark.webp"><img src="docs/look/c-gear-light.webp" width="400" alt="Press opens, hold shows more: the small guide of the gear"></picture>
 </p>
 
 <p align="center"><sub>Real pictures from a Xiaomi TV. App names and logos belong to their owners. They are not connected with this project.</sub></p>
