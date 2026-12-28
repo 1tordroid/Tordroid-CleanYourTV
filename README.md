@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/banner.png" width="100%" alt="Tordroid CleanYourTV. A calm home screen for Android TV and Google TV, version 8.0 or later. Every setup step can be undone. On the right, the real Home on a TV: line drawings of a couple, a clock, a personal line and app tiles."></a>
+  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/banner.png" width="100%" alt="Tordroid CleanYourTV. Press Home. See your own things. Your apps, your picture and your words, on Android TV and Google TV. On the right, the real Home on a TV: a family drawn in one line, the words Love you ASHU, a clock and app tiles."></a>
 </p>
 
 <p align="center">
@@ -26,9 +26,22 @@
 Tordroid CleanYourTV replaces the TV's home screen and keeps the remote's Home, YouTube, Settings and volume buttons
 working. It is made to stay quick on TVs with little memory too.
 
-|  |  |
+## Start here
+
+| You want | Go to |
+|---|---|
+| **The new home screen on my TV** | [Download](#download), the Auto edition: it updates itself |
+| **The same app without any internet permission** | [Download](#download), the Normal edition |
+| **The TV's own ads and bloat gone too** | [Set up your TV](#set-up-your-tv): every step has its undo |
+| **To know if it works on my TV** | [Will it work on my TV?](#will-it-work-on-my-tv) |
+| **To try the screens first** | [cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/), with a remote you can press |
+
+## Four of the five themes
+
+| Family, with your own words | Pulse takes the colour of the app |
 |---|---|
 | ![Your words, your TV: the family theme with a line of the owner's own under the clock](docs/tordroid/look-words.webp) | ![Every app sets the mood: the Pulse theme in red while Netflix is selected](docs/tordroid/look-pulse.webp) |
+| **Ridgelines, a sunset on your Home** | **Stockholm, a quiet city at night** |
 | ![Sunset on your Home: the Ridgelines theme](docs/tordroid/look-ridgelines.webp) | ![A quiet city at night: the Stockholm theme](docs/tordroid/look-stockholm.webp) |
 
 <p align="center"><sub>Real pictures from a Xiaomi TV. App names and logos belong to their owners. They are not connected with this project.</sub></p>
@@ -43,10 +56,12 @@ working. It is made to stay quick on TVs with little memory too.
 
 ## What this app does
 
-|  |  |
+| Close apps from Home | Or let the rocket close them |
 |---|---|
 | ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
+| **Write your own line** | **Five looks, chosen on the TV** |
 | ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
+| **Hold OK on a tile** | **HDMI, one press away** |
 | ![Hold OK on a tile: Replace with another app, Move, App info, Uninstall](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
