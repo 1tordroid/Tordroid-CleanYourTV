@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.15"><img src="https://tordroid.com/b/release-3.8.0--tordroid.15%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.15, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.16"><img src="https://tordroid.com/b/release-3.8.0--tordroid.16%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.16, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://tordroid.com/b/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://tordroid.com/b/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
@@ -127,11 +127,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.15.apk`, 1270 KB | `7f660722ddb732ce78031baf5de6e2ff4f29e35c08b377ad0e63ad8dba99e592` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.15.apk`, 1266 KB | `f2552b21bfcbf25e5178300018149488279ebdc1d5f598ce85ecf3996f09b482` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.16.apk`, 1270 KB | `018a98612bd61450d9aad5f400703cd6d81abbfef491adbfd3603ca0b3f24a39` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.16.apk`, 1270 KB | `d0163ac6e26f1523731f41ac9ab5081b7c2ceb754795f1e22b47d4c7cd4131bb` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.15). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.16). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>
@@ -212,7 +212,7 @@ Upstream's list files the same model code under Xiaomi TV A Pro 43. The list use
 - **The Settings button** needs `com.xiaomi.tvqs.overseas.y24` enabled on this TV.
 - **No wallpaper after restarting the TV.** Home can start before the TV's storage is ready, and the theme's pictures
   are kept there. The launcher now keeps its own copy of them, so Home has its wallpaper at once, and it does not wait
-  for the storage.
+  for the storage. Since 3.8.0-tordroid.16 it is ready about 33 seconds after the TV starts, before 38 to 40 seconds.
 
 **Does Google TV's home still show after Home?** Not in normal use, as long as the Home button helper is on: the Home key
 still passes through Google TV's own home, but a still picture of your Home covers it. It can show for some seconds while

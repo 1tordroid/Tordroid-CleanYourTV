@@ -4,6 +4,32 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.16 (2026-12-28): Home is ready sooner after a restart
+
+Normal and Auto editions: the same app, signing key and version code (32), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.16).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.16.apk` | 1,300,341 | `d0163ac6e26f1523731f41ac9ab5081b7c2ceb754795f1e22b47d4c7cd4131bb` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.16.apk` | 1,300,397 | `018a98612bd61450d9aad5f400703cd6d81abbfef491adbfd3603ca0b3f24a39` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.8.apk` | 169,375 | `2f9b8f4dc72e37ba3e892d8d5285cfc47b68e6b6b81e7cff12197fd67ab66b03` |
+
+**Better:**
+- Home is ready much sooner after the TV restarts. On a Xiaomi TV X Pro 43 (2025) it was ready about 33 seconds
+  after the start instead of 38 to 40 (three restarts each). Your picture is there from the first moment.
+- If a picture cannot be read at first, Home tries it again by itself instead of leaving it out.
+- After a restart, Home notices within seconds when the TV's storage is ready, and shows a theme you changed meanwhile.
+
+**Fixed:**
+- The app's own copy of the theme settings is replaced in one step, so a power cut can no longer leave half a file.
+
+Thank you to LanceOsom, Jesencloud and bardesss: their fixes for the original CleanYourTV gave us the ideas for the
+second try, the safe copy and the regular look at the storage.
+
+**Remote Mapper 1.0.0-beta.8** is unchanged.
+
 ## v3.8.0-tordroid.15 (2026-12-28): remote buttons, and tiles with your own name and picture
 
 Normal and Auto editions: the same app, signing key and version code (31), so either installs over the other and over
