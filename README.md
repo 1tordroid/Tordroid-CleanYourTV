@@ -1,5 +1,9 @@
+<p align="center"><a href="https://cleanyourtv.tordroid.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/w-home-dark.webp"><img src="docs/look/w-home-light.webp" width="100%" alt="The website of Tordroid CleanYourTV: Press Home. See your own things. A clean home screen for Android TV and Google TV 8.0 or later. Below it the real Home on a TV: a family drawn in one line, the words Love you ASHU, a clock and app tiles."></picture></a></p>
+
 <p align="center">
-  <a href="https://cleanyourtv.tordroid.com/"><img src="docs/tordroid/banner.png" width="100%" alt="Tordroid CleanYourTV. Press Home. See your own things. Your apps, your picture and your words, on Android TV and Google TV. On the right, the real Home on a TV: a family drawn in one line, the words Love you ASHU, a clock and app tiles."></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/btn-download-dark.webp"><img src="docs/look/btn-download-light.webp" width="165" alt="Download"></picture></a>
+  <a href="https://cleanyourtv.tordroid.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/btn-try-dark.webp"><img src="docs/look/btn-try-light.webp" width="210" alt="Try the screens"></picture></a>
+  <a href="https://cleanyourtv.tordroid.com/setup/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/btn-setup-dark.webp"><img src="docs/look/btn-setup-light.webp" width="155" alt="Set it up"></picture></a>
 </p>
 
 <p align="center">
@@ -22,27 +26,29 @@
 
 <p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Made by Tordroid. An unofficial, independent fork of <a href="https://github.com/Gathin23/cleanyourtv">Gathin's CleanYourTV</a>, with thanks.</sub></p>
 
-**Press Home and find your own apps, your own picture and your own words.** No ads, and no rows you did not ask for.
-Tordroid CleanYourTV replaces the TV's home screen and keeps the remote's Home, YouTube, Settings and volume buttons
-working. It is made to stay quick on TVs with little memory too.
+You press Home, and the TV shows you what it wants to sell. This app changes that. **Press Home and you get your own apps, your own picture and a line of your own words.** No ads, and no rows you did not ask for. The remote's Home, YouTube, Settings and volume buttons keep working, and it is made to stay quick on TVs with little memory too.
 
-## Start here
+## One press, another mood
 
-| You want | Go to |
-|---|---|
-| **The new home screen on my TV** | [Download](#download), the Auto edition: it updates itself |
-| **The same app without any internet permission** | [Download](#download), the Normal edition |
-| **The TV's own ads and bloat gone too** | [Set up your TV](#set-up-your-tv): every step has its undo |
-| **To know if it works on my TV** | [Will it work on my TV?](#will-it-work-on-my-tv) |
-| **To try the screens first** | [cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/), with a remote you can press |
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-themes-dark.webp"><img src="docs/look/c-themes-light.webp" width="100%" alt="A remote changes the TV: the themes Family, Pulse, Ridgelines and Stockholm, then Continue watching. Real screens."></picture></p>
 
-## Four of the five themes
+Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even takes the colour of the app you are on. [Try them on the website](https://cleanyourtv.tordroid.com/), with a remote you can press.
 
-| Family, with your own words | Pulse takes the colour of the app |
-|---|---|
-| ![Your words, your TV: the family theme with a line of the owner's own under the clock](docs/tordroid/look-words.webp) | ![Every app sets the mood: the Pulse theme in red while Netflix is selected](docs/tordroid/look-pulse.webp) |
-| **Ridgelines, a sunset on your Home** | **Stockholm, a quiet city at night** |
-| ![Sunset on your Home: the Ridgelines theme](docs/tordroid/look-ridgelines.webp) | ![A quiet city at night: the Stockholm theme](docs/tordroid/look-stockholm.webp) |
+## Quick, even when the TV is full
+
+<p align="center"><a href="https://cleanyourtv.tordroid.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/w-fast-dark.webp"><img src="docs/look/w-fast-light.webp" width="100%" alt="5 to 30 ms back to Home, even on a full TV. The first return took about 1.6 seconds before. Measured on a Xiaomi TV X Pro 43 (2025) when it was short of memory. On the right the rocket menu with the free memory and Close all."></picture></a></p>
+
+## The small things you will use every day
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-line-dark.webp"><img src="docs/look/c-line-light.webp" width="410" alt="Write a line for someone you love: a text, an emoji and a preview"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-watch-dark.webp"><img src="docs/look/c-watch-light.webp" width="410" alt="Go on where you stopped: Continue watching on Home"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-hdmi-dark.webp"><img src="docs/look/c-hdmi-light.webp" width="410" alt="HDMI is one press away: HDMI 1, 2, 3 and AV"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-gear-dark.webp"><img src="docs/look/c-gear-light.webp" width="410" alt="Press opens, hold shows more: the small guide of the gear"></picture>
+</p>
 
 <p align="center"><sub>Real pictures from a Xiaomi TV. App names and logos belong to their owners. They are not connected with this project.</sub></p>
 
@@ -55,14 +61,6 @@ working. It is made to stay quick on TVs with little memory too.
 - **Nothing is final.** Setup removes nothing for good, and every step has its undo.
 
 ## What this app does
-
-| Close apps from Home | Or let the rocket close them |
-|---|---|
-| ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
-| **Write your own line** | **Five looks, chosen on the TV** |
-| ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
-| **Hold OK on a tile** | **HDMI, one press away** |
-| ![Hold OK on a tile: Replace with another app, Move, App info, Uninstall](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
 
 - **The Home button opens your Home.** A small helper brings Tordroid CleanYourTV back whenever Google TV's own home
   appears. It filters no keys, so holding a volume button keeps working.
@@ -81,6 +79,19 @@ working. It is made to stay quick on TVs with little memory too.
 - **Updates by itself, or never online.** The Auto edition installs new releases. The Normal edition has no internet
   permission at all.
 - **Everything can be undone.** Setup turns apps off, never uninstalls them, and saves a list for the undo script.
+
+<details>
+<summary><b>More pictures</b></summary>
+
+| Close apps from Home | Or let the rocket close them |
+|---|---|
+| ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
+| **Write your own line** | **Five looks, chosen on the TV** |
+| ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
+| **Hold OK on a tile** | **HDMI, one press away** |
+| ![Hold OK on a tile: Replace with another app, Move, App info, Uninstall](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
+
+</details>
 
 ## Press OK, or hold it
 
@@ -233,7 +244,6 @@ paths 3 and 4 are only for that model.
 
 By hand instead: [every command in one numbered list](docs/GUIDE-ADB-FROM-PHONE.md#the-commands-one-by-one), each
 with its undo.
-
 
 The PC script reads the TV's model first. On `MiTV-MZTU0` it applies the tested list. On any other TV it leaves that list
 out and prints the lists that mention your model, with the command for each.
