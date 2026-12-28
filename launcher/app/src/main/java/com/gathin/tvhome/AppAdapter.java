@@ -320,7 +320,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             if (banner == null && !(uniformTiles && card == null)) {
                 boolean icon = card == null && TileLooks.usesIcon(ctx, pkg);
                 banner = icon ? null : bundledBanner(appBanners.get(pkg));
-                if (banner == null) banner = icon || iconTiles.contains(pkg) ? iconBanner(ri.loadIcon(pm)) : fitted(loadBanner(pm, ri));
+                if (banner == null) banner = icon || iconTiles.contains(pkg) ? iconBanner(ri.loadIcon(pm)) : fitted(loadBanner(ctx, pm, ri));
             }
             // The icon is only drawn (and sampled for the glow) when there is no banner, so a tile with a
             // banner skips loading and decoding it.
@@ -451,7 +451,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         return id != 0 ? ctx.getDrawable(id) : null;
     }
 
-    private Drawable loadBanner(PackageManager pm, ResolveInfo ri) {
+    static Drawable loadBanner(Context ctx, PackageManager pm, ResolveInfo ri) {
         int id = ri.activityInfo.banner;
         if (id == 0) id = ri.activityInfo.applicationInfo.banner;
         Drawable banner = null;

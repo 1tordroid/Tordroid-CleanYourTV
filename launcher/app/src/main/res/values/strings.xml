@@ -278,5 +278,5 @@
     <string name="redirect_card_off_body" translatable="false">It was on before, so the Home button now opens Google TV\'s home again. To get this home back, open Accessibility settings, choose “Tordroid CleanYourTV Home button” and switch it on.</string>
     <string name="whats_new_done" translatable="false">Got it</string>
     <string name="whats_new_title" translatable="false">New in %1$s</string>
-    <string name="whats_new_body" translatable="false">Remote buttons: a button that opens an app can open another one. Hold OK on the gear.\n\nYour own tiles: hold OK on an app to rename it or change its picture.\n\nThe rocket now counts only the apps it really closed.\n\nIf the Home button helper is switched off, Home tells you.</string>
+    <string name="whats_new_body" translatable="false">Home is ready sooner after the TV restarts.\n\nIf a picture cannot be read at first, Home tries it again by itself.\n\nSince the version before: hold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
 </resources>

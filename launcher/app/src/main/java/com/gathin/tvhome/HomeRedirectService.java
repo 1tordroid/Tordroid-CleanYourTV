@@ -122,6 +122,7 @@ public final class HomeRedirectService extends AccessibilityService {
     protected void onServiceConnected() {
         super.onServiceConnected();
         running = this;
+        TileWarm.begin(this);
         HomeCover.restore(getApplicationContext());
         googleHomeLooks = 0;
         handler.postDelayed(leaveGoogleHome, 150);   // a moment for the saved picture

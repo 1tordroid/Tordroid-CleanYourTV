@@ -4,7 +4,10 @@ import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.media.ExifInterface;
 
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 
 /**
  * BitmapFactory ignores a JPEG's EXIF orientation, so a phone photo saved sideways with a "rotate 90" tag shows
@@ -16,8 +19,10 @@ final class WallpaperOrientation {
 
     /** Clockwise degrees (0, 90, 180 or 270) the picture needs to stand upright; 0 when unknown or unreadable. */
     static int degrees(File file) {
-        try {
-            int orientation = new ExifInterface(file.getPath())
+        // Not ExifInterface(path): that one asks the TV's media service first, which kept Home waiting for up to 2.6 s
+        // after a restart (Xiaomi TV X Pro 43).
+        try (InputStream in = new BufferedInputStream(new FileInputStream(file))) {
+            int orientation = new ExifInterface(in)
                     .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
             return degrees(orientation);
         } catch (Exception | OutOfMemoryError ignored) {

@@ -8,6 +8,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -112,6 +114,25 @@ final class ThemeCopy {
         }
     }
 
+    /** Writes {@code bytes} to {@code to} in one step, and only when they differ: a power cut leaves the old or the new file. */
+    static void replace(File to, byte[] bytes) throws IOException {
+        if (to.isFile() && to.length() == bytes.length && Arrays.equals(Files.readAllBytes(to.toPath()), bytes)) return;
+        File part = new File(to.getPath() + ".part");
+        try (FileOutputStream out = new FileOutputStream(part)) {
+            out.write(bytes);
+            out.getFD().sync();
+        }
+        if (!moved(part, to)) {
+            part.delete();
+            throw new IOException("could not replace " + to);
+        }
+    }
+
+    /** rename() replaces the old file on Android; the unit tests also run on Windows, where it does not. */
+    private static boolean moved(File part, File to) {
+        return part.renameTo(to) || (to.delete() && part.renameTo(to));
+    }
+
     private static void copyOne(File from, File to) {
         File folder = to.getParentFile(), part = new File(to.getPath() + ".part");
         if (!folder.isDirectory() && !folder.mkdirs()) return;
@@ -124,7 +145,6 @@ final class ThemeCopy {
             return;
         }
         part.setLastModified(stamp);
-        // rename() replaces the old file on Android; the unit tests also run on Windows, where it does not.
-        if (!part.renameTo(to) && !(to.delete() && part.renameTo(to))) part.delete();
+        if (!moved(part, to)) part.delete();
     }
 }

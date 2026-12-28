@@ -318,6 +318,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private static boolean wallpaperRebuilt;
     /** Registered only when storageMountedAtLoad is false or the wallpaper was missing at load. */
     private BroadcastReceiver wallpaperStorageReceiver;
+    /** Besides the broadcast: looks every 2 s, for 3 minutes at most, until the theme's storage has answered. */
+    private int storageLooks;
+    private final Runnable storageLook = new Runnable() {
+        @Override
+        public void run() {
+            if (reloadIfStorageArrived() || !awaitsStorage() || ++storageLooks >= 90) return;
+            handler.postDelayed(this, 2000);
+        }
+    };
     /** wait_storage: the wait happens once per process (at boot), not for every recreated activity. */
     private static boolean storageWaitDone;
     /** True from onCreate until storage has mounted or the timeout fires. */
@@ -512,6 +521,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TileWarm.begin(this);
         if (savedInstanceState != null) pictureFor = savedInstanceState.getStringArray(STATE_PICTURE_FOR);
         HomeCover.homeRebuilt();
         setContentView(R.layout.activity_main);
@@ -520,10 +530,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         DefaultTheme.seedOnce(this);
         // Tordroid-CleanYourTV: the guided first run, until it is finished (a few automatic opens at most).
         if (savedInstanceState == null) FirstRunActivity.openIfNeeded(this);
-        // config.xml, overlaid by config.json from a pushed theme (see Config and tools/theme.sh). Read the storage
-        // state first: if it is mounted in between, the one extra rebuild is harmless.
-        storageMountedAtLoad = Config.storageMounted();
+        // config.xml, overlaid by config.json from a pushed theme (see Config and tools/theme.sh). Whether the storage was
+        // there is Config's own answer: asking Android for it here kept Home waiting 1.7 s while the TV was starting.
         Config cfg = Config.load(this);
+        storageMountedAtLoad = !cfg.fromCopies;
         homeConfig = cfg;
         homeAppKeys = RemoteKeys.parseAppKeys(cfg.appKeys);
         clockFormat = cfg.clockFormat;
@@ -1071,7 +1081,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             Context app = getApplicationContext();
             new Thread(() -> ThemeCopy.refresh(Config.dir(app), ThemeCopy.dir(app)), "ThemeCopy").start();
         }
-        if (!storageMountedAtLoad || cfg.fromCopies || homeConfig.wallpaperMissing) {
+        if (awaitsStorage()) {
+            handler.postDelayed(storageLook, 2000);
             wallpaperStorageReceiver = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context context, Intent intent) {
@@ -1336,6 +1347,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         return true;
     }
 
+    /** Whether Home was built without the theme's storage, or without a wallpaper the theme asks for. */
+    private boolean awaitsStorage() {
+        return homeConfig != null && (!storageMountedAtLoad || homeConfig.fromCopies
+                || (homeConfig.wallpaperMissing && !wallpaperRebuilt));
+    }
+
     /** Launcher settings' change count (Config.SETTINGS_REVISION_KEY); onResume rebuilds Home when it moved. */
     private long settingsRevision() {
         return getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getLong(Config.SETTINGS_REVISION_KEY, 0);
@@ -1457,6 +1474,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         lastFocusedKey = returnKey;
         lastFocused = returnSlot;
         packageSequence = currentPackageSequence(packageSequence);
+        TileWarm.done();
     }
 
     /**
@@ -1633,6 +1651,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacks(storageLook);
         ViewTreeObserver tree = getWindow().getDecorView().getViewTreeObserver();
         if (tree.isAlive()) tree.removeOnGlobalFocusChangeListener(glassFocusListener);
         RemoteKeys.release(this);

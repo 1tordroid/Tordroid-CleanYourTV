@@ -83,4 +83,15 @@ public class ThemeCopyTest {
     @Test public void aThemeWithNoPicturesHasNothingToWaitFor() throws Exception {
         assertTrue(ThemeCopy.current(tmp.newFolder("plain"), copy));
     }
+
+    @Test public void replaceWritesOnlyWhatChangedAndLeavesNoHalfFile() throws Exception {
+        File kept = new File(tmp.getRoot(), "config.json");
+        ThemeCopy.replace(kept, "one".getBytes("UTF-8"));
+        assertTrue(kept.setLastModified(1_000_000_000_000L));
+        ThemeCopy.replace(kept, "one".getBytes("UTF-8"));
+        assertEquals(1_000_000_000_000L, kept.lastModified());
+        ThemeCopy.replace(kept, "two".getBytes("UTF-8"));
+        assertEquals("two", new String(Files.readAllBytes(kept.toPath()), "UTF-8"));
+        assertFalse(new File(tmp.getRoot(), "config.json.part").exists());
+    }
 }

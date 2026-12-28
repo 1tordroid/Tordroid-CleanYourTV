@@ -50,6 +50,10 @@ final class WallpaperPlayer {
     private Bitmap current;
     private boolean active;
     private boolean closed;
+    /** A picture that could not be read is offered again this often, this much later: a storage can go away for some seconds. */
+    static final int RETRIES = 3;
+    private static final long RETRY_MS = 10_000;
+    private final Map<File, Integer> misses = new java.util.HashMap<>();
     private boolean loading;
     private String displayed = "";
     /** Theme "live_art": still birds over the picture (LiveArt); null when the theme has none. */
@@ -137,7 +141,7 @@ final class WallpaperPlayer {
                 }
                 return;
             }
-            files.remove(first);   // unreadable or over 4K: try another, or keep the plain colour
+            setAside(first);   // unreadable or over 4K: try another, or keep the plain colour
             playable = playable();
             first = WallpaperRotation.pick(playable, previous, order, random);
         }
@@ -225,7 +229,7 @@ final class WallpaperPlayer {
                     return;
                 }
                 if (bitmap == null) {
-                    files.remove(next);
+                    setAside(next);
                     Log.w("TvHome.Wallpaper", "Skipping unreadable image: " + next.getName());
                     update();
                     return;
@@ -322,6 +326,19 @@ final class WallpaperPlayer {
     }
 
     /** Puts a picture on screen and releases the previous one after a frame has drawn the new one. */
+    /** Takes a picture out of the collection, and puts it back in its place after a while unless it failed too often. */
+    private void setAside(File file) {
+        int place = files.indexOf(file);
+        if (place < 0) return;
+        files.remove(place);
+        if (misses.merge(file, 1, Integer::sum) > RETRIES) return;
+        root.postDelayed(() -> {
+            if (closed || files.contains(file)) return;
+            files.add(Math.min(place, files.size()), file);
+            if (displayed.isEmpty()) update();
+        }, RETRY_MS);
+    }
+
     private void show(Bitmap bitmap) {
         Bitmap old = current;
         current = bitmap;
