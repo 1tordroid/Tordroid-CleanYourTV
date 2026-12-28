@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.13"><img src="https://tordroid.com/b/release-3.8.0--tordroid.13%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.13, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.14"><img src="https://tordroid.com/b/release-3.8.0--tordroid.14%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.14, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://tordroid.com/b/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://tordroid.com/b/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
@@ -94,11 +94,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.13.apk`, 1262 KB | `08a84976e7ae29a5e48eea6a7a5c00b2e1157332e3971165cba2f5c3f1d8a57d` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.13.apk`, 1262 KB | `2e4697f2d0ba6bbb20d26a6260ecf9f774d5b9321fd5670e5be1faacdfb12ad4` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.14.apk`, 1262 KB | `38190f3d40c9e6b860f49cbdad2e35d5faab508c592629851f48c9298c50b9da` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.14.apk`, 1262 KB | `7dd253da3339b0c11f2f4069f08761e312a837799b04c4fc08d7002f7e033639` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.13). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.14). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>

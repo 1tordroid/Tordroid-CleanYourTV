@@ -4,6 +4,25 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.14 (2026-12-28): Home on Hisense JuUI 9
+
+Normal and Auto editions: the same app, signing key and version code (30), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.14).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.14.apk` | 1,292,149 | `7dd253da3339b0c11f2f4069f08761e312a837799b04c4fc08d7002f7e033639` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.14.apk` | 1,292,205 | `38190f3d40c9e6b860f49cbdad2e35d5faab508c592629851f48c9298c50b9da` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.7.apk` | 70,599 | `6c9871e24ecf2af46d8574ebcab5160990bfa3a680e792dc758101eba6ba40c7` |
+
+**Fixed:**
+- Hisense TVs with JuUI 9: the Home button helper now knows that TV's own home screen under its second name, so Home
+  brings you back here. The fix comes from the original project, with thanks.
+
+Everything from 3.8.0-tordroid.13 is in it: the gear's first-press note, and the completed Indonesian, Arabic and Polish
+texts. Remote Mapper is the same file as in that release (1.0.0-beta.7): nothing to update there.
+
 ## v3.8.0-tordroid.13 (2026-12-28): the gear explains itself, and three languages are complete
 
 Normal and Auto editions: the same app, signing key and version code (29), so either installs over the other and over
