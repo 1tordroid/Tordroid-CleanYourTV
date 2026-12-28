@@ -922,6 +922,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
             // settings_button_panel: the on-screen button opens the same quick panel as settings_key_panel's keys.
             else if (buttonPanel) open(new Intent(this, QuickSettingsActivity.class));
+            else if (!getPreferences(MODE_PRIVATE).getBoolean(GEAR_HINT_SEEN, false)) showGearHint();
             else open(systemIntent(Settings.ACTION_SETTINGS));
         });
         View btnRocket = findViewById(R.id.btnRocket);
@@ -985,6 +986,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             makeIconOnly(btnVpn);
         }
         btnSettings.setOnLongClickListener(v -> {
+            getPreferences(MODE_PRIVATE).edit().putBoolean(GEAR_HINT_SEEN, true).apply();   // knows the hold already
             showSettingsMenu();
             return true;
         });
@@ -4242,6 +4244,23 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         int h = (int) (12 * density), v = (int) (6 * density);
         line.setPadding(h, v, h, v);
         rows.addView(line);
+    }
+
+    private static final String GEAR_HINT_SEEN = "gear_hint_seen";
+
+    /** The first press of the gear says, once, what a press and a hold open; its button then goes on to the TV's settings. */
+    private void showGearHint() {
+        getPreferences(MODE_PRIVATE).edit().putBoolean(GEAR_HINT_SEEN, true).apply();   // also when closed with Back
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (260 * density));
+        addRocketText(rows, getString(R.string.gear_hint_press));
+        addRocketText(rows, getString(R.string.gear_hint_hold));
+        View done = addInputRow(rows, popup, R.drawable.ic_settings, getString(R.string.gear_hint_done), -1,
+                () -> open(systemIntent(Settings.ACTION_SETTINGS)));
+        dropIn(popup, panel, findViewById(R.id.btnSettings),
+                getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        done.requestFocus();
     }
 
     /** The header opens launcher settings directly; hold OK keeps the extra home actions available. */

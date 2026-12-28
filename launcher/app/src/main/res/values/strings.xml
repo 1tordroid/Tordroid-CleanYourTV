@@ -124,6 +124,9 @@
     <string name="rocket_memory" translatable="false">Free memory: %1$d of %2$d MB</string>
     <string name="rocket_recent" translatable="false">Used recently</string>
     <string name="rocket_recent_info" translatable="false">Used recently. OK opens an app\'s page: choose Force stop there.</string>
+    <string name="gear_hint_press" translatable="false">Press OK: TV settings</string>
+    <string name="gear_hint_hold" translatable="false">Hold OK: launcher settings, edit dock, reorder apps</string>
+    <string name="gear_hint_done" translatable="false">Got it, open TV settings</string>
     <string name="rocket_none" translatable="false">No apps opened from Home yet</string>
     <string name="tile_uninstall" translatable="false">Uninstall</string>
     <string name="tile_add_to_dock">Put in top row</string>
