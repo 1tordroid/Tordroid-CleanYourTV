@@ -311,14 +311,16 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
             // Same cleaner as the card prompt: an app label with a bidi override or line separator must not
             // redraw the tile name as something else (#117).
-            String label = card != null ? card.label : Cards.cleanLabel(
-                    appLabels.containsKey(pkg) ? appLabels.get(pkg) : String.valueOf(ri.loadLabel(pm)), pkg);
+            String own = card != null ? null : TileLooks.name(ctx, pkg);
+            String label = card != null ? card.label : Cards.cleanLabel(own != null ? own
+                    : appLabels.containsKey(pkg) ? appLabels.get(pkg) : String.valueOf(ri.loadLabel(pm)), pkg);
             if (!seen.add(pkg + '\n' + label)) continue;
-            Drawable banner = null;
+            Drawable banner = card == null ? TileLooks.picture(ctx, pkg) : null;
             // uniform_tiles draws the icon, so an app's banner is never loaded. A module card keeps its banner.
-            if (!(uniformTiles && card == null)) {
-                banner = bundledBanner(appBanners.get(pkg));
-                if (banner == null) banner = iconTiles.contains(pkg) ? iconBanner(ri.loadIcon(pm)) : fitted(loadBanner(pm, ri));
+            if (banner == null && !(uniformTiles && card == null)) {
+                boolean icon = card == null && TileLooks.usesIcon(ctx, pkg);
+                banner = icon ? null : bundledBanner(appBanners.get(pkg));
+                if (banner == null) banner = icon || iconTiles.contains(pkg) ? iconBanner(ri.loadIcon(pm)) : fitted(loadBanner(pm, ri));
             }
             // The icon is only drawn (and sampled for the glow) when there is no banner, so a tile with a
             // banner skips loading and decoding it.
@@ -473,6 +475,11 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
      */
     static boolean isBannerShaped(int width, int height) {
         return width <= 0 || height <= 0 || width >= height * 1.4f;
+    }
+
+    /** This app's tile got another name or picture: the next rebuild loads it again. */
+    void forget(String pkg) {
+        for (Entry e : items) if (pkg.equals(e.pkg)) e.apk = null;
     }
 
     /** Lets go of every tile and its artwork (Home is in the background and memory is short). */
@@ -746,6 +753,11 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     /** A position focus can land on: an empty dock slot gives the last dock app. */
     int focusablePosition(int position) {
         return DockSlots.focusable(position, docked, emptySlots);
+    }
+
+    /** A module card has its own name and artwork: they are not changed here. */
+    boolean isCard(int position) {
+        return position >= 0 && position < items.size() && items.get(position).kind == Entry.CARD;
     }
 
     String labelAt(int position) {

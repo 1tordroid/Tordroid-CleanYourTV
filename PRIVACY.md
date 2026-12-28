@@ -3,7 +3,7 @@
 # Privacy policy
 
 Last updated: 28 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
-Auto editions, version 3.8.0-tordroid.14 and later. Terms of use: [TERMS.md](TERMS.md).
+Auto editions, version 3.8.0-tordroid.15 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
 
@@ -21,6 +21,8 @@ Auto editions, version 3.8.0-tordroid.14 and later. Terms of use: [TERMS.md](TER
   an app from Home, and the rocket's times, in the app's private storage.
 - With the Home button helper on: a still picture of this app's own Home for each time of day, to cover the screen while
   Home opens. It is in the app's private storage, left out of backups, and shows only this app's Home.
+- The names and pictures you gave to tiles, and the remote buttons you set up. A picture you choose is copied small into
+  the app's private storage; the app can read only the one you pick.
 - If you took titles out of Continue watching, which ones, in the app's private storage.
 - The theme files (pictures and colours), in the app's folder `Android/data/com.tordroid.cleanyourtv/files`.
 
@@ -34,7 +36,7 @@ everything it kept.
 |---|---|
 | Network state, Wi-Fi state | To show whether the TV is online, and the signal strength, on the Home screen. |
 | Precise location | Android requires it to read the Wi-Fi network's name, which Home can show. The app never asks for it, never uses your location, and this fork's setup script does not grant it, so the name appears only if you grant it yourself with ADB. |
-| Change secure settings | Lets the app switch the remote's optional key helpers back on after the TV force-stops it. Only granted if you grant it with ADB. |
+| Change secure settings | Lets the app switch the Home button helper, or the remote's optional key helpers, back on after the TV force-stops it. Only granted if you grant it with ADB. |
 | Run at start-up | Only so some TVs (Hisense) list the app as a launcher. Switched off in these builds; nothing runs at boot. |
 | Ask to uninstall an app | Only when you choose Uninstall in the menu of a tile. Android then asks you to confirm. |
 | Close background apps | For the rocket on Android 13 and older, to close the apps you chose. |
@@ -45,8 +47,8 @@ everything it kept.
 The app also has these optional parts, each off until you turn it on yourself:
 
 - **Home button helper** (an accessibility service): opens this Home when Google TV's own home screen appears. It
-  sees which screen of Google TV's launcher or this app opened. When the rocket closes an app on Android 14, it also opens
-  that app's page in the TV's settings, finds the Force stop button there and presses it. It does not read your remote's
+  sees which screen of Google TV's launcher or this app opened. If you give a remote button a new job, it also sees when
+  the app of that button opens, and opens the one you chose. When the rocket closes an app, it also opens that app's page in the TV's settings, finds the Force stop button there and presses it. It does not read your remote's
   keys, anything else on the screen or what you type, and it sends nothing.
 - **Upstream's key helpers** (`InputKeyService`, `HomeKeyService`, accessibility services): remap remote keys
   when you set them up.

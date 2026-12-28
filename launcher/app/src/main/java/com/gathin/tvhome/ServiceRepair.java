@@ -44,7 +44,8 @@ final class ServiceRepair {
         // filter back then would leave it swallowing buttons under the other desktop: a mapping that belongs to
         // this Home would keep firing there. The record is kept, so a real force stop under this Home still
         // repairs itself; under the other Home it just stays dormant until the switch back.
-        if (!homeIsOurs(context)) return;
+        // The Home button helper is the exception: it exists for a TV whose Home button belongs to another desktop.
+        boolean ours = homeIsOurs(context);
         try {
             ContentResolver cr = context.getContentResolver();
             String list = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
@@ -57,6 +58,7 @@ final class ServiceRepair {
             }
             List<ComponentName> recorded = new ArrayList<>();
             for (String service : prefs(context).getAll().keySet()) {
+                if (!ours && !service.equals(HomeRedirectService.class.getName())) continue;
                 recorded.add(new ComponentName(context.getPackageName(), service));
             }
             if (recorded.isEmpty()) return;
@@ -96,15 +98,15 @@ final class ServiceRepair {
             final Context app = context.getApplicationContext();
             new Thread(() -> {
                 try {
-                    if (!homeIsOurs(app)) return;
+                    if (ours && !homeIsOurs(app)) return;
                     if (!replaceList(cr, list, with)) return;
                     Thread.sleep(1000);
-                    if (!homeIsOurs(app)) return;
+                    if (ours && !homeIsOurs(app)) return;
                     if (!replaceList(cr, with, without)) return;
                     Thread.sleep(1000);
-                    if (!homeIsOurs(app)) return;
+                    if (ours && !homeIsOurs(app)) return;
                     if (!replaceList(cr, without, with)) return;
-                    if (!homeIsOurs(app)) return;
+                    if (ours && !homeIsOurs(app)) return;
                     Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1);
                 } catch (RuntimeException | InterruptedException ignored) {
                     // The setting is the system's; a refusal leaves the helper off, as before.

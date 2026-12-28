@@ -512,6 +512,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) pictureFor = savedInstanceState.getStringArray(STATE_PICTURE_FOR);
         HomeCover.homeRebuilt();
         setContentView(R.layout.activity_main);
         density = getResources().getDisplayMetrics().density;
@@ -532,7 +533,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         libraryOkOpens = cfg.libraryOkOpens;
         // restore_key_services: after a force stop, put back the remote's accessibility helpers that Android took
         // off the list (needs WRITE_SECURE_SETTINGS, granted by build-and-install with RESTORE_KEY_SERVICES=1).
-        if (cfg.restoreKeyServices) ServiceRepair.restore(this);
+        // Only helpers that noted themselves: the key helpers with restore_key_services on, and the Home button helper.
+        ServiceRepair.restore(this);
         settingsRevision = settingsRevision();
         applyViewInputsHandler(cfg.handleViewInputs);
         settingsKeycodes = cfg.settingsKeycodes;
@@ -1346,6 +1348,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == TILE_PICTURE_REQUEST) tilePictureChosen(resultCode == RESULT_OK ? data : null);
         if (requestCode == LAUNCHER_SETTINGS_REQUEST && resultCode == RESULT_OK
                 && data != null && data.getBooleanExtra(LauncherSettingsActivity.EXTRA_REORDER, false)) {
             getIntent().putExtra(LauncherSettingsActivity.EXTRA_REORDER, true);
@@ -4223,10 +4226,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     : app.getString(R.string.rocket_freed, closed.size(),
                     Math.max(0, Booster.memoryMb(app)[0] - before)), Toast.LENGTH_LONG).show(), 1500);
         };
-        if (Booster.canClose()) {
+        if (Booster.canClose() && !HomeRedirectService.enabled(this)) {
+            // Android ends only what it likes to here and does not say what: no app may be reported as closed.
             android.app.ActivityManager manager = getSystemService(android.app.ActivityManager.class);
             for (String pkg : packages) manager.killBackgroundProcesses(pkg);
-            done.closed(packages);
+            Booster.markClosed(app, packages);
+            handler.postDelayed(() -> Toast.makeText(app, app.getString(R.string.rocket_asked,
+                    Math.max(0, Booster.memoryMb(app)[0] - before)), Toast.LENGTH_LONG).show(), 1500);
         } else {
             Toast.makeText(app, R.string.rocket_closing, Toast.LENGTH_SHORT).show();
             // The menu goes first: the cover is a picture of Home without it.
@@ -4280,6 +4286,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 if (vendor != null) open(vendor);
             });
         }
+        addSettingsMenuRow(rows, popup, R.string.remote_buttons, () -> root.post(this::showRemoteButtons));
+        int set = RemoteButtons.all(this).size();
+        if (set > 0) rowStatus(rows.getChildAt(rows.getChildCount() - 1), getString(R.string.remote_buttons_set, set));
         if (moduleCards) addSettingsMenuRow(rows, popup, R.string.module_cards, this::showModuleCards);
         if (dockRow) addSettingsMenuRow(rows, popup, R.string.dock_edit, this::startDockEdit);
         addSettingsMenuRow(rows, popup, R.string.reorder, this::toggleReorder);
@@ -4291,6 +4300,208 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         dropIn(popup, panel, anchor, getResources().getBoolean(R.bool.rtl_menu_bar)
                 ? Gravity.START : Gravity.END);
         rows.getChildAt(0).requestFocus();
+    }
+
+    // ---- remote buttons (RemoteButtons) ------------------------------------------------------------
+
+    private String appName(String pkg) {
+        PackageManager pm = getPackageManager();
+        try {
+            return Cards.cleanLabel(String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))), pkg);
+        } catch (PackageManager.NameNotFoundException e) {
+            return pkg;
+        }
+    }
+
+    private String targetName(String target) {
+        return target.equals(RemoteButtons.LIVE_TV) ? getString(R.string.remote_buttons_live_tv) : appName(target);
+    }
+
+    private void showRemoteButtons() {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (380 * density));
+        addRocketText(rows, getString(R.string.remote_buttons_help));
+        if (!HomeRedirectService.enabled(this)) {
+            addRocketText(rows, getString(R.string.remote_buttons_helper_off));
+            addInputRow(rows, popup, R.drawable.ic_settings, getString(R.string.redirect_card_open), -1, () -> openAccessibilitySettings(this));
+        }
+        for (Map.Entry<String, String> button : RemoteButtons.all(this).entrySet()) {
+            rowStatus(addInputRow(rows, popup, R.drawable.ic_apps_pill, appName(button.getKey()), -1,
+                    () -> root.post(() -> pickButtonTarget(button.getKey()))), targetName(button.getValue()));
+        }
+        addSeparator(rows);
+        addInputRow(rows, popup, R.drawable.ic_settings, getString(R.string.remote_buttons_add), -1, () -> root.post(this::pickButtonApp));
+        dropIn(popup, panel, findViewById(R.id.btnSettings), getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        for (int i = 0; i < rows.getChildCount(); i++) if (rows.getChildAt(i).requestFocus()) break;
+    }
+
+    /** Which app does the button open now? */
+    private void pickButtonApp() {
+        pickApp(R.string.remote_buttons_from, null, false, this::pickButtonTarget);
+    }
+
+    private void pickButtonTarget(String from) {
+        pickApp(R.string.remote_buttons_to, from, true, target -> {
+            RemoteButtons.set(this, from, target.isEmpty() ? null : target);
+            showRemoteButtons();
+        });
+    }
+
+    /** A list of the installed apps; with targets also Live TV and "Leave as it is" (an empty answer). */
+    private void pickApp(int title, String without, boolean targets, java.util.function.Consumer<String> chosen) {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (300 * density));
+        addRocketText(rows, without == null ? getString(title) : getString(title, appName(without)));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.addView(list);
+        if (targets) {
+            addInputRow(list, popup, R.drawable.ic_settings, getString(R.string.remote_buttons_leave), -1, () -> root.post(() -> chosen.accept("")));
+            if (RemoteButtons.intent(this, RemoteButtons.LIVE_TV) != null) {
+                addInputRow(list, popup, R.drawable.ic_input, getString(R.string.remote_buttons_live_tv), -1,
+                        () -> root.post(() -> chosen.accept(RemoteButtons.LIVE_TV)));
+            }
+        }
+        java.util.TreeMap<String, String> apps = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        PackageManager pm = getPackageManager();
+        for (String category : new String[] {Intent.CATEGORY_LAUNCHER, Intent.CATEGORY_LEANBACK_LAUNCHER}) {
+            for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(category), 0)) {
+                String pkg = r.activityInfo.packageName;
+                // Google TV's own home is the Home button's business, and this app cannot stand in for itself.
+                if (pkg.equals(getPackageName()) || pkg.equals(without) || pkg.equals(HomeRedirectService.GOOGLE_TV_LAUNCHER)) continue;
+                apps.values().remove(pkg);
+                String name = appName(pkg);
+                apps.put(apps.containsKey(name) ? name + " (" + pkg + ")" : name, pkg);
+            }
+        }
+        for (Map.Entry<String, String> app : apps.entrySet()) {
+            addInputRow(list, popup, R.drawable.ic_apps_pill, app.getKey(), -1, () -> root.post(() -> chosen.accept(app.getValue())));
+        }
+        rows.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                (int) (Math.min(7, Math.max(1, list.getChildCount())) * 42 * density)));
+        dropIn(popup, panel, findViewById(R.id.btnSettings), getResources().getBoolean(R.bool.rtl_menu_bar) ? Gravity.START : Gravity.END);
+        if (list.getChildCount() > 0) list.getChildAt(0).requestFocus();
+    }
+
+    // ---- a tile's own name and picture (TileLooks) --------------------------------------------------
+
+    private static final int TILE_PICTURE_REQUEST = 7431;
+    private static final String STATE_PICTURE_FOR = "tile_picture_for";
+    /** The tile (key, package) whose picture is being chosen in another app. */
+    private String[] pictureFor;
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putStringArray(STATE_PICTURE_FOR, pictureFor);   // a TV short of memory may end Home behind the picker
+    }
+
+    private void tileChanged(String key, String pkg) {
+        adapter.forget(pkg);
+        reloadApps(false);
+        root.post(() -> {
+            int at = adapter.positionOf(key);
+            if (at >= 0) focusTile(at);
+        });
+    }
+
+    private void showRename(String key, String pkg) {
+        View panel = getLayoutInflater().inflate(R.layout.dialog_card_prompt, root, false);
+        ((TextView) panel.findViewById(R.id.title)).setText(R.string.tile_rename);
+        ((TextView) panel.findViewById(R.id.body)).setText(appName(pkg));
+        for (int id : new int[] {R.id.names, R.id.hint, R.id.identity}) panel.findViewById(id).setVisibility(View.GONE);
+        android.widget.EditText input = new android.widget.EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        input.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(TileLooks.MAX_NAME)});
+        input.setTextColor(Color.WHITE);
+        input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        input.setContentDescription(getString(R.string.tile_rename));
+        String own = TileLooks.name(this, pkg);
+        input.setText(own != null ? own : adapter.labelAt(adapter.positionOf(key)));
+        input.setSelection(input.length());
+        View body = panel.findViewById(R.id.body);
+        ViewGroup column = (ViewGroup) body.getParent();
+        column.addView(input, column.indexOfChild(body) + 1, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView original = panel.findViewById(R.id.btnKeep), save = panel.findViewById(R.id.btnShow);
+        original.setText(R.string.tile_original_name);
+        save.setText(R.string.personal_line_save);
+        Dialog dialog = cardDialog(panel);
+        original.setOnClickListener(v -> {
+            dialog.dismiss();
+            TileLooks.setName(this, pkg, null);
+            tileChanged(key, pkg);
+        });
+        save.setOnClickListener(v -> {
+            dialog.dismiss();
+            TileLooks.setName(this, pkg, input.getText().toString());
+            tileChanged(key, pkg);
+        });
+        dialog.setOnDismissListener(d -> {
+            if (cardPrompt == dialog) cardPrompt = null;
+            int at = adapter.positionOf(key);
+            if (at >= 0) root.post(() -> focusTile(at));
+        });
+        dialog.getWindow().setGravity(Gravity.TOP);   // clear of the keyboard, so nothing has to move
+        dialog.getWindow().getAttributes().y = (int) (32 * density);
+        dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+        cardPrompt = dialog;
+        dialog.show();
+        input.requestFocus();
+    }
+
+    private void showTilePicture(String key, String pkg) {
+        int at = adapter.positionOf(key);
+        if (at < 0) return;
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (280 * density));
+        addRocketText(rows, getString(R.string.tile_picture_for, adapter.labelAt(adapter.positionOf(key))));
+        Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+        // Android's own "no app can do this" page on many TVs answers the question too: it is not a picker.
+        ComponentName picker = pick.resolveActivity(getPackageManager());
+        if (picker != null && !picker.getClassName().contains("Stub") && !picker.getPackageName().contains("frameworkpackagestubs")) {
+            addInputRow(rows, popup, R.drawable.ic_apps_pill, getString(R.string.tile_picture_choose), -1, () -> {
+                pictureFor = new String[] {key, pkg};
+                try {
+                    startActivityForResult(pick, TILE_PICTURE_REQUEST);
+                } catch (RuntimeException e) {
+                    Toast.makeText(this, R.string.not_available, Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+        addInputRow(rows, popup, R.drawable.ic_apps_pill, getString(R.string.tile_picture_icon), -1, () -> {
+            TileLooks.useIcon(this, pkg);
+            tileChanged(key, pkg);
+        });
+        if (TileLooks.changed(this, pkg)) addInputRow(rows, popup, R.drawable.ic_settings, getString(R.string.tile_picture_original), -1, () -> {
+            TileLooks.useOriginal(this, pkg);
+            tileChanged(key, pkg);
+        });
+        panel.setAlpha(0f);
+        popup.showAtLocation(root, Gravity.CENTER, 0, 0);
+        panel.animate().alpha(1f).setDuration(reducedMotion ? Motion.REDUCED_MS : 220).start();
+        for (int i = 0; i < rows.getChildCount(); i++) if (rows.getChildAt(i).requestFocus()) break;
+    }
+
+    private void tilePictureChosen(Intent data) {
+        String[] tile = pictureFor;
+        pictureFor = null;
+        if (tile == null || data == null || data.getData() == null) return;
+        Context app = getApplicationContext();
+        new Thread(() -> {
+            boolean ok = TileLooks.usePicture(app, tile[1], data.getData());
+            handler.post(() -> {
+                if (!ok) Toast.makeText(app, R.string.tile_picture_failed, Toast.LENGTH_LONG).show();
+                else if (!isDestroyed()) tileChanged(tile[0], tile[1]);
+            });
+        }, "TilePicture").start();
     }
 
     /** A tile configured with launch_actions "input:<id>" (config.xml): switch to that TV input directly,
@@ -4410,6 +4621,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             pickUp(at);
             Toast.makeText(this, R.string.reorder_hint, Toast.LENGTH_LONG).show();
         });
+        if (!adapter.isCard(position)) {
+            addSettingsMenuRow(rows, popup, R.string.tile_rename, () -> showRename(key, pkg));
+            addSettingsMenuRow(rows, popup, R.string.tile_picture, () -> root.post(() -> showTilePicture(key, pkg)));
+        }
         if (appLibraryEnabled) addSettingsMenuRow(rows, popup, R.string.library_remove_shortcut, () -> {
             if (LibraryApps.save(this, pkg, false)) reloadApps(false);
             else Toast.makeText(this, R.string.library_save_failed, Toast.LENGTH_LONG).show();
@@ -4529,18 +4744,24 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         try {
             if (!inFront || isFinishing() || cardPrompt != null || openPopup != null || reordering || !hasWindowFocus()) return;
             SharedPreferences prefs = getSharedPreferences(Config.PERSONAL_LINE_PREFS, MODE_PRIVATE);
-            if (prefs.getBoolean(REDIRECT_CARD_DISMISSED, false)) return;
-            // The guided first run asks the same; the card is only for a guide that was finished or skipped.
-            if (!FirstRunActivity.finished(this)) return;
-            if (HomeRedirectService.enabled(this)) return;
+            // Off again after it was on (a cleaner app, a reset): say so once more. For who never had it, "Not now" stays.
+            boolean wasOn = prefs.getBoolean(HomeRedirectService.WAS_ON, false);
+            // The guided first run asks the same; the card is only for a guide that was finished or skipped. "Not now",
+            // a helper that is on, or a TV from before the guide need no Home button card: what is new can show.
+            if (HomeRedirectService.enabled(this) || prefs.getBoolean(REDIRECT_CARD_DISMISSED, false) && !wasOn
+                    || !FirstRunActivity.finished(this)) {
+                showWhatsNewIfDue();
+                return;
+            }
             try {
                 getPackageManager().getApplicationInfo(HomeRedirectService.GOOGLE_TV_LAUNCHER, PackageManager.MATCH_DISABLED_COMPONENTS);
             } catch (PackageManager.NameNotFoundException notGoogleTv) {
+                showWhatsNewIfDue();
                 return;
             }
             View panel = getLayoutInflater().inflate(R.layout.dialog_card_prompt, root, false);
-            ((TextView) panel.findViewById(R.id.title)).setText(R.string.redirect_card_title);
-            ((TextView) panel.findViewById(R.id.body)).setText(R.string.redirect_card_body);
+            ((TextView) panel.findViewById(R.id.title)).setText(wasOn ? R.string.redirect_card_off_title : R.string.redirect_card_title);
+            ((TextView) panel.findViewById(R.id.body)).setText(wasOn ? R.string.redirect_card_off_body : R.string.redirect_card_body);
             ((TextView) panel.findViewById(R.id.names)).setText(R.string.redirect_card_disclosure);
             panel.findViewById(R.id.hint).setVisibility(View.GONE);
             panel.findViewById(R.id.identity).setVisibility(View.GONE);
@@ -4548,18 +4769,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             TextView open = panel.findViewById(R.id.btnShow);
             later.setText(R.string.redirect_card_later);
             open.setText(R.string.redirect_card_open);
-            final Dialog dialog = new Dialog(this);
-            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-            dialog.setContentView(panel);
-            dialog.setCanceledOnTouchOutside(false);
-            Window w = dialog.getWindow();
-            if (w != null) {
-                w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-                w.setLayout((int) (520 * density), ViewGroup.LayoutParams.WRAP_CONTENT);
-                w.setDimAmount(0.6f);
-            }
+            final Dialog dialog = cardDialog(panel);
             later.setOnClickListener(v -> {
-                prefs.edit().putBoolean(REDIRECT_CARD_DISMISSED, true).apply();
+                prefs.edit().putBoolean(REDIRECT_CARD_DISMISSED, true).remove(HomeRedirectService.WAS_ON).apply();
                 dialog.dismiss();
             });
             open.setOnClickListener(v -> {
@@ -4577,6 +4789,43 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } catch (RuntimeException e) {
             android.util.Log.w("TvHome.Line", "Home button card not shown", e);
         }
+    }
+
+    /** Once after an update (WhatsNew), on a quiet Home: never over the guide, another card or an open menu. */
+    private void showWhatsNewIfDue() {
+        if (!WhatsNew.due(this)) return;
+        View panel = getLayoutInflater().inflate(R.layout.dialog_card_prompt, root, false);
+        ((TextView) panel.findViewById(R.id.title)).setText(getString(R.string.whats_new_title, BuildConfig.VERSION_NAME.replace("-auto", "")));
+        ((TextView) panel.findViewById(R.id.body)).setText(R.string.whats_new_body);
+        panel.findViewById(R.id.names).setVisibility(View.GONE);
+        panel.findViewById(R.id.hint).setVisibility(View.GONE);
+        panel.findViewById(R.id.identity).setVisibility(View.GONE);
+        panel.findViewById(R.id.btnKeep).setVisibility(View.GONE);
+        TextView done = panel.findViewById(R.id.btnShow);
+        done.setText(R.string.whats_new_done);
+        Dialog dialog = cardDialog(panel);
+        done.setOnClickListener(v -> dialog.dismiss());
+        dialog.setOnDismissListener(d -> {
+            if (cardPrompt == dialog) cardPrompt = null;
+        });
+        cardPrompt = dialog;
+        dialog.show();
+        WhatsNew.seen(this);
+        done.requestFocus();
+    }
+
+    private Dialog cardDialog(View panel) {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(panel);
+        dialog.setCanceledOnTouchOutside(false);
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setLayout((int) (520 * density), ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setDimAmount(0.6f);
+        }
+        return dialog;
     }
 
     /** Settings > Accessibility, or the TV's settings when the firmware has no such screen. */

@@ -23,9 +23,9 @@ import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.ImageView;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Tordroid-CleanYourTV: the Home button helper. On Google TV the Home button opens Google TV's own home
@@ -40,7 +40,8 @@ import java.util.List;
  * It filters no keys ({@code canRequestFilterKeyEvents="false"}), so a held volume key keeps repeating and the
  * Settings button keeps working (upstream #3360), and it reads window content only
  * for AppCloser, while the rocket closes apps. It hears only window-state,
- * content and focus events from launcherx and from this app (res/xml/home_redirect_service.xml). Other launcherx
+ * content and focus events from launcherx, from this app (res/xml/home_redirect_service.xml) and from the apps whose
+ * remote button the owner gave a new job (RemoteButtons). Other launcherx
  * windows, such as the Settings dashboard (DashboardActivity / DashboardHandler) and the profile chooser, are
  * left alone. Same behaviour as the TV Keys helper tested on a Xiaomi TV X Pro 43 (2025) (MiTV-MZTU0, Google TV 14), 28 Nov 2026.
  */
@@ -134,16 +135,29 @@ public final class HomeRedirectService extends AccessibilityService {
             }
             receiverRegistered = true;
         }
-        // The XML names com.gathin.tvhome; a build under another applicationId adds its own package here.
+        getSharedPreferences(Config.PERSONAL_LINE_PREFS, MODE_PRIVATE).edit().putBoolean(WAS_ON, true).apply();
+        ServiceRepair.connected(this, getClass());
+        listen();
+    }
+
+    /** Set once the helper ran: Home may say later that it is off (MainActivity.showRedirectCardIfNeeded). */
+    static final String WAS_ON = "home_helper_was_on";
+    private final RemoteButtons buttons = new RemoteButtons();
+
+    /** Google TV's home, this app (under whichever applicationId it was built) and the apps of the remote buttons. */
+    private void listen() {
         AccessibilityServiceInfo info = getServiceInfo();
         if (info == null) return;
-        List<String> names = new ArrayList<>();
-        if (info.packageNames != null) names.addAll(Arrays.asList(info.packageNames));
-        if (!names.contains(getPackageName())) {
-            names.add(getPackageName());
-            info.packageNames = names.toArray(new String[0]);
-            setServiceInfo(info);
-        }
+        Set<String> names = new LinkedHashSet<>(Arrays.asList(GOOGLE_TV_LAUNCHER, "com.gathin.tvhome", getPackageName()));
+        names.addAll(RemoteButtons.watched(this));
+        info.packageNames = names.toArray(new String[0]);
+        setServiceInfo(info);
+    }
+
+    /** The remote buttons were changed. While the rocket closes apps the list belongs to it: its end asks again. */
+    static void listenAgain() {
+        HomeRedirectService service = running;
+        if (service != null && !service.closing) service.listen();
     }
 
     @Override
@@ -152,6 +166,9 @@ public final class HomeRedirectService extends AccessibilityService {
         String pkg = event.getPackageName().toString();
         CharSequence cls = event.getClassName();
         int type = event.getEventType();
+        if (pkg.equals(getPackageName())) buttons.homeInFront();
+        else if (!closing && type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+                && buttons.cameToFront(this, pkg, SystemClock.uptimeMillis())) return;
         int action = decide(pkg, cls == null ? "" : cls.toString(), type, getPackageName(), panelOpen);
         if (action == KEEP_PANEL_CLOSED) {
             panelOpen = false;
@@ -228,6 +245,7 @@ public final class HomeRedirectService extends AccessibilityService {
         service.showCover();
         new AppCloser(service, packages, closed -> {
             service.closing = false;
+            service.listen();
             service.redirectNow();
             done.closed(closed);
         }).start();
@@ -257,6 +275,7 @@ public final class HomeRedirectService extends AccessibilityService {
 
     @Override
     public boolean onUnbind(Intent intent) {
+        ServiceRepair.disconnected(this, getClass());   // switched off by the owner; a force stop never gets here
         handler.removeCallbacks(redirect);
         stopListening();
         return super.onUnbind(intent);

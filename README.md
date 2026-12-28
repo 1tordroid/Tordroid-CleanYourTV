@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.14"><img src="https://tordroid.com/b/release-3.8.0--tordroid.14%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.14, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.15"><img src="https://tordroid.com/b/release-3.8.0--tordroid.15%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.15, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://tordroid.com/b/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://tordroid.com/b/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
@@ -121,11 +121,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.14.apk`, 1262 KB | `38190f3d40c9e6b860f49cbdad2e35d5faab508c592629851f48c9298c50b9da` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.14.apk`, 1262 KB | `7dd253da3339b0c11f2f4069f08761e312a837799b04c4fc08d7002f7e033639` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.15.apk`, 1270 KB | `7f660722ddb732ce78031baf5de6e2ff4f29e35c08b377ad0e63ad8dba99e592` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.15.apk`, 1266 KB | `f2552b21bfcbf25e5178300018149488279ebdc1d5f598ce85ecf3996f09b482` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.14). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.15). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>
@@ -255,7 +255,7 @@ out and prints the lists that mention your model, with the command for each.
 
 Does a button on your remote open an app you never use? Give it a better job.
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
-separate app of about 69 KB for Android TV 7.0 or later, and it is in the same
+separate app of about 165 KB for Android TV 7.0 or later, and it is in the same
 [release](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest).
 
 ## Help and guides

@@ -114,6 +114,23 @@ A short press opens; holding OK for a second shows a menu.
 Looking for the TV's settings? Press the gear once. Looking for this app's settings? Hold it. The first time you
 press the gear, a small note on the TV says the same.
 
+### Give a remote button a new job
+
+Many remotes have a button for one app, such as the TV's own channel service. It can open another app instead:
+
+1. Hold **OK** on the gear at the top right, then choose **Remote buttons** and **Add a button**.
+2. Choose the app the button opens **now**. Not sure? Press the button once and look which app comes up.
+3. Choose what it should open instead. With Droid Stream on the TV, its **Live TV** is in the list too.
+
+Press the button to try it. The Home button helper has to be on. The first app may show for a moment before yours opens.
+To undo it, open **Remote buttons**, choose the line and then **Leave as it is**. If you already changed the same button in
+Remote Mapper, change it in one of the two only. Opening the app from its own tile on Home still opens that app.
+
+### Change a tile's name or picture
+
+Hold **OK** on an app. **Rename** gives it your own name; **Original name** brings the first one back. **Change picture**
+offers the app's own icon and, if the TV has a photo or file picker, a picture of yours. **Original picture** undoes it.
+
 ### Add your own line (optional)
 
 1. On the home screen, hold **OK** on the **Settings** button (the gear).

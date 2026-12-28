@@ -7,3 +7,12 @@
 # into one package, so the fork's checks are harder to find and patch out. Manifest components keep their names.
 -repackageclasses 'a'
 -allowaccessmodification
+
+# Tordroid-CleanYourTV: no messages to the TV's log from the released app.
+-assumenosideeffects class android.util.Log {
+    public static *** v(...);
+    public static *** d(...);
+    public static *** i(...);
+    public static *** w(...);
+    public static *** e(...);
+}

@@ -4,6 +4,38 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.15 (2026-12-28): remote buttons, and tiles with your own name and picture
+
+Normal and Auto editions: the same app, signing key and version code (31), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.15).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.15.apk` | 1,296,245 | `f2552b21bfcbf25e5178300018149488279ebdc1d5f598ce85ecf3996f09b482` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.15.apk` | 1,300,397 | `7f660722ddb732ce78031baf5de6e2ff4f29e35c08b377ad0e63ad8dba99e592` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.8.apk` | 169,375 | `2f9b8f4dc72e37ba3e892d8d5285cfc47b68e6b6b81e7cff12197fd67ab66b03` |
+
+**New:**
+- Remote buttons: a button on your remote that opens an app can open another one instead. Hold OK on the gear, choose
+  Remote buttons, pick the app the button opens now and the app it should open. With Droid Stream installed, its Live TV is in the list too. Off
+  until you add a button. It uses the same Home button helper; holding a volume button works as before.
+- Your own tiles: hold OK on an app and choose Rename or Change picture. The picture can be the app's own icon or, on TVs
+  with a file or photo picker, one of yours. The original name and picture come back with one press.
+- What's new: after an update, one card says what changed. It shows once.
+
+**Better:**
+- If the Home button helper is switched off after it was on, Home tells you once and opens the right settings page. Where
+  you allowed it over ADB, the helper switches itself on again.
+- The help for the switch now says what to do when Android 13 or later shows it in grey.
+
+**Fixed:**
+- Android 13 and older: the rocket said "Apps closed" for apps that were still running. With the Home button helper on it
+  now closes them for real, and it counts only those. Without the helper it says that Android was asked to close them.
+- Security and stability improvements.
+
+**Remote Mapper 1.0.0-beta.8:** security and stability improvements. It updates itself and keeps your buttons.
+
 ## v3.8.0-tordroid.14 (2026-12-28): Home on Hisense JuUI 9
 
 Normal and Auto editions: the same app, signing key and version code (30), so either installs over the other and over
