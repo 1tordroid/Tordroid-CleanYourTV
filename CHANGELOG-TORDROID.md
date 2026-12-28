@@ -4,6 +4,29 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.13 (2026-12-28): the gear explains itself, and three languages are complete
+
+Normal and Auto editions: the same app, signing key and version code (29), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.13).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.13.apk` | 1,292,149 | `2e4697f2d0ba6bbb20d26a6260ecf9f774d5b9321fd5670e5be1faacdfb12ad4` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.13.apk` | 1,292,205 | `08a84976e7ae29a5e48eea6a7a5c00b2e1157332e3971165cba2f5c3f1d8a57d` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.7.apk` | 70,599 | `6c9871e24ecf2af46d8574ebcab5160990bfa3a680e792dc758101eba6ba40c7` |
+
+**New:**
+- The gear explains itself: the first time you press it, a small note says that a press opens the TV's settings and
+  holding OK opens the launcher's own settings, Edit dock and Reorder apps. It shows once, then the gear works as before.
+
+**Better:**
+- Indonesian, Arabic and Polish: the missing texts are filled in, taken from the original project with thanks to its
+  translators.
+- Remote Mapper 1.0.0-beta.7 is ready for the newest Android devices, which handle memory in larger pages. It installs
+  over the version you have and keeps your buttons.
+- Security and stability improvements.
+
 ## v3.8.0-tordroid.12 (2026-12-27): choose a theme on the TV, and pick up a film where you left it
 
 Normal and Auto editions: the same app, signing key and version code (28), so either installs over the other and over

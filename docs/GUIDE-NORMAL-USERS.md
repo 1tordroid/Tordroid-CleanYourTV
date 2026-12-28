@@ -111,7 +111,8 @@ A short press opens; holding OK for a second shows a menu.
 | **The gear** | The TV's own settings | Launcher settings, Module cards, Edit dock, Reorder apps |
 | **An app's tile** | Opens the app | Replace with another app, Move, App info, Uninstall |
 
-Looking for the TV's settings? Press the gear once. Looking for this app's settings? Hold it.
+Looking for the TV's settings? Press the gear once. Looking for this app's settings? Hold it. The first time you
+press the gear, a small note on the TV says the same.
 
 ### Add your own line (optional)
 
