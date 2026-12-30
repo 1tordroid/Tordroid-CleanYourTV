@@ -5,8 +5,12 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 
 import static org.junit.Assert.*;
 
@@ -50,6 +54,29 @@ public class ThemeCopyTest {
         assertEquals("single", copied("wallpaper.jpg"));
         assertFalse(new File(copy, "wallpapers/morning.jpg").exists());
         assertTrue(ThemeCopy.current(theme, copy));
+    }
+
+    @Test public void aFailedReadIsNotAMissingFile() {
+        assertTrue(ThemeCopy.answers(() -> new ByteArrayInputStream(new byte[20000])));
+        assertTrue(ThemeCopy.answers(() -> { throw new NoSuchFileException("config.json"); }));
+        assertFalse(ThemeCopy.answers(() -> { throw new IOException("EACCES"); }));
+        assertFalse(ThemeCopy.answers(() -> new InputStream() {
+            private int left = 10;
+            @Override public int read() throws IOException {
+                if (left-- > 0) return 'x';
+                throw new IOException("EIO");
+            }
+            @Override public int read(byte[] b, int off, int len) throws IOException {
+                b[off] = (byte) read();
+                return 1;
+            }
+        }));
+    }
+
+    @Test public void aThemeWithReadableSettingsOrAFolderInTheirPlaceIsReadable() throws Exception {
+        write("config.json", "{}");
+        assertTrue(new File(theme, "theme_revision").mkdir());
+        assertTrue(ThemeCopy.readable(true, theme));
     }
 
     @Test public void storageThatCannotBeReadLeavesTheCopyAlone() throws Exception {

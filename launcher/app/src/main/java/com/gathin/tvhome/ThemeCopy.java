@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -36,7 +37,27 @@ final class ThemeCopy {
 
     /** Whether a file missing from {@code theme} is really missing: "mounted" alone is not enough while a TV starts. */
     static boolean readable(boolean mounted, File theme) {
-        return mounted && theme != null && theme.list() != null;
+        return mounted && theme != null && theme.list() != null
+                && answers(new File(theme, Config.FILE_NAME)) && answers(new File(theme, Config.THEME_REVISION_NAME));
+    }
+
+    /** A failed read must not pass for a removed theme: that would reset Home and the choices made on the TV. */
+    private static boolean answers(File file) {
+        if (file.isDirectory() || file.length() > 64 * 1024) return true;   // Config ignores such a file
+        return answers(() -> Files.newInputStream(file.toPath()));
+    }
+
+    /** True when the file can be read to its end, or is really not there. */
+    static boolean answers(Callable<InputStream> file) {
+        try (InputStream in = file.call()) {
+            byte[] buffer = new byte[8 * 1024];
+            while (in.read(buffer) > 0) { }
+            return true;
+        } catch (NoSuchFileException missing) {
+            return true;
+        } catch (Exception unreadable) {
+            return false;
+        }
     }
 
     /** How long Home may wait for an answer from the storage; a ready one takes a few milliseconds. */

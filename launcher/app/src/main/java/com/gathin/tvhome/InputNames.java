@@ -12,13 +12,22 @@ final class InputNames {
     private InputNames() {
     }
 
+    /**
+     * An HDMI-CEC device's own name, or null when it has none: Android then answers with the label of the TV's input
+     * service, so a Sony BRAVIA listed a nameless device as "ExternalTvInput".
+     */
+    static CharSequence device(CharSequence label, CharSequence serviceLabel) {
+        if (label == null || label.toString().trim().isEmpty()) return null;
+        return serviceLabel != null && label.toString().contentEquals(serviceLabel) ? null : label;
+    }
+
     static String tidy(CharSequence raw) {
         if (raw == null) return null;
         String s = raw.toString().trim();
         if (s.isEmpty() || s.equals("null")) return null;
         int amp = s.lastIndexOf('&');
-        // Only a type in Philips' form (three or more capitals, digits or underscores) is taken off, so "Tom & Jerry" stays.
-        if (amp < 0 || !s.substring(amp + 1).matches("[A-Z][A-Z0-9_]{2,}")) return s;
+        // Only a type in Philips' form (three or more capitals, digits or underscores, or "PC") is taken off, so "Tom & Jerry" stays.
+        if (amp < 0 || !s.substring(amp + 1).matches("[A-Z][A-Z0-9_]{2,}|PC")) return s;
         String name = s.substring(0, amp).trim();
         String emoji = emoji(s.substring(amp + 1));
         if (name.isEmpty()) return emoji;

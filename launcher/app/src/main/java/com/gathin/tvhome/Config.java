@@ -95,7 +95,7 @@ final class Config {
     boolean wallpaperArrived(File dir) {
         return wallpaperArrived(wallpaperMissing, dir, wallpaperRotationMinutes > 0, wallpaperChoice);
     }
-    private static final String THEME_REVISION_NAME = "theme_revision";
+    static final String THEME_REVISION_NAME = "theme_revision";
     private static final String THEME_SIGNATURE_KEY = "theme_signature";
 
     final List<String> dockApps;
@@ -903,6 +903,7 @@ final class Config {
     private static void syncThemeChoices(SharedPreferences choices, File dir, File config) {
         File revision = dir == null ? null : new File(dir, THEME_REVISION_NAME);
         String token = revisionToken(revision);
+        if (token == null) return;   // could not be read: compare at the next load
         String signature = fileStamp(config) + ":" + token;
         String seen = choices.getString(THEME_SIGNATURE_KEY, null);
         if (seen == null) {
@@ -935,8 +936,8 @@ final class Config {
             byte[] bytes = new byte[(int) file.length()];
             int n = in.read(bytes);
             return n > 0 ? new String(bytes, 0, n, StandardCharsets.US_ASCII) : "absent";
-        } catch (Exception ignored) {
-            return "absent";
+        } catch (Exception unreadable) {
+            return null;
         }
     }
 
@@ -951,7 +952,7 @@ final class Config {
         if (!mounted) return read(copy);
         JSONObject json = read(file);
         if (json == null) {
-            // The storage can go away between the check in load and the read.
+            // The storage can go away, or the read fail, after the check in load.
             if (!ThemeCopy.readable(true, file.getParentFile())) return read(copy);
             copy.delete();
         } else {

@@ -8,7 +8,8 @@ final class MemInfo {
      * RAM usage as {used, total} in MB, used = MemTotal - MemAvailable, e.g. "945 / 1536 MB". Used over free so
      * the line reads as a load against a known whole. MemAvailable only exists since Linux 3.14; on older kernels
      * (TPM171E Philips, Android TV 8, kernel 3.10) available is MemFree + Buffers + Cached, the estimate free(1)
-     * used before it. Null when MemTotal or every available figure is missing.
+     * used before it. Null when MemTotal or every available figure is missing,
+     * and when a kernel reports more available than there is in all (Skyworth SW4H): that would read as 0 MB used.
      */
     static long[] usedOfTotalMb(Iterable<String> lines) {
         long total = -1, available = -1, free = -1, buffers = -1, cached = -1;
@@ -19,6 +20,7 @@ final class MemInfo {
             else if (line.startsWith("Buffers:")) buffers = kb(line);
             else if (line.startsWith("Cached:")) cached = kb(line);
         }
+        if (total > 0 && available > total) return null;
         if (available < 0 && free >= 0) available = free + Math.max(0, buffers) + Math.max(0, cached);
         if (available < 0 || total <= 0) return null;
         long totalMb = total / 1024;
