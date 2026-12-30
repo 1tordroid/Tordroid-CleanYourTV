@@ -14,7 +14,7 @@ older versions, keeping the theme, your line and the settings. Beta. Download fr
 |---|---|---|---|
 | Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.18.apk` | 1,300,341 | `5a22629d8ad84dba191d2769860d6bee6e931baf49cb3fac96dc7dc2110f5741` |
 | Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk` | 1,304,493 | `adab0e476ba22d0122da21921ac0d925e14419543ed06623d949dbead815b12f` |
-| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.9.apk` | 173,471 | `2b41790d75f5a47535756c567bdcd0874f2da66cf7003248172456b335e8c23c` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.9.apk` | 173,471 | `fb6b6ffc36e5c6afaebad0221bb8ea8243ca7314cff75165e27dcc14729d6d62` |
 
 **New:**
 - Give your inputs their own names. Open Inputs, hold OK on HDMI 1, choose Rename and type, for example, PlayStation.
