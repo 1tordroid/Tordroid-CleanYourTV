@@ -27,6 +27,16 @@ public class UpdaterTest {
     }
 
     @Test
+    public void skipHidesTheSameVersionForThreeDays() {
+        long at = 1_000_000L;
+        assertTrue(Updater.skipped(35, 35, at, at + Updater.SKIP_MS - 1));
+        assertFalse(Updater.skipped(35, 35, at, at + Updater.SKIP_MS));
+        assertFalse("a still newer version", Updater.skipped(36, 35, at, at + 1));
+        assertFalse("clock set backwards", Updater.skipped(35, 35, at, at - 1));
+        assertFalse("never skipped", Updater.skipped(35, 0, 0, at));
+    }
+
+    @Test
     public void sha256MatchesTheKnownValue() throws Exception {
         assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", Updater.sha256(new byte[0]));
     }

@@ -12,8 +12,8 @@ import android.os.Bundle;
 /**
  * Auto edition only. A provider is created with the app process, before any activity, so it can hook the
  * activity lifecycle without a line in the launcher's own code. Each time Home comes to the front it asks
- * {@link Updater} to check (at most once a day), and it shows the system's install prompt when an update
- * needs one: that prompt can only be started from an activity in front.
+ * {@link Updater} to check (at most once a day), and it shows {@link UpdateActivity} when Android wants to ask
+ * before an update: that question can only be started from an activity in front.
  */
 public final class AutoUpdateInit extends ContentProvider {
 
@@ -49,14 +49,9 @@ public final class AutoUpdateInit extends ContentProvider {
     }
 
     static boolean showPendingPrompt(Activity activity) {
-        Intent prompt = pendingPrompt;
-        if (prompt == null || activity == null) return false;
-        pendingPrompt = null;
-        try {
-            activity.startActivity(prompt.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (RuntimeException e) {
-            return false;   // the prompt is gone: the next daily check offers the update again
-        }
+        if (pendingPrompt == null || activity == null || activity instanceof UpdateActivity) return false;
+        if (activity.getSystemService(android.media.AudioManager.class).isMusicActive()) return false;   // next time Home comes up
+        activity.startActivity(new Intent(activity, UpdateActivity.class));
         return true;
     }
 

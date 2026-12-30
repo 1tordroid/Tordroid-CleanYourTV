@@ -13,8 +13,8 @@ older versions, keeping the theme, your line and the settings. Beta. Download fr
 | Edition | File | Bytes | SHA-256 |
 |---|---|---|---|
 | Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.18.apk` | 1,300,341 | `5a22629d8ad84dba191d2769860d6bee6e931baf49cb3fac96dc7dc2110f5741` |
-| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk` | 1,304,493 | `adab0e476ba22d0122da21921ac0d925e14419543ed06623d949dbead815b12f` |
-| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.9.apk` | 173,471 | `fb6b6ffc36e5c6afaebad0221bb8ea8243ca7314cff75165e27dcc14729d6d62` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk` | 1,304,493 | `bdb411e3a14c26fb960cc0ecb3defefcc9336f1bcdc8ec45375c8d7becdcab5c` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.9.apk` | 173,471 | `1fcb5d58d975204bb3dfd16cfecae3ff66723022f5913c40c9cdc0a611eced85` |
 
 **New:**
 - Give your inputs their own names. Open Inputs, hold OK on HDMI 1, choose Rename and type, for example, PlayStation.
@@ -23,6 +23,8 @@ older versions, keeping the theme, your line and the settings. Beta. Download fr
   hold OK on it and choose Show in the list again.
 
 **Better:**
+- Where your TV asks before an update, the Auto edition now shows its own page first: Update now, or Skip. After Skip it
+  asks again after three days, not every day.
 - When you rename an app or an input, the tick on the TV's keyboard now saves the name.
 - Security and stability improvements.
 
@@ -30,8 +32,8 @@ older versions, keeping the theme, your line and the settings. Beta. Download fr
 - In the setup guide, a long text could push the buttons partly off the screen. The text now gets a little smaller, so
   the buttons are always in full view.
 
-**Remote Mapper 1.0.0-beta.9:** when a new version is ready, it offers Update now or Exit. The buttons on your remote keep
-working until you update. Security and stability improvements.
+**Remote Mapper 1.0.0-beta.9:** when a new version is ready, you choose Update now or Skip. After Skip it is offered
+again after three days. Security and stability improvements.
 
 ## v3.8.0-tordroid.17 (2026-12-30): your theme stays, even when the TV cannot read it for a moment
 

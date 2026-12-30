@@ -34,6 +34,8 @@ public final class Updater {
     static final String DOWNLOADS = "https://github.com/1tordroid/Tordroid-CleanYourTV/releases/download/";
     static final long RETRY_MS = 30L * 60 * 1000;
     static final long DAY_MS = 20L * 60 * 60 * 1000;   // a little under a day, so a daily habit still checks daily
+    /** After Skip the same version is offered again after three days. */
+    static final long SKIP_MS = 3L * 24 * 60 * 60 * 1000;
     static final int MAX_APK = 8 * 1024 * 1024;
     static final int MAX_JSON = 512 * 1024;
 
@@ -73,12 +75,29 @@ public final class Updater {
         @SuppressWarnings("deprecation")
         long current = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? me.getLongVersionCode() : me.versionCode;
         if (!shouldInstall(current, newest, apk, sha)) return;
+        SharedPreferences prefs = context.getSharedPreferences("auto_update", Context.MODE_PRIVATE);
+        if (skipped(newest, prefs.getLong("skip_code", 0), prefs.getLong("skip_at", 0), System.currentTimeMillis())) return;
         byte[] bytes = get(apk, MAX_APK);
         if (!sha.equalsIgnoreCase(sha256(bytes))) {
             Log.w(TAG, "downloaded APK does not match update.json, not installed");
             return;
         }
+        prefs.edit().putLong("offered_code", newest).putString("offered_name", info.optString("versionName")).apply();
         install(context, bytes);
+    }
+
+    /** Pure check, unit-tested: was this version skipped less than three days ago? A clock set backwards offers it again. */
+    static boolean skipped(long code, long skippedCode, long skippedAt, long now) {
+        return code == skippedCode && now >= skippedAt && now - skippedAt < SKIP_MS;
+    }
+
+    /** The person said no, on UpdateActivity or to Android's own question. */
+    static void skip(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences("auto_update", Context.MODE_PRIVATE);
+        long code = prefs.getLong("offered_code", 0), now = System.currentTimeMillis();
+        // Android may report the unanswered question as aborted days later: the three days do not start again.
+        if (skipped(code, prefs.getLong("skip_code", 0), prefs.getLong("skip_at", 0), now)) return;
+        prefs.edit().putLong("skip_code", code).putLong("skip_at", now).apply();
     }
 
     /** The newest non-draft release's update.json download URL, or null. */

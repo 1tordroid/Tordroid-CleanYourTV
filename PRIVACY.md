@@ -61,6 +61,7 @@ The app also has these optional parts, each off until you turn it on yourself:
 At most once a day, when Home comes up, the Auto edition asks GitHub (`api.github.com`) for this project's
 release list. When there is a newer version it downloads the update file and the new APK from this project's
 releases on `github.com`, which GitHub serves from its own download servers, and installs it.
+Where Android asks first, you can choose Skip.
 
 These are ordinary web requests. They carry no ID, account, list of apps or anything else about you or the TV.
 Like any website, GitHub sees the TV's IP address and the request, under

@@ -18,6 +18,12 @@
             android:name="com.tordroid.autoupdate.AutoUpdateInit"
             android:authorities="${applicationId}.autoupdate"
             android:exported="false" />
+        <activity
+            android:name="com.tordroid.autoupdate.UpdateActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <receiver
             android:name="com.tordroid.autoupdate.InstallResult"
             android:exported="false" />

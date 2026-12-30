@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageInstaller;
 import android.util.Log;
 
-/** Where the install session reports back. Only the "needs the user" case needs work: queue the prompt. */
+/** Where the install session reports back. "Needs the user" queues UpdateActivity; a no counts as Skip. */
 public final class InstallResult extends BroadcastReceiver {
 
     @Override
@@ -18,6 +18,7 @@ public final class InstallResult extends BroadcastReceiver {
             AutoUpdateInit.pendingPrompt = prompt;
             AutoUpdateInit.showPendingPrompt(AutoUpdateInit.front);   // or at the next time Home comes up
         } else if (status != PackageInstaller.STATUS_SUCCESS) {
+            if (status == PackageInstaller.STATUS_FAILURE_ABORTED) Updater.skip(context);
             Log.w(Updater.TAG, "update not installed: " + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
         }
     }

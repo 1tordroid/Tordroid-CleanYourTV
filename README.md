@@ -128,7 +128,7 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk`, 1274 KB | `adab0e476ba22d0122da21921ac0d925e14419543ed06623d949dbead815b12f` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk`, 1274 KB | `bdb411e3a14c26fb960cc0ecb3defefcc9336f1bcdc8ec45375c8d7becdcab5c` |
 | **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.18.apk`, 1270 KB | `5a22629d8ad84dba191d2769860d6bee6e931baf49cb3fac96dc7dc2110f5741` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
@@ -141,8 +141,8 @@ announced on [Telegram](https://t.me/TordroidCleanYourTV).
 - Package `com.tordroid.cleanyourtv`, signing certificate SHA-256
   `a609028c5aabd5b187fc8da2362b07ced6bc6837c213b8f6155e4b7e017ffc94`.
 - The Auto edition checks this repository's releases at most once a day when Home comes up, takes only its own APK and
-  checks its SHA-256. On Android 12 or later it updates without a prompt after `tools/tordroid-setup.*`; otherwise it asks
-  once, on the first update.
+  checks its SHA-256. On Android 12 or later it updates without a prompt after `tools/tordroid-setup.*`; otherwise a
+  page offers the update: Update now, or Skip and be asked again after three days.
 - Updating from 3.6.0-tordroid.5 or older? Those used `com.gathin.tvhome`, so this one installs as a new app: install it,
   make it Home, switch its Home button helper on again, set your line again, then uninstall the old one
   ([details](CHANGELOG-TORDROID.md)).
