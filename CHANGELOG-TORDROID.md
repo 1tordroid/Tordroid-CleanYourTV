@@ -4,6 +4,34 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.17 (2026-12-30): your theme stays, even when the TV cannot read it for a moment
+
+Normal and Auto editions: the same app, signing key and version code (33), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.17).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.17.apk` | 1,300,341 | `04bcdce6619ea06d3b440d16d82118410c9d6dbf316ee8b319833f6ef394e004` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.17.apk` | 1,300,397 | `729bbe6027a89654f12e569a97d3600c82830f9a69dfee421090d64e06480f41` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.8.apk` | 169,375 | `2f9b8f4dc72e37ba3e892d8d5285cfc47b68e6b6b81e7cff12197fd67ab66b03` |
+
+**Better:**
+- If the TV cannot read your theme for a moment, for example while it starts, Home now keeps your look and the choices
+  you made on the TV. Before, one failed read could count as "theme removed" and reset them.
+- A theme picture that is replaced while Home copies it is copied again, so no half picture is kept.
+- The late-morning greeting is translated into Korean, Portuguese, Russian, Ukrainian and Simplified Chinese.
+
+**Fixed:**
+- An HDMI device without a name of its own now shows its port instead of a technical name.
+- An input that the TV marks as "PC" (seen on Philips TVs) gets a proper name.
+- A free memory figure that cannot be true is left out.
+
+Thank you to Jesencloud for the idea behind the safer theme reading, and to Gathin and the contributors of the original
+CleanYourTV for the small fixes.
+
+**Remote Mapper 1.0.0-beta.8** is unchanged.
+
 ## v3.8.0-tordroid.16 (2026-12-28): Home is ready sooner after a restart
 
 Normal and Auto editions: the same app, signing key and version code (32), so either installs over the other and over

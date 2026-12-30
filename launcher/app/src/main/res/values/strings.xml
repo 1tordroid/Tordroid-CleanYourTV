@@ -254,7 +254,7 @@
     <string name="first_run_start" translatable="false">Start</string>
     <string name="first_run_settings" translatable="false">Setup guide</string>
     <string name="first_run_settings_help" translatable="false">The first-start steps again: the Home button helper, Home and the theme, your own line.</string>
-    <string name="credits" translatable="false">Made by Tordroid: tordroid.com\nAn unofficial, independent fork of CleanYourTV by Gathin (MIT licence), with thanks: github.com/Gathin23/cleanyourtv\nCode and releases: github.com/1tordroid/Tordroid-CleanYourTV\nSupport on Telegram: t.me/TordroidCleanYourTV</string>
+    <string name="credits" translatable="false">Made by Tordroid: tordroid.com\nAn independent fork of CleanYourTV by Gathin (MIT licence), with thanks: github.com/Gathin23/cleanyourtv\nCode and releases: github.com/1tordroid/Tordroid-CleanYourTV\nSupport on Telegram: t.me/TordroidCleanYourTV</string>
     <!-- Tordroid-CleanYourTV: remote buttons, a tile's own name and picture, what is new -->
     <string name="rocket_asked" translatable="false">Android was asked to close them. %1$d MB freed.</string>
     <string name="remote_buttons" translatable="false">Remote buttons</string>
@@ -278,5 +278,5 @@
     <string name="redirect_card_off_body" translatable="false">It was on before, so the Home button now opens Google TV\'s home again. To get this home back, open Accessibility settings, choose “Tordroid CleanYourTV Home button” and switch it on.</string>
     <string name="whats_new_done" translatable="false">Got it</string>
     <string name="whats_new_title" translatable="false">New in %1$s</string>
-    <string name="whats_new_body" translatable="false">Home is ready sooner after the TV restarts.\n\nIf a picture cannot be read at first, Home tries it again by itself.\n\nSince the version before: hold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
+    <string name="whats_new_body" translatable="false">Home keeps your theme and your choices when the TV cannot read them for a moment.\n\nInputs without a name of their own now show their port, for example HDMI 1.\n\nHold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
 </resources>

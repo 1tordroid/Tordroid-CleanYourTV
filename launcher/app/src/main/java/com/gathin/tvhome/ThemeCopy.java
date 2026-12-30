@@ -154,14 +154,23 @@ final class ThemeCopy {
         return part.renameTo(to) || (to.delete() && part.renameTo(to));
     }
 
+    /** False when {@code from} was replaced or cut short while it was copied: the next start copies the new picture. */
+    static boolean whole(File part, File from, long length, long stamp) {
+        return part.length() == length && from.length() == length && from.lastModified() == stamp;
+    }
+
     private static void copyOne(File from, File to) {
         File folder = to.getParentFile(), part = new File(to.getPath() + ".part");
         if (!folder.isDirectory() && !folder.mkdirs()) return;
-        long stamp = from.lastModified();
+        long stamp = from.lastModified(), length = from.length();
         try (InputStream in = new FileInputStream(from); OutputStream out = new FileOutputStream(part)) {
             byte[] buffer = new byte[16 * 1024];
             for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
         } catch (IOException unreadable) {
+            part.delete();
+            return;
+        }
+        if (!whole(part, from, length, stamp)) {
             part.delete();
             return;
         }

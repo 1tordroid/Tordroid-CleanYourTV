@@ -56,6 +56,18 @@ public class ThemeCopyTest {
         assertTrue(ThemeCopy.current(theme, copy));
     }
 
+    @Test public void aPictureReplacedWhileItIsCopiedIsNotKept() throws Exception {
+        File from = new File(theme, "wallpapers/night.jpg"), part = tmp.newFile("night.part");
+        Files.write(part.toPath(), "moon".getBytes("UTF-8"));
+        assertTrue(from.setLastModified(1_000_000_000_000L));
+        assertTrue(ThemeCopy.whole(part, from, 4, 1_000_000_000_000L));
+        write("wallpapers/night.jpg", "star");   // the same length, a new date
+        assertFalse(ThemeCopy.whole(part, from, 4, 1_000_000_000_000L));
+        assertTrue(from.setLastModified(1_000_000_000_000L));
+        Files.write(part.toPath(), "mo".getBytes("UTF-8"));   // cut short
+        assertFalse(ThemeCopy.whole(part, from, 4, 1_000_000_000_000L));
+    }
+
     @Test public void aFailedReadIsNotAMissingFile() {
         assertTrue(ThemeCopy.answers(() -> new ByteArrayInputStream(new byte[20000])));
         assertTrue(ThemeCopy.answers(() -> { throw new NoSuchFileException("config.json"); }));
