@@ -24,7 +24,7 @@
   <a href="https://t.me/TordroidCleanYourTV">Telegram</a>
 </p>
 
-<p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Made by Tordroid. An unofficial, independent fork of <a href="https://github.com/Gathin23/cleanyourtv">Gathin's CleanYourTV</a>, with thanks.</sub></p>
+<p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Made by Tordroid. An independent fork of <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV by Gathin</a>, with thanks.</sub></p>
 
 You press Home, and the TV shows you what it wants to sell. This app changes that. **Press Home and you get your own apps, your own picture and a line of your own words.** No ads, and no rows you did not ask for. The remote's Home, YouTube, Settings and volume buttons keep working, and it is made to stay quick on TVs with little memory too.
 
