@@ -46,7 +46,7 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-hdmi-dark.webp"><img src="docs/look/c-hdmi-light.webp" width="400" alt="HDMI is one press away: HDMI 1, 2, 3 and AV"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-hdmi-dark.webp"><img src="docs/look/c-hdmi-light.webp" width="400" alt="Your own names for HDMI: PlayStation · HDMI 1, HDMI 2, HDMI 3 and More inputs"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/c-gear-dark.webp"><img src="docs/look/c-gear-light.webp" width="400" alt="Press opens, hold shows more: the small guide of the gear"></picture>
 </p>
 
@@ -94,8 +94,8 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
 | ![Close apps from Home: the rocket menu with the free memory, Close all and the apps used recently](docs/tordroid/feat-rocket.webp) | ![Or let it close them: 6 hours for all apps, or a different time for one app](docs/tordroid/feat-times.webp) |
 | **Write your own line** | **Five looks, chosen on the TV** |
 | ![Write your own line: a text, a row of emojis and a preview](docs/tordroid/feat-line.webp) | ![Five looks, on the TV: Family, Pulse, Ridgelines, Stockholm and Tidal, and a place for your own theme](docs/tordroid/feat-themes.webp) |
-| **Make a tile your own** | **HDMI, one press away** |
-| ![Make a tile your own: hold OK on an app to rename it or change its picture; the first tile shows an own picture](docs/tordroid/feat-tiles.webp) | ![HDMI, one press away: HDMI 1, HDMI 2, HDMI 3 and AV](docs/tordroid/feat-inputs.webp) |
+| **Make a tile your own** | **Name your HDMI inputs** |
+| ![Make a tile your own: hold OK on an app to rename it or change its picture; the first tile shows an own picture](docs/tordroid/feat-tiles.webp) | ![Name your HDMI inputs: PlayStation · HDMI 1, HDMI 2, HDMI 3 and More inputs](docs/tordroid/feat-inputs.webp) |
 
 <p align="center"><img src="docs/tordroid/feat-buttons.webp" width="820" alt="A new job for a button: hold OK on the gear, choose Remote buttons, then pick what the button opens instead, here Droid Stream Live TV"></p>
 
@@ -402,7 +402,7 @@ A home screen that looks like an Apple TV and gets out of the way:
 | **A top shelf** | Names the focused app in large type, with an ambient glow in a colour taken from its artwork. |
 | **The rest of your apps in a grid** | Slides up when you press Down. |
 | **One floating glass highlight** | Springs from tile to tile. The focused tile lifts and shows its name. |
-| **Three frosted buttons** | Inputs (HDMI ports under the names you gave them in the TV's settings, AV, Live TV), Wi-Fi or Ethernet with the network name, Settings. |
+| **Three frosted buttons** | Inputs (HDMI ports under your own names, AV, Live TV), Wi-Fi or Ethernet with the network name, Settings. |
 | **A greeting, a thin clock and the date** | In [Outfit](https://fonts.google.com/specimen/Outfit), and a matching Clock screensaver. Set `show_stats` in config or a theme for one line under the clock: CPU, free memory and free storage. It stays off unless you turn it on, and it refreshes only while Home is on screen. |
 | **Themes and module cards** | Themes change colours, wallpaper, dock and columns without a rebuild, and module cards let other apps plug a tile in, only with your say-so. |
 
