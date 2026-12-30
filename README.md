@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.17"><img src="https://tordroid.com/b/release-3.8.0--tordroid.17%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.17, beta"></a>
+  <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.18"><img src="https://tordroid.com/b/release-3.8.0--tordroid.18%20beta-4fd6b8?style=flat&labelColor=0b2b24" alt="Release: 3.8.0-tordroid.18, beta"></a>
   <a href="#will-it-work-on-my-tv"><img src="https://tordroid.com/b/Android%20TV%20%7C%20Google%20TV-8.0%2B-4fd6b8?style=flat&labelColor=0b2b24" alt="Android TV and Google TV 8.0 or later"></a>
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases"><img src="https://tordroid.com/badge/cleanyourtv.svg" alt="Downloads"></a>
   <a href="#what-this-app-does"><img src="https://tordroid.com/b/1%20GB%20emulator-passed-4fd6b8?style=flat&labelColor=0b2b24" alt="1 GB Android TV emulator: passed"></a>
@@ -74,6 +74,7 @@ Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. Pulse even tak
   needed up to 0.54. Does your TV have 1 GB? [Tell us how it runs](https://github.com/1tordroid/Tordroid-CleanYourTV/issues).
 - **Your own names and pictures.** Hold OK on a tile to rename it or give it another picture. One press brings the
   original back.
+- **Names for your inputs.** Hold OK on an input to call it PlayStation, or to hide it under More inputs.
 - **Uninstall from Home.** Hold OK on a tile to remove an app that is not part of the TV's system.
 - **Your own line.** Write a name or a few words under the clock and pick an emoji, all on the TV.
 - **Choose a theme on the TV.** Family, Pulse, Ridgelines, Stockholm and Tidal come with the app. You see each one over
@@ -127,11 +128,11 @@ Both editions are the same app and either installs over the other, with your the
 
 | Edition | Who it is for | File | SHA-256 of the APK |
 |---|---|---|---|
-| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.17.apk`, 1270 KB | `729bbe6027a89654f12e569a97d3600c82830f9a69dfee421090d64e06480f41` |
-| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.17.apk`, 1270 KB | `04bcdce6619ea06d3b440d16d82118410c9d6dbf316ee8b319833f6ef394e004` |
+| **Auto** (recommended) | Most TVs: it installs new releases by itself | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk`, 1274 KB | `adab0e476ba22d0122da21921ac0d925e14419543ed06623d949dbead815b12f` |
+| **Normal** | You update it yourself; no internet permission at all | `Tordroid-CleanYourTV-3.8.0-tordroid.18.apk`, 1270 KB | `5a22629d8ad84dba191d2769860d6bee6e931baf49cb3fac96dc7dc2110f5741` |
 
 Get it from **[cleanyourtv.tordroid.com](https://cleanyourtv.tordroid.com/)** or the
-[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.17). New versions are
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.18). New versions are
 announced on [Telegram](https://t.me/TordroidCleanYourTV).
 
 <details>
@@ -261,7 +262,7 @@ out and prints the lists that mention your model, with the command for each.
 
 Does a button on your remote open an app you never use? Give it a better job.
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
-separate app of about 165 KB for Android TV 7.0 or later, and it is in the same
+separate app of about 169 KB for Android TV 7.0 or later, and it is in the same
 [release](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest).
 
 ## Help and guides

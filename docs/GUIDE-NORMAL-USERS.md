@@ -131,6 +131,12 @@ Remote Mapper, change it in one of the two only. Opening the app from its own ti
 Hold **OK** on an app. **Rename** gives it your own name; **Original name** brings the first one back. **Change picture**
 offers the app's own icon and, if the TV has a photo or file picker, a picture of yours. **Original picture** undoes it.
 
+### Name or hide an input
+
+Open **Inputs** at the top right and hold **OK** on an input, for example HDMI 1. **Rename** gives it your own name, such as
+PlayStation; **Original name** brings the first one back. **Hide under More inputs** takes one you never use out of the
+list. To get it back, open **More inputs**, hold **OK** on it and choose **Show in the list again**.
+
 ### Add your own line (optional)
 
 1. On the home screen, hold **OK** on the **Settings** button (the gear).

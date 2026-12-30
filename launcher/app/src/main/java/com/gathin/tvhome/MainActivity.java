@@ -3874,21 +3874,25 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                         }
                         String deviceLabel = name == null || name.length() == 0 ? label : name + " \u00B7 " + label;
                         final String deviceId = device.getId();
+                        String key = InputLooks.key(info.getId(), deviceId, devices.size());
+                        deviceLabel = InputLooks.label(InputLooks.name(this, key), label, deviceLabel);
                         int state = hdmiStateBogus && !inputsCecStateOnly ? -1 : tim.getInputState(deviceId);
                         View row = addInputRow(rows, popup, R.drawable.ic_input, deviceLabel, state, () -> openInput(deviceId));
-                        if (connectedOnly && InputFold.folds(true, state)) fold(row, folded);
+                        editable(row, popup, key, deviceLabel);
+                        if (InputLooks.hidden(this, key) || connectedOnly && InputFold.folds(true, state)) fold(row, folded);
                     }
                     continue;
                 }
                 // The name given in Settings > Inputs (e.g. "MacBook Pro") goes first, the port after it.
-                if (named) label = custom + " \u00B7 " + label;
                 final String id = info.getId();
+                label = InputLooks.label(InputLooks.name(this, id), label, named ? custom + " \u00B7 " + label : label);
                 // Analog AV jacks have no hotplug detection, and some TVs report them as always connected
                 // (TCL Smart TV Pro G03 says "Connected" with nothing plugged in), so AV rows show no state.
                 int state = !hdmi || hdmiStateBogus ? -1 : tim.getInputState(id);
                 View row = addInputRow(rows, popup, hdmi ? R.drawable.ic_input : R.drawable.ic_av, label, state,
                         () -> openInput(id));
-                if (connectedOnly && InputFold.folds(hdmi, state)) fold(row, folded);
+                editable(row, popup, id, label);
+                if (InputLooks.hidden(this, id) || connectedOnly && InputFold.folds(hdmi, state)) fold(row, folded);
             }
         }
         if (!folded.isEmpty()) {
@@ -3967,6 +3971,38 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             View child = rows.getChildAt(i);
             if (child.getVisibility() == View.VISIBLE && child.isFocusable()) { child.requestFocus(); break; }
         }
+    }
+
+    /** Hold OK on an input: an own name, or away behind "More inputs" (InputLooks). */
+    private void editable(View row, PopupWindow popup, String key, String label) {
+        row.setOnLongClickListener(v -> {
+            popup.dismiss();
+            root.post(() -> showInputOptions(key, label));
+            return true;
+        });
+    }
+
+    private void showInputOptions(String key, String label) {
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (280 * density));
+        addRocketText(rows, label);
+        addSettingsMenuRow(rows, popup, R.string.tile_rename, () -> {
+            String own = InputLooks.name(this, key);
+            showNameDialog(label, own != null ? own : "", name -> InputLooks.setName(this, key, name),
+                    () -> root.post(() -> {
+                        if (inFront && openPopup == null) showInputs();   // not after Home or an app closed the window
+                    }));
+        });
+        boolean hidden = InputLooks.hidden(this, key);
+        addSettingsMenuRow(rows, popup, hidden ? R.string.input_show : R.string.input_hide, () -> {
+            InputLooks.setHidden(this, key, !hidden);
+            root.post(this::showInputs);
+        });
+        panel.setAlpha(0f);
+        popup.showAtLocation(root, Gravity.CENTER, 0, 0);
+        panel.animate().alpha(1f).setDuration(reducedMotion ? Motion.REDUCED_MS : 220).start();
+        for (int i = 0; i < rows.getChildCount(); i++) if (rows.getChildAt(i).requestFocus()) break;
     }
 
     private static void fold(View view, List<View> folded) {
@@ -4432,9 +4468,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     private void showRename(String key, String pkg) {
+        String own = TileLooks.name(this, pkg);
+        showNameDialog(appName(pkg), own != null ? own : adapter.labelAt(adapter.positionOf(key)), name -> {
+            TileLooks.setName(this, pkg, name);
+            tileChanged(key, pkg);
+        }, () -> {
+            int at = adapter.positionOf(key);
+            if (at >= 0) root.post(() -> focusTile(at));
+        });
+    }
+
+    /** One line to type a name in. save gets null for "Original name"; closed runs however the window goes. */
+    private void showNameDialog(CharSequence about, CharSequence current, java.util.function.Consumer<String> saveName, Runnable closed) {
         View panel = getLayoutInflater().inflate(R.layout.dialog_card_prompt, root, false);
         ((TextView) panel.findViewById(R.id.title)).setText(R.string.tile_rename);
-        ((TextView) panel.findViewById(R.id.body)).setText(appName(pkg));
+        ((TextView) panel.findViewById(R.id.body)).setText(about);
         for (int id : new int[] {R.id.names, R.id.hint, R.id.identity}) panel.findViewById(id).setVisibility(View.GONE);
         android.widget.EditText input = new android.widget.EditText(this);
         input.setSingleLine(true);
@@ -4444,8 +4492,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         input.setTextColor(Color.WHITE);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         input.setContentDescription(getString(R.string.tile_rename));
-        String own = TileLooks.name(this, pkg);
-        input.setText(own != null ? own : adapter.labelAt(adapter.positionOf(key)));
+        input.setText(current);
         input.setSelection(input.length());
         View body = panel.findViewById(R.id.body);
         ViewGroup column = (ViewGroup) body.getParent();
@@ -4456,19 +4503,18 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         save.setText(R.string.personal_line_save);
         Dialog dialog = cardDialog(panel);
         original.setOnClickListener(v -> {
+            saveName.accept(null);
             dialog.dismiss();
-            TileLooks.setName(this, pkg, null);
-            tileChanged(key, pkg);
         });
         save.setOnClickListener(v -> {
+            saveName.accept(input.getText().toString());
             dialog.dismiss();
-            TileLooks.setName(this, pkg, input.getText().toString());
-            tileChanged(key, pkg);
         });
+        input.setOnEditorActionListener((v, action, event) ->
+                action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE && save.performClick());
         dialog.setOnDismissListener(d -> {
             if (cardPrompt == dialog) cardPrompt = null;
-            int at = adapter.positionOf(key);
-            if (at >= 0) root.post(() -> focusTile(at));
+            closed.run();
         });
         dialog.getWindow().setGravity(Gravity.TOP);   // clear of the keyboard, so nothing has to move
         dialog.getWindow().getAttributes().y = (int) (32 * density);

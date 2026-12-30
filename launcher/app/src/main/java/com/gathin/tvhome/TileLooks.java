@@ -37,9 +37,14 @@ final class TileLooks {
 
     /** An empty name is the app's own again. */
     static void setName(Context ctx, String pkg, String name) {
-        String clean = name == null ? "" : name.trim();
+        String clean = clean(name);
         if (clean.isEmpty()) prefs(ctx).edit().remove(NAME + pkg).apply();
-        else prefs(ctx).edit().putString(NAME + pkg, clean.length() > MAX_NAME ? clean.substring(0, MAX_NAME) : clean).apply();
+        else prefs(ctx).edit().putString(NAME + pkg, clean).apply();
+    }
+
+    static String clean(String name) {
+        String clean = name == null ? "" : name.trim();
+        return clean.length() > MAX_NAME ? clean.substring(0, MAX_NAME) : clean;
     }
 
     static boolean usesIcon(Context ctx, String pkg) {

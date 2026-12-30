@@ -4,6 +4,35 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.18 (2026-12-30): your own names for HDMI inputs
+
+Normal and Auto editions: the same app, signing key and version code (34), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.18).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.18.apk` | 1,300,341 | `5a22629d8ad84dba191d2769860d6bee6e931baf49cb3fac96dc7dc2110f5741` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.18.apk` | 1,304,493 | `adab0e476ba22d0122da21921ac0d925e14419543ed06623d949dbead815b12f` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.9.apk` | 173,471 | `2b41790d75f5a47535756c567bdcd0874f2da66cf7003248172456b335e8c23c` |
+
+**New:**
+- Give your inputs their own names. Open Inputs, hold OK on HDMI 1, choose Rename and type, for example, PlayStation.
+  The list then shows "PlayStation · HDMI 1". The TV's own settings stay as they are.
+- Hide an input you never use: hold OK on it and choose Hide under More inputs. It is never lost: open More inputs,
+  hold OK on it and choose Show in the list again.
+
+**Better:**
+- When you rename an app or an input, the tick on the TV's keyboard now saves the name.
+- Security and stability improvements.
+
+**Fixed:**
+- In the setup guide, a long text could push the buttons partly off the screen. The text now gets a little smaller, so
+  the buttons are always in full view.
+
+**Remote Mapper 1.0.0-beta.9:** when a new version is ready, it offers Update now or Exit. The buttons on your remote keep
+working until you update. Security and stability improvements.
+
 ## v3.8.0-tordroid.17 (2026-12-30): your theme stays, even when the TV cannot read it for a moment
 
 Normal and Auto editions: the same app, signing key and version code (33), so either installs over the other and over

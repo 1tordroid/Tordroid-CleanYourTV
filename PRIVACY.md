@@ -3,7 +3,7 @@
 # Privacy policy
 
 Last updated: 30 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
-Auto editions, version 3.8.0-tordroid.17 and later. Terms of use: [TERMS.md](TERMS.md).
+Auto editions, version 3.8.0-tordroid.18 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
 

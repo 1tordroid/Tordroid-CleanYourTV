@@ -267,6 +267,8 @@
     <string name="remote_buttons_leave" translatable="false">Leave as it is</string>
     <string name="remote_buttons_live_tv" translatable="false">Droid Stream Live TV</string>
     <string name="tile_rename" translatable="false">Rename</string>
+    <string name="input_hide" translatable="false">Hide under More inputs</string>
+    <string name="input_show" translatable="false">Show in the list again</string>
     <string name="tile_original_name" translatable="false">Original name</string>
     <string name="tile_picture" translatable="false">Change picture</string>
     <string name="tile_picture_for" translatable="false">Picture for %1$s</string>
@@ -278,5 +280,5 @@
     <string name="redirect_card_off_body" translatable="false">It was on before, so the Home button now opens Google TV\'s home again. To get this home back, open Accessibility settings, choose “Tordroid CleanYourTV Home button” and switch it on.</string>
     <string name="whats_new_done" translatable="false">Got it</string>
     <string name="whats_new_title" translatable="false">New in %1$s</string>
-    <string name="whats_new_body" translatable="false">Home keeps your theme and your choices when the TV cannot read them for a moment.\n\nInputs without a name of their own now show their port, for example HDMI 1.\n\nHold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
+    <string name="whats_new_body" translatable="false">Give your inputs their own names: open Inputs, hold OK on HDMI 1 and call it PlayStation, for example.\n\nThe same menu hides an input you never use. It stays under More inputs.\n\nHold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
 </resources>

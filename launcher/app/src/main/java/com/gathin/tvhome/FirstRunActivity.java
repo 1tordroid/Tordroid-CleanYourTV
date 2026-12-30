@@ -10,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -162,7 +163,8 @@ public final class FirstRunActivity extends Activity {
         TextView t = text(title, 34, Color.WHITE);
         t.setPadding(0, dp(8), 0, dp(18));
         page.addView(t);
-        page.addView(text(body, 18, 0xFFD5DCE2));
+        TextView words = text(body, 18, 0xFFD5DCE2);
+        page.addView(words);
         LinearLayout buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         buttons.setGravity(Gravity.START);
@@ -173,6 +175,14 @@ public final class FirstRunActivity extends Activity {
         TextView a = button(first, onFirst);
         buttons.addView(a, buttonParams());
         if (second != null) buttons.addView(button(second, onSecond), buttonParams());
+        // A long step must not push its buttons off the screen: its text gets smaller until everything fits.
+        android.util.DisplayMetrics screen = getResources().getDisplayMetrics();
+        for (int sp = 17; sp >= 13; sp--) {
+            page.measure(View.MeasureSpec.makeMeasureSpec(screen.widthPixels, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            if (page.getMeasuredHeight() <= screen.heightPixels) break;
+            words.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        }
         a.requestFocus();
     }
 
