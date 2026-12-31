@@ -258,7 +258,7 @@ out and prints the lists that mention your model, with the command for each.
 
 ## Remote Mapper
 
-<a href="https://github.com/1tordroid/Tordroid-Remote-Mapper"><img src="docs/tordroid/feat-mapper.webp" width="820" alt="Make that button useful: Remote Mapper settings on a TV, with the line Xiaomi TV+ opens Droid Stream: Live TV enlarged"></a>
+<a href="https://github.com/1tordroid/Tordroid-Remote-Mapper"><img src="docs/tordroid/feat-mapper.webp" width="820" alt="Make that button useful: Remote Mapper settings on a TV, with the line Xiaomi TV+ opens Droid Stream: Live TV marked"></a>
 
 Does a button on your remote open an app you never use? Give it a better job.
 **[Tordroid Remote Mapper](https://github.com/1tordroid/Tordroid-Remote-Mapper)** makes it open the app you want. It is a
