@@ -9,7 +9,7 @@ go to this fork's repository, through its **Security** tab (private vulnerabilit
 upstream launcher or tools go to upstream, as described further down.
 
 **What the app may do.** The Normal edition of Tordroid CleanYourTV has **no `INTERNET` permission** and no network
-code, no analytics, no ads and no tracking. It asks for the same small set of permissions as upstream's launcher. It
+code, no analytics and no tracking. It asks for the same small set of permissions as upstream's launcher. It
 stores only its settings, your line and the theme files on the TV. The full list of permissions, what each one is for, and what
 the app keeps is in the [privacy policy](PRIVACY.md).
 
