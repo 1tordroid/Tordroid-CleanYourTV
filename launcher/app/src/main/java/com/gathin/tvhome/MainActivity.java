@@ -3957,7 +3957,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             addInputRow(rows, popup, R.drawable.ic_livetv, getString(R.string.live_tv), -1, () -> open(liveTvIntent));
         }
         if (rows.getChildCount() == 0) {
-            Toast.makeText(this, R.string.no_inputs, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.no_inputs) + ". " + getString(R.string.no_inputs_next), Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -5102,7 +5102,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** Dropdown under the Settings pill (hold OK): every discovered card, its package and key; OK toggles Shown and Hidden. */
     private void showModuleCards() {
         if (cards.isEmpty() || !CardFeature.working()) {
-            Toast.makeText(this, R.string.no_module_cards, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.no_module_cards) + ". " + getString(R.string.no_module_cards_next), Toast.LENGTH_LONG).show();
             return;
         }
         CardFeature.run(() -> {

@@ -25,11 +25,19 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 /**
  * Tordroid-CleanYourTV: Continue watching, over the lower half of Home. The posters stand still, are read once at the
@@ -40,6 +48,10 @@ public final class FilmRowActivity extends Activity {
     /** Behind a title without a picture. */
     private static final int[] PLAIN = {0xFF8D3B2A, 0xFF2F6F63, 0xFFB07A2C, 0xFF4A4F86, 0xFF7D3557, 0xFF56643A};
     private final ExecutorService worker = Executors.newFixedThreadPool(2);
+    /** Apart from worker, so a slow source never holds up the pictures the TV already has. */
+    private final ExecutorService web = Executors.newFixedThreadPool(2);
+    /** Sources that did not answer: not asked again while this page is open. */
+    private final Set<String> down = ConcurrentHashMap.newKeySet();
     private float density;
     private LinearLayout row;
     private TextView empty;
@@ -82,6 +94,7 @@ public final class FilmRowActivity extends Activity {
         worker.execute(() -> {
             List<FilmRow.Film> films = FilmRow.read(getApplicationContext());
             runOnUiThread(() -> show(films));
+            PosterCache.tidy(PosterCache.dir(this), System.currentTimeMillis());
         });
     }
 
@@ -137,10 +150,56 @@ public final class FilmRowActivity extends Activity {
             return true;
         });
         if (film.poster != null) worker.execute(() -> {
-            Bitmap picture = poster(film.poster, width, height);
-            if (picture != null) runOnUiThread(() -> poster.setImageBitmap(picture));
+            boolean onWeb = film.poster.startsWith("https:");
+            File kept = PosterCache.file(PosterCache.dir(this), film.poster);
+            Bitmap known = onWeb ? kept(kept) : poster(film.poster, width, height);
+            show(poster, known);
+            // A damaged copy gives no picture and is fetched again, however young it is.
+            if (!onWeb || FilmRow.net == null || known != null && PosterCache.fresh(kept, System.currentTimeMillis())) return;
+            try {
+                web.execute(() -> {
+                    Bitmap picture = poster(film.poster, width, height);
+                    show(poster, picture);
+                    if (picture != null) keep(picture, kept);
+                });
+            } catch (RejectedExecutionException closed) {
+                // the page is gone
+            }
         });
         return card;
+    }
+
+    private void show(ImageView view, Bitmap picture) {
+        if (picture != null) runOnUiThread(() -> view.setImageBitmap(picture));
+    }
+
+    private static BitmapFactory.Options small() {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inPreferredConfig = Bitmap.Config.RGB_565;
+        return options;
+    }
+
+    private static Bitmap kept(File file) {
+        try {
+            return BitmapFactory.decodeFile(file.getPath(), small());
+        } catch (OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    /** Written beside its place and renamed, so a half-written picture is never shown. */
+    private static void keep(Bitmap picture, File file) {
+        File part = new File(file.getPath() + ".part");
+        //noinspection ResultOfMethodCallIgnored
+        file.getParentFile().mkdirs();
+        boolean whole;
+        try (FileOutputStream out = new FileOutputStream(part)) {
+            whole = picture.compress(Bitmap.CompressFormat.JPEG, 88, out);
+        } catch (IOException | OutOfMemoryError full) {
+            whole = false;
+        }
+        //noinspection ResultOfMethodCallIgnored
+        if (!whole || !part.renameTo(file)) part.delete();
     }
 
     private void open(FilmRow.Film film) {
@@ -162,8 +221,15 @@ public final class FilmRowActivity extends Activity {
             Uri uri = Uri.parse(address);
             if ("https".equals(uri.getScheme())) {
                 FilmRow.Net net = FilmRow.net;
-                if (net == null) return null;
-                data = net.get(address, MAX_POSTER);
+                if (net == null || down.contains(uri.getHost())) return null;
+                try {
+                    data = net.get(address, MAX_POSTER);
+                } catch (IOException e) {
+                    // No connection is about the source; anything else (404, too large) is about this one picture.
+                    if (e instanceof UnknownHostException || e instanceof SocketException
+                            || e instanceof SocketTimeoutException) down.add(uri.getHost());
+                    return null;
+                }
             } else if ("content".equals(uri.getScheme()) || "android.resource".equals(uri.getScheme())) {
                 try (InputStream in = getContentResolver().openInputStream(uri)) {
                     data = in == null ? null : read(in);
@@ -172,12 +238,11 @@ public final class FilmRowActivity extends Activity {
                 return null;
             }
             if (data == null || isDestroyed()) return null;
-            BitmapFactory.Options options = new BitmapFactory.Options();
+            BitmapFactory.Options options = small();
             options.inJustDecodeBounds = true;
             BitmapFactory.decodeByteArray(data, 0, data.length, options);
             options.inSampleSize = sample(options.outWidth, options.outHeight, width, height);
             options.inJustDecodeBounds = false;
-            options.inPreferredConfig = Bitmap.Config.RGB_565;
             return BitmapFactory.decodeByteArray(data, 0, data.length, options);
         } catch (IOException | RuntimeException | OutOfMemoryError e) {
             return null;   // the card keeps its colour and its title
@@ -231,6 +296,7 @@ public final class FilmRowActivity extends Activity {
     @Override
     protected void onDestroy() {
         worker.shutdownNow();
+        web.shutdownNow();
         super.onDestroy();
     }
 

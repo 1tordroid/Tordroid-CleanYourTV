@@ -10,7 +10,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
 import android.view.accessibility.AccessibilityNodeInfo;
 
 import java.util.ArrayDeque;
@@ -25,7 +24,6 @@ import java.util.List;
  * presses Force stop and OK there. It looks at the TV's settings app only, and only while it is closing.
  */
 final class AppCloser {
-    private static final String TAG = "AppCloser";
     private static final long LOOK_EVERY_MS = 120;
     /** A page that never shows the button: leave that app and go on. */
     private static final long APP_LIMIT_MS = 8000;
@@ -133,7 +131,6 @@ final class AppCloser {
                 return;
             }
             AccessibilityNodeInfo root = service.getRootInActiveWindow();
-            trace(root);
             // Another window is in front (the owner pressed something): nothing is read or pressed there.
             if (root != null && settings.contentEquals(String.valueOf(root.getPackageName()))) {
                 if (step == FIND) {
@@ -156,21 +153,6 @@ final class AppCloser {
             handler.postDelayed(this, LOOK_EVERY_MS);
         }
     };
-
-    /** Silent unless asked for on the TV: setprop log.tag.AppCloser DEBUG. */
-    private void trace(AccessibilityNodeInfo root) {
-        if (!Log.isLoggable(TAG, Log.DEBUG)) return;
-        StringBuilder seen = new StringBuilder();
-        list(root, seen, 0);
-        Log.d(TAG, pkg + " step " + step + " root " + (root == null ? "none" : root.getPackageName()) + " wants " + settings
-                + " " + (step == FIND ? stopTexts : okTexts) + ":" + seen);
-    }
-
-    private static void list(AccessibilityNodeInfo node, StringBuilder out, int depth) {
-        if (node == null || depth > 25 || out.length() > 1500) return;
-        if (node.getText() != null) out.append(" [").append(node.getText()).append(node.isClickable() ? " c" : "").append(node.isEnabled() ? "" : " off").append(']');
-        for (int i = 0; i < node.getChildCount(); i++) list(node.getChild(i), out, depth + 1);
-    }
 
     /** The pressable row or button that carries exactly one of these texts. */
     private static AccessibilityNodeInfo button(AccessibilityNodeInfo root, List<String> texts) {

@@ -40,4 +40,12 @@ public class UpdaterTest {
     public void sha256MatchesTheKnownValue() throws Exception {
         assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", Updater.sha256(new byte[0]));
     }
+
+    @Test
+    public void waitsLongerAfterEachFailureInARow() {
+        assertEquals(Updater.RETRY_MS, Updater.retryAfter(1));
+        assertEquals(2 * Updater.RETRY_MS, Updater.retryAfter(2));
+        assertEquals(4 * Updater.RETRY_MS, Updater.retryAfter(3));
+        assertEquals(4 * Updater.RETRY_MS, Updater.retryAfter(Integer.MAX_VALUE));
+    }
 }

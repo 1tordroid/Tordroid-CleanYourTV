@@ -84,7 +84,7 @@ public final class TamperGuard extends ContentProvider {
 
     /** A debugger, a tracer, or hooking code loaded into this process. */
     private static boolean foreignCode() {
-        if (Debug.isDebuggerConnected()) return true;
+        if (Debug.isDebuggerConnected() || !HookSigns.answersRight()) return true;
         if (anyLine("/proc/self/status", true)) return true;
         if (anyLine("/proc/self/maps", false)) return true;
         if (HookSigns.inStack(new Throwable().getStackTrace())) return true;
@@ -123,6 +123,11 @@ public final class TamperGuard extends ContentProvider {
             signers = legacy;
         }
         if (signers == null) return true;
+        // A certificate that is nobody's must not match: if it does, the comparison itself was changed.
+        return anyMatches(signers, expected) && !anyMatches(signers, "0");
+    }
+
+    private static boolean anyMatches(Signature[] signers, String expected) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         for (Signature sig : signers) {
             StringBuilder hex = new StringBuilder();

@@ -45,4 +45,9 @@ public class HookSignsTest {
         assertEquals(0, HookSigns.tracerPid("Name:\tcom.tordroid.cleanyourtv"));
         assertEquals(0, HookSigns.tracerPid("TracerPid:\tnope"));
     }
+
+    @Test
+    public void theChecksAnswerKnownQuestionsRight() {
+        assertTrue(HookSigns.answersRight());
+    }
 }

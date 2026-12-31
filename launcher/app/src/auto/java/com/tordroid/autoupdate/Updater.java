@@ -53,14 +53,24 @@ public final class Updater {
         new Thread(() -> {
             try {
                 check(context);
+                prefs.edit().remove("fails").apply();
             } catch (Exception e) {
                 Log.w(TAG, "update check failed: " + e);
                 // Often just the network not up yet after a restart: try again soon, not tomorrow.
-                prefs.edit().putLong("last_check", now - DAY_MS + RETRY_MS).apply();
+                int fails = prefs.getInt("fails", 0) + 1;
+                prefs.edit().putInt("fails", fails).putLong("last_check", now - DAY_MS + retryAfter(fails)).apply();
             } finally {
                 running = false;
             }
         }, "auto-update").start();
+    }
+
+    /**
+     * Pure, unit-tested: half an hour after the first failure in a row, then one hour, then two. No longer: a check
+     * that only ever falls into the first seconds after a restart would never find the network up.
+     */
+    static long retryAfter(int fails) {
+        return RETRY_MS << Math.max(0, Math.min(fails - 1, 2));
     }
 
     private static void check(Context context) throws Exception {

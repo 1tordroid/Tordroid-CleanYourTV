@@ -2,8 +2,8 @@
 
 # Privacy policy
 
-Last updated: 30 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
-Auto editions, version 3.8.0-tordroid.18 and later. Terms of use: [TERMS.md](TERMS.md).
+Last updated: 31 December 2026. Applies to the Tordroid CleanYourTV app (`com.tordroid.cleanyourtv`), Normal and
+Auto editions, version 3.8.0-tordroid.19 and later. Terms of use: [TERMS.md](TERMS.md).
 
 ## In short
 
@@ -24,6 +24,8 @@ Auto editions, version 3.8.0-tordroid.18 and later. Terms of use: [TERMS.md](TER
 - The names and pictures you gave to tiles, and the remote buttons you set up. A picture you choose is copied small into
   the app's private storage; the app can read only the one you pick.
 - If you took titles out of Continue watching, which ones, in the app's private storage.
+- Auto edition, with Continue watching on: small copies of its web posters, 4 MB at most, in the app's private storage.
+  Copies older than 30 days are deleted when you open the row, and all of them when you switch the row off.
 - The theme files (pictures and colours), in the app's folder `Android/data/com.tordroid.cleanyourtv/files`.
 
 To read the list of apps it shows as tiles, the app asks Android which apps are installed. That list is used on
@@ -71,8 +73,8 @@ To stop it, use the Normal edition, which installs over the Auto edition and kee
 ## Continue watching and its posters
 
 Continue watching is off until you switch it on in Launcher settings. An app that shares a title often gives its poster as
-a web address. The Auto edition then loads that picture from the address the app gave, over https, each time you open the
-row. The server that holds the picture sees the TV's IP address and which picture was asked for, as with any web page. The
+a web address. The Auto edition then loads that picture from the address the app gave, over https, when you open the
+row, and keeps a small copy on the TV. It asks for the same picture again after a week. The server that holds the picture sees the TV's IP address and which picture was asked for, as with any web page. The
 request carries no account, no ID and no list of what you watched. The Normal edition loads nothing from the web and shows
 the title without that picture. Anyone who can see the TV can see the row while it is open.
 

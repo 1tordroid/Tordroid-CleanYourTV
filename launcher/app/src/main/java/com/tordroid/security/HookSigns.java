@@ -40,6 +40,18 @@ final class HookSigns {
         return false;
     }
 
+    /**
+     * Asks the checks above what they must answer. A hook that makes one of them always say "nothing found" is
+     * itself found this way, whatever tool placed it.
+     */
+    static boolean answersRight() {
+        String known = MAPPED[0];
+        return mappedLine("7f00-7f01 r-xp 0 0:0 1 /data/" + known + ".so") && !mappedLine("7f00-7f01 r-xp 0 0:0 1 /system/lib/libc.so")
+                && inStack(new StackTraceElement[] {new StackTraceElement(STACK[0] + "x", "a", null, 0)})
+                && !inStack(new StackTraceElement[] {new StackTraceElement("android.app.Activity", "a", null, 0)})
+                && tracerPid("TracerPid:\t7") == 7 && tracerPid("TracerPid:\t0") == 0;
+    }
+
     /** The TracerPid value from a /proc/self/status line, or 0 when the line is something else. */
     static int tracerPid(String statusLine) {
         if (statusLine == null || !statusLine.startsWith("TracerPid:")) return 0;

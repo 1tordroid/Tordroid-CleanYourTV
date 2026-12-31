@@ -57,11 +57,15 @@ public final class FilmRow {
     }
 
     static boolean on(Context ctx) {
-        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false) && allowed(ctx);
+        if (!ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)) return false;
+        if (allowed(ctx)) return true;
+        PosterCache.clear(PosterCache.dir(ctx));   // the permission was taken back in Android's settings
+        return false;
     }
 
     static void set(Context ctx, boolean on) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, on).apply();
+        if (!on) PosterCache.clear(PosterCache.dir(ctx));
     }
 
     static boolean allowed(Context ctx) {
@@ -120,6 +124,8 @@ public final class FilmRow {
         Set<String> gone = new HashSet<>(prefs.getStringSet(GONE, new HashSet<>()));
         if (gone.size() > 200) gone.clear();
         gone.add(film.key());
+        //noinspection ResultOfMethodCallIgnored
+        if (film.poster != null) PosterCache.file(PosterCache.dir(ctx), film.poster).delete();
         prefs.edit().putStringSet(GONE, gone).apply();
     }
 

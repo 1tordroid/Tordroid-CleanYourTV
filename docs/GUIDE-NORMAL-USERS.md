@@ -176,7 +176,8 @@ other apps. OK opens the title in its app. Hold OK to take it out of the row.
 
 - An app shows there only if it shares its titles with home screens. Not every app does.
 - Everyone in the room can see the row while it is open.
-- Posters from the web show in the Auto edition. The Normal edition has no internet permission and shows the titles.
+- Posters from the web show in the Auto edition, which keeps small copies on the TV, so they are there at once the next
+  time. The Normal edition has no internet permission and shows the titles.
 
 ### Close apps with the rocket
 

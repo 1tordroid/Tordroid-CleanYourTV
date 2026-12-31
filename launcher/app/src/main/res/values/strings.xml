@@ -126,7 +126,10 @@
     <string name="gear_hint_press" translatable="false">Press OK: TV settings</string>
     <string name="gear_hint_hold" translatable="false">Hold OK: launcher settings, edit dock, reorder apps</string>
     <string name="gear_hint_done" translatable="false">Got it, open TV settings</string>
-    <string name="rocket_none" translatable="false">No apps opened from Home yet</string>
+    <string name="rocket_none" translatable="false">No apps opened from Home yet. Open one and it is listed here.</string>
+    <string name="no_inputs_next" translatable="false">Switch on the device connected to HDMI and open Inputs again. TV boxes often have no inputs.</string>
+    <string name="library_empty_next" translatable="false">Install an app from the Play Store, then open this page again.</string>
+    <string name="no_module_cards_next" translatable="false">A card appears here after you install an add-on app that has one.</string>
     <string name="tile_uninstall" translatable="false">Uninstall</string>
     <string name="tile_add_to_dock">Put in top row</string>
     <string name="tile_replace_in_dock">Replace with another app</string>
@@ -280,5 +283,5 @@
     <string name="redirect_card_off_body" translatable="false">It was on before, so the Home button now opens Google TV\'s home again. To get this home back, open Accessibility settings, choose “Tordroid CleanYourTV Home button” and switch it on.</string>
     <string name="whats_new_done" translatable="false">Got it</string>
     <string name="whats_new_title" translatable="false">New in %1$s</string>
-    <string name="whats_new_body" translatable="false">Give your inputs their own names: open Inputs, hold OK on HDMI 1 and call it PlayStation, for example.\n\nThe same menu hides an input you never use. It stays under More inputs.\n\nHold OK on the gear for Remote buttons, and hold OK on an app to rename it or change its picture.</string>
+    <string name="whats_new_body" translatable="false">In the Auto edition, Continue watching keeps its posters, so they are there at once even when the internet is slow.\n\nEmpty pages now say what to do next.\n\nHold OK on the gear for Remote buttons, on an app to rename it, and on an input to give it your own name.</string>
 </resources>

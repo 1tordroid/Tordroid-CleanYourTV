@@ -335,7 +335,7 @@ final class AppLibraryDialog {
 
     private void heading(String text) {
         TextView title = text(text, 18, 0xFFFFFFFF);
-        title.setMaxLines(1);
+        title.setMaxLines(4);
         title.setEllipsize(TextUtils.TruncateAt.END);
         title.setPadding(dp(12), dp(10), dp(12), dp(8));
         panel.addView(title, new LinearLayout.LayoutParams(-1, -2));
@@ -380,7 +380,7 @@ final class AppLibraryDialog {
         panel.setFocusableInTouchMode(apps.isEmpty());
         if (apps.isEmpty()) {
             instructions.setVisibility(View.GONE);
-            heading(activity.getString(R.string.library_empty));
+            heading(activity.getString(R.string.library_empty) + ". " + activity.getString(R.string.library_empty_next));
             panel.setFocusableInTouchMode(true);
             panel.requestFocus();
             return;

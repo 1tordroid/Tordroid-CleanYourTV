@@ -4,6 +4,30 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.19 (2026-12-31): Continue watching keeps its posters
+
+Normal and Auto editions: the same app, signing key and version code (35), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.19).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.19.apk` | 1,300,341 | `753c3a6e802477698a0f59955b51d6aeab116dae3e4ba5038ae7998e311483c4` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.19.apk` | 1,308,589 | `f8c49a30a16f77461cc3acb77e7ce5b06bdfa18cf7791fe7091e0c5f01f9ee27` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.10.apk` | 173,471 | `df7d99685b0da46de7f186ae009ff569e2a1cae4b91c5a5f9c18025f0f9175a1` |
+
+**Better:**
+- Continue watching in the Auto edition keeps its web posters on the TV for a while. They are there at once when you open
+  the page again, also without internet. They take 4 MB at most and go when you switch Continue watching off.
+- When a list is empty, it now says what to do next: Inputs, All apps, module cards and the rocket.
+- The buttons on the update page grow with large text.
+- After failed update checks, the Auto edition waits longer each time before it asks again.
+
+**Also:** security and stability improvements.
+
+**Remote Mapper 1.0.0-beta.10:** the update page says more clearly what to do when your TV asks the first time, and its
+buttons grow with large text. After failed update checks it waits longer each time. Security and stability improvements.
+
 ## v3.8.0-tordroid.18 (2026-12-30): your own names for HDMI inputs
 
 Normal and Auto editions: the same app, signing key and version code (34), so either installs over the other and over

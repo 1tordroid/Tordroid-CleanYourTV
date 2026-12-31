@@ -106,7 +106,8 @@ public final class UpdateActivity extends Activity {
         button.setBackground(look);
         button.setTextColor(new ColorStateList(new int[][] {{android.R.attr.state_focused}, {}}, new int[] {0xFF15161A, 0xFFF4F2EC}));
         button.setPadding((int) (22 * dp), 0, (int) (22 * dp), 0);
-        LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (int) (44 * dp));
+        button.setMinHeight((int) (44 * dp));   // taller with large text
+        LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         at.setMarginEnd((int) (10 * dp));
         row.addView(button, at);
         return button;
