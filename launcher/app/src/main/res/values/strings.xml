@@ -240,7 +240,7 @@
     <string name="personal_line_preview" translatable="false">Preview</string>
     <string name="personal_line_saved" translatable="false">Saved</string>
     <string name="first_run_welcome_title" translatable="false">Welcome to Tordroid CleanYourTV</string>
-    <string name="first_run_welcome_body" translatable="false">A clean home screen for your TV, without ads. Four short steps set it up. You can skip any of them and do them later in Launcher settings.</string>
+    <string name="first_run_welcome_body" translatable="false">A clean home screen for your TV. Four short steps set it up. You can skip any of them and do them later in Launcher settings.</string>
     <string name="first_run_begin" translatable="false">Begin</string>
     <string name="first_run_skip" translatable="false">Skip</string>
     <string name="first_run_step" translatable="false">Step %1$d of 4</string>
