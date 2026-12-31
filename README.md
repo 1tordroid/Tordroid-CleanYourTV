@@ -1,4 +1,4 @@
-<p align="center"><a href="https://cleanyourtv.tordroid.com/"><img src="docs/look/banner.webp" width="100%" alt="CleanYourTV: Press Home. See your own things. Your picture and your own words, five themes, a tile of your own, close apps to free memory, names for your HDMI inputs, a new job for a remote button with Remote Mapper, Lite mode for TVs with 1 GB. No ads, no tracking. 1.3 MB, for Android TV and Google TV 8.0 or later."></a><br><sub>Real screens. App names and logos belong to their owners. They are not connected with this project.</sub></p>
+<p align="center"><a href="https://cleanyourtv.tordroid.com/"><img src="docs/look/banner.webp" width="100%" alt="CleanYourTV: Press Home. See your own things. Your picture and your own words, five themes, a tile of your own, close apps to free memory, names for your HDMI inputs, a new job for a remote button with Remote Mapper, Lite mode for TVs with 1 GB. No account, no tracking. 1.3 MB, for Android TV and Google TV 8.0 or later."></a><br><sub>Real screens. App names and logos belong to their owners. They are not connected with this project.</sub></p>
 
 <p align="center">
   <a href="https://github.com/1tordroid/Tordroid-CleanYourTV/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/look/btn-download-dark.webp"><img src="docs/look/btn-download-light.webp" width="165" alt="Download"></picture></a>
@@ -26,7 +26,7 @@
 
 <p align="center"><b>Gathin opened the door. We furnished the home.</b><br><sub>Made by Tordroid. An independent fork of <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV by Gathin</a>, with thanks.</sub></p>
 
-You press Home, and the TV shows you what it wants to sell. This app changes that. **Press Home and you get your own apps, your own picture and a line of your own words.** No ads, and no rows you did not ask for. The remote's Home, YouTube, Settings and volume buttons keep working, and it is made to stay quick on TVs with little memory too.
+You press Home, and the TV shows you what it wants to sell. This app changes that. **Press Home and you get your own apps, your own picture and a line of your own words.** No rows you did not ask for. The remote's Home, YouTube, Settings and volume buttons keep working, and it is made to stay quick on TVs with little memory too.
 
 ## One press, another mood
 

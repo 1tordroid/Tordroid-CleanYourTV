@@ -7,7 +7,7 @@ Auto editions, version 3.8.0-tordroid.19 and later. Terms of use: [TERMS.md](TER
 
 ## In short
 
-- No account, no sign-in, no payments, no ads, no analytics, no crash reporting and no tracking.
+- No account, no sign-in, no analytics, no crash reporting and no tracking.
 - The app contains no third-party SDKs. Its only libraries are Android's own (AndroidX RecyclerView and
   DynamicAnimation).
 - Everything the app keeps stays on your TV. We, the developer, receive nothing from the app.
