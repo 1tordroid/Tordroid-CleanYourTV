@@ -153,7 +153,7 @@ public final class FirstRunActivity extends Activity {
                 break;
             default:
                 title = getString(R.string.first_run_welcome_title);
-                body = getString(R.string.first_run_welcome_body) + "\n\n" + getString(R.string.credits);
+                body = getString(R.string.first_run_welcome_body);
                 first = getString(R.string.first_run_begin);
                 second = getString(R.string.first_run_skip);
                 onFirst = () -> move(FirstRunSteps.NEXT);
@@ -175,6 +175,7 @@ public final class FirstRunActivity extends Activity {
         TextView a = button(first, onFirst);
         buttons.addView(a, buttonParams());
         if (second != null) buttons.addView(button(second, onSecond), buttonParams());
+        if (step == FirstRunSteps.WELCOME) addAbout();
         // A long step must not push its buttons off the screen: its text gets smaller until everything fits.
         android.util.DisplayMetrics screen = getResources().getDisplayMetrics();
         for (int sp = 17; sp >= 13; sp--) {
@@ -184,6 +185,30 @@ public final class FirstRunActivity extends Activity {
             words.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         }
         a.requestFocus();
+    }
+
+    /** Who made it, under the first step: the two links, then the credits. */
+    private void addAbout() {
+        TextView by = text(getString(R.string.made_by), 15, 0xFFACB8C1);
+        by.setPadding(0, dp(28), 0, dp(8));
+        page.addView(by);
+        LinearLayout links = new LinearLayout(this);
+        links.addView(button(getString(R.string.made_by_github), () -> web("github.com/1tordroid")), buttonParams());
+        links.addView(button(getString(R.string.made_by_site), () -> web("tordroid.com")), buttonParams());
+        page.addView(links);
+        TextView credits = text(getString(R.string.credits), 13, 0xFFACB8C1);
+        credits.setPadding(0, dp(16), 0, 0);
+        page.addView(credits);
+    }
+
+    /** Opens a web page; a TV without a browser gets the address to read instead. */
+    private void web(String address) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://" + address)));
+        } catch (RuntimeException e) {
+            android.widget.Toast.makeText(this, getString(R.string.made_by_no_browser, address),
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private void setUp() {

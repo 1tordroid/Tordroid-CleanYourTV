@@ -8,7 +8,7 @@ import android.content.pm.PackageManager;
 /** Tordroid-CleanYourTV: one card after an update says what is new. Its text is in the app: nothing is fetched. */
 final class WhatsNew {
     /** The versionCode that strings whats_new_* describe; raise it together with the text. */
-    static final int TEXT_FOR = 35;
+    static final int TEXT_FOR = 36;
     private static final String SEEN = "whats_new_seen";
 
     private WhatsNew() {

@@ -257,7 +257,11 @@
     <string name="first_run_start" translatable="false">Start</string>
     <string name="first_run_settings" translatable="false">Setup guide</string>
     <string name="first_run_settings_help" translatable="false">The first-start steps again: the Home button helper, Home and the theme, your own line.</string>
-    <string name="credits" translatable="false">Made by Tordroid: tordroid.com\nAn independent fork of CleanYourTV by Gathin (MIT licence), with thanks: github.com/Gathin23/cleanyourtv\nCode and releases: github.com/1tordroid/Tordroid-CleanYourTV\nSupport on Telegram: t.me/TordroidCleanYourTV</string>
+    <string name="made_by" translatable="false">by Tordroid</string>
+    <string name="made_by_github" translatable="false">GitHub: 1tordroid</string>
+    <string name="made_by_site" translatable="false">tordroid.com</string>
+    <string name="made_by_no_browser" translatable="false">No browser on this TV. Open %1$s on your phone.</string>
+    <string name="credits" translatable="false">An independent fork of CleanYourTV by Gathin (MIT licence), with thanks: github.com/Gathin23/cleanyourtv\nCode and releases: github.com/1tordroid/Tordroid-CleanYourTV\nSupport on Telegram: t.me/TordroidCleanYourTV</string>
     <!-- Tordroid-CleanYourTV: remote buttons, a tile's own name and picture, what is new -->
     <string name="rocket_asked" translatable="false">Android was asked to close them. %1$d MB freed.</string>
     <string name="remote_buttons" translatable="false">Remote buttons</string>
@@ -283,5 +287,5 @@
     <string name="redirect_card_off_body" translatable="false">It was on before, so the Home button now opens Google TV\'s home again. To get this home back, open Accessibility settings, choose “Tordroid CleanYourTV Home button” and switch it on.</string>
     <string name="whats_new_done" translatable="false">Got it</string>
     <string name="whats_new_title" translatable="false">New in %1$s</string>
-    <string name="whats_new_body" translatable="false">In the Auto edition, Continue watching keeps its posters, so they are there at once even when the internet is slow.\n\nEmpty pages now say what to do next.\n\nHold OK on the gear for Remote buttons, on an app to rename it, and on an input to give it your own name.</string>
+    <string name="whats_new_body" translatable="false">The setup guide has links to Tordroid on GitHub and to tordroid.com, and a shorter welcome.\n\nWith Remote Mapper, a button on your remote can open an app, a TV settings page or an HDMI input.\n\nHold OK on the gear for Remote buttons, on an app to rename it, and on an input to give it your own name.</string>
 </resources>

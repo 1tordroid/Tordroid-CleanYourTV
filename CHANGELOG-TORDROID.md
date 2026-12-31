@@ -4,6 +4,31 @@
 
 Changes in this fork only, newest first. Upstream's own history is in its commits and releases.
 
+## v3.8.0-tordroid.20 (2026-12-31): links to Tordroid in the setup guide
+
+Normal and Auto editions: the same app, signing key and version code (36), so either installs over the other and over
+older versions, keeping the theme, your line and the settings. Beta. Download from https://cleanyourtv.tordroid.com/ or the
+[release page](https://github.com/1tordroid/Tordroid-CleanYourTV/releases/tag/v3.8.0-tordroid.20).
+
+| Edition | File | Bytes | SHA-256 |
+|---|---|---|---|
+| Normal | `Tordroid-CleanYourTV-3.8.0-tordroid.20.apk` | 1,304,437 | `0c3eb74b2240e97a64449078723bf81a1dabecfabc51e5e3a5d9c1f946ba1f35` |
+| Auto | `Tordroid-CleanYourTV-Auto-3.8.0-tordroid.20.apk` | 1,308,589 | `0a3528ba0a06fc5090738a562624cbd2b095f8130692720409d9f7c190746388` |
+| Remote Mapper | `Tordroid-Remote-Mapper-1.0.0-beta.12.apk` | 173,471 | `5ae09a09647be82aa1b5ba9bb64259885d0503c2e5c1f0b198192f17f29cf43e` |
+
+**New:**
+- The first page of the setup guide has links to Tordroid on GitHub and to tordroid.com. Open it again any time from
+  Launcher settings, Setup guide.
+
+**Better:**
+- A shorter welcome in the setup guide.
+
+**Remote Mapper 1.0.0-beta.12:** the button you are on is now light with dark words, so you can see it from the sofa. A
+button that opens an app switches to your choice a little sooner. On Xiaomi TVs, the TV+ button is shown by its name when
+you add it. Holding the volume button slides again when "Buttons that open no app" is on, after a first step. After a TV update,
+Remote Mapper puts its helper back if the TV switched it off and you gave it the permission. An About part has the same
+two links.
+
 ## v3.8.0-tordroid.19 (2026-12-31): Continue watching keeps its posters
 
 Normal and Auto editions: the same app, signing key and version code (35), so either installs over the other and over
